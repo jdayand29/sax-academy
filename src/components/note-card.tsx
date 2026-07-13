@@ -1,15 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import type { NoteData } from "@/lib/notes-data";
 import { cn } from "@/lib/utils";
-
-const DIFFICULTY_LABEL: Record<NoteData["difficulty"], string> = {
-  principiante: "Principiante",
-  intermedio: "Intermedio",
-  avanzado: "Avanzado",
-};
 
 const DIFFICULTY_COLOR: Record<NoteData["difficulty"], string> = {
   principiante: "text-emerald-600 dark:text-emerald-400",
@@ -18,6 +13,8 @@ const DIFFICULTY_COLOR: Record<NoteData["difficulty"], string> = {
 };
 
 export function NoteCard({ note, index = 0 }: { note: NoteData; index?: number }) {
+  const t = useTranslations();
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 16 }}
@@ -48,10 +45,10 @@ export function NoteCard({ note, index = 0 }: { note: NoteData; index?: number }
 
         <div className="mt-6 flex items-center justify-between text-xs">
           <span className={cn("font-medium", DIFFICULTY_COLOR[note.difficulty])}>
-            {DIFFICULTY_LABEL[note.difficulty]}
+            {t(`difficulty.${note.difficulty}`)}
           </span>
           <span className="text-accent opacity-0 transition-opacity group-hover:opacity-100">
-            Ver ficha →
+            {t("noteCard.verFicha")}
           </span>
         </div>
       </Link>

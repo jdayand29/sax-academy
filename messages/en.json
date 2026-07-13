@@ -1,0 +1,298 @@
+{
+  "layout": {
+    "skipToContent": "Skip to main content"
+  },
+  "nav": {
+    "escalas": "Scales",
+    "notas": "Notes",
+    "acordes": "Chords",
+    "teoria": "Theory",
+    "afinador": "Tuner",
+    "metronomo": "Metronome",
+    "progreso": "My Progress",
+    "buscar": "Search",
+    "abrirMenu": "Open menu",
+    "cambiarModoClaro": "Switch to light mode",
+    "cambiarModoOscuro": "Switch to dark mode"
+  },
+  "seo": {
+    "siteTitle": "Sax Academy — Learn Saxophone Visually and Interactively",
+    "siteDescription": "The most complete platform to learn saxophone from scratch: scales, fingerings, real-time tuner, professional metronome and guided exercises.",
+    "ogDescription": "Scales, fingerings, tuner, metronome and guided exercises to learn saxophone from scratch.",
+    "twitterDescription": "Learn saxophone visually and interactively.",
+    "courseDescription": "Interactive course to learn saxophone: notes, fingerings, scales, chords, music theory, tuner and metronome."
+  },
+  "footer": {
+    "description": "Learn saxophone from scratch with a visual, interactive experience guided by scales, exercises and real saxophone sound.",
+    "aprender": "Learn",
+    "herramientas": "Tools",
+    "rights": "All rights reserved.",
+    "audioCourtesy": "Saxophone samples courtesy of University of Iowa Electronic Music Studios."
+  },
+  "difficulty": {
+    "principiante": "Beginner",
+    "intermedio": "Intermediate",
+    "avanzado": "Advanced"
+  },
+  "home": {
+    "badge": "The clearest way to learn saxophone",
+    "title": "Learn Saxophone in a",
+    "titleHighlight": "visual and interactive way",
+    "subtitle": "Clear fingerings, real saxophone audio, a real-time tuner and a professional metronome — all in one place.",
+    "ctaComenzar": "Get Started",
+    "ctaExplorarEscalas": "Explore Scales",
+    "featuresTitle": "Everything you need to start off right",
+    "featuresSubtitle": "A platform designed like an Apple app, with the pedagogical depth of a professional saxophone method.",
+    "feature1Title": "Notes and fingerings",
+    "feature1Desc": "Every note with its exact fingering, Spanish/English naming equivalence, and real saxophone audio.",
+    "feature2Title": "Real-time tuner",
+    "feature2Desc": "Use your microphone to see if your note is sharp, flat, or in tune, with cent-level precision.",
+    "feature3Title": "Professional metronome",
+    "feature3Desc": "From 40 to 240 BPM, with tap tempo, accents and all the usual time signatures.",
+    "feature4Title": "Progress and streak",
+    "feature4Desc": "Track your level, XP, completed lessons and practice time in a personal profile.",
+    "exploreNotesTitle": "Explore the notes",
+    "exploreNotesDesc": "Every note has its own complete page: fingering, audio, video, frequency and tips for a clean sound.",
+    "verTodas": "See all notes and scales",
+    "ctaFinalTitle": "Your first clean sound is one click away",
+    "ctaFinalDesc": "Start with G, A and B — the first three notes in almost every saxophone method.",
+    "ctaFinalButton": "Start with G"
+  },
+  "notesIndex": {
+    "eyebrow": "Notes",
+    "title": "Start with a note",
+    "subtitle": "C to C, the full octave. Every page includes interactive fingering, real saxophone audio and guided exercises."
+  },
+  "noteCard": {
+    "verFicha": "View page →"
+  },
+  "noteDetail": {
+    "volverEscalas": "← Back to Scales",
+    "enarmonico": "Enharmonic",
+    "explicacion": "Explanation",
+    "consejos": "Tips",
+    "videoTitle": "Technique video",
+    "videoDesc": "Mouth placement, how to blow, common mistakes and how to get a clean sound on {nombre}.",
+    "ejerciciosTitle": "Exercises",
+    "ejerciciosDesc": "Practice {nombre} at three progressive difficulty levels.",
+    "marcarAprendida": "Mark as learned",
+    "notaAprendida": "Note learned (+10 XP)",
+    "audioLabel": "Real saxophone audio — {nombre}"
+  },
+  "escalasPage": {
+    "eyebrow": "Scales",
+    "title": "Note equivalence",
+    "subtitle": "The same sound, two languages. Learn to move between Spanish note names (Do, Re, Mi…) and the Anglo-Saxon notation (C, D, E…) used in sheet music, apps and international bands.",
+    "colEspanol": "Spanish",
+    "colIngles": "English",
+    "accidentalsTitle": "Sharps (♯) and flats (♭)",
+    "accidentalsDesc": "A sharp (♯) raises a note by a semitone; a flat (♭) lowers it by a semitone. Often two different names sound exactly the same — these are called <strong>enharmonic</strong> notes. For example, C# and Db are the same key on the saxophone.",
+    "colSostenidoEs": "Sharp (ES)",
+    "colSostenidoEn": "Sharp (EN)",
+    "colBemolEs": "Flat (ES)",
+    "colBemolEn": "Flat (EN)",
+    "scaleTypesTitle": "Scale types",
+    "scaleTypesDesc": "Each scale with its notation, real saxophone audio played note by note, fingering and progressive exercises.",
+    "verEscala": "View scale →",
+    "allNotesTitle": "All notes",
+    "fichasDisponibles": "{count} pages available"
+  },
+  "scaleDetail": {
+    "volver": "← Back to Scales",
+    "tonica": "root note C (C4)",
+    "notasDigitacion": "Notes and fingering",
+    "consejos": "Tips",
+    "videoTitle": "Technique video",
+    "ejerciciosTitle": "Exercises"
+  },
+  "scalePlayer": {
+    "lento": "Slow",
+    "normal": "Normal",
+    "rapido": "Fast",
+    "reproduciendo": "Playing scale…",
+    "notas": "{count} notes",
+    "detenerEscala": "Stop scale",
+    "reproducirEscala": "Play scale"
+  },
+  "chordsPage": {
+    "eyebrow": "Chords",
+    "title": "Chords and arpeggios",
+    "intro": "The saxophone is a monophonic instrument: you can't play several notes at once. But understanding how chords are built lets you play their notes in sequence — the <strong>arpeggio</strong> — essential for improvising over a chord progression.",
+    "howBuiltTitle": "How is a chord built?",
+    "howBuiltDesc": "Thirds are stacked on top of a root note. A triad uses root + third + fifth; a seventh chord adds one more third on top. Whether those thirds are major or minor is what defines the chord's color: major, minor, augmented, diminished, etc.",
+    "typesTitle": "Chord types",
+    "typesDesc": "Each card shows the chord as a block and then broken down as an arpeggio — press play to hear it with real saxophone audio, note by note.",
+    "applicationTitle": "Application on the saxophone",
+    "applicationDesc": "When you improvise over a chord progression, playing the notes of the corresponding arpeggio (root, third, fifth and seventh) almost always &ldquo;works&rdquo; harmonically. It's the first melodic resource taught in jazz improvisation methods, before moving on to more advanced scales and alterations."
+  },
+  "teoriaPage": {
+    "eyebrow": "Theory",
+    "title": "Reading music",
+    "subtitle": "The fundamentals for reading sheet music: the staff, treble clef, rests, time signatures, ties, accidentals and intervals — with real notation generated in the browser.",
+    "pentagramaTitle": "The staff and the treble clef",
+    "pentagramaDesc": "Five lines and four spaces on which notes are written. The treble clef fixes the second line as G4, and everything else is ordered from there.",
+    "compasesTitle": "Time signatures",
+    "compasesDesc": "The time signature tells you how many beats are in each measure and which note value equals one beat. Here are the most common ones in the saxophone repertoire.",
+    "silenciosTitle": "Rests",
+    "silenciosDesc": "A rest tells you how long to stay silent. Its duration works just like notes: whole, half, quarter and eighth.",
+    "alteracionesTitle": "Accidentals",
+    "alteracionesDesc": "A sharp (♯) raises a note by a semitone, a flat (♭) lowers it by a semitone, and a natural (♮) cancels a previous accidental.",
+    "ligadurasTitle": "Ties",
+    "ligadurasDesc": "A tie connects two notes of the same pitch and adds up their durations: here a half note tied to a quarter note sounds like a single three-beat note.",
+    "intervalosTitle": "Intervals",
+    "intervalosDesc": "The distance between two notes, measured in semitones. Recognizing them by ear is key for tuning and for improvising.",
+    "segundaMayor": "Major second",
+    "terceraMayor": "Major third",
+    "quintaJusta": "Perfect fifth",
+    "octava": "Octave",
+    "semitonos": "{count} semitones"
+  },
+  "afinadorPage": {
+    "eyebrow": "Tool",
+    "title": "Tuner",
+    "subtitle": "Turn on your microphone and play a sustained note. You'll see in real time whether it's in tune, sharp or flat, and by how many cents.",
+    "privacyNote": "Your browser will ask for microphone permission. Audio is processed locally on your device: it's never recorded or sent to any server."
+  },
+  "tuner": {
+    "tocaNota": "Play a note",
+    "gradosGrave": "-50¢ flat",
+    "afinado": "In tune",
+    "gradosAgudo": "+50¢ sharp",
+    "afinadoCheck": "In tune ✓",
+    "demasiadoAlto": "{cents}¢ too sharp",
+    "demasiadoBajo": "{cents}¢ too flat",
+    "activarMicrofono": "Turn on microphone",
+    "detenerAfinador": "Stop tuner",
+    "errorMicrofono": "Couldn't access the microphone. Check your browser permissions."
+  },
+  "metronomoPage": {
+    "eyebrow": "Tool",
+    "title": "Metronome",
+    "subtitle": "Sample-accurate timing with the Web Audio API — no lag or drift, even when the browser is busy."
+  },
+  "metronome": {
+    "bajarTempo": "Decrease tempo",
+    "subirTempo": "Increase tempo",
+    "iniciar": "Start metronome",
+    "pausar": "Pause metronome",
+    "tapTempo": "Tap Tempo",
+    "compas": "Time signature",
+    "sonidoClick": "Click sound",
+    "click": "Click",
+    "beep": "Beep",
+    "madera": "Wood",
+    "acentuarPrimerTiempo": "Accent first beat"
+  },
+  "progresoPage": {
+    "eyebrow": "Profile",
+    "title": "My progress"
+  },
+  "progressDashboard": {
+    "nivel": "Level",
+    "xp": "XP",
+    "racha": "Streak (days)",
+    "minutosPracticados": "Minutes practiced",
+    "ultimasNotas": "Recently learned notes",
+    "sinNotas": "You haven't marked any note as learned yet. Go to the Notes section and start with G, A or B.",
+    "registrarSesion": "Log a practice session",
+    "registrarDesc": "Add the minutes you just practiced to keep your count and maintain your streak.",
+    "registrar": "Log it",
+    "localOnly": "Your progress is saved only in this browser (localStorage) — no account or connection required."
+  },
+  "search": {
+    "placeholder": "Search notes, scales, chords, tools…",
+    "ariaLabel": "Search Sax Academy",
+    "cerrar": "Close search",
+    "sinResultados": "No results for \"{query}\"",
+    "categoriaNota": "Note",
+    "categoriaEscala": "Scale",
+    "categoriaAcorde": "Chord",
+    "categoriaHerramienta": "Tool",
+    "categoriaPagina": "Page",
+    "afinadorSub": "Real-time tool",
+    "metronomoSub": "Tempo tool",
+    "progresoSub": "Level, XP and streak",
+    "teoriaSub": "Theory: staff, time signatures, rests",
+    "escalasPageSub": "Note equivalence and scale types",
+    "notasPageSub": "All the saxophone notes",
+    "acordesPageSub": "Chord theory and arpeggios"
+  },
+  "admin": {
+    "eyebrow": "Admin",
+    "title": "Admin panel",
+    "subtitle": "Manage the site's notes, scales, exercises and media files.",
+    "warningTitle": "This panel doesn't persist or publish files yet.",
+    "warningDesc": "There's no backend connected, so anything you add here is saved only as a <strong>local draft</strong> in this browser (nothing is uploaded to a server, it's not visible to other users, and there's no real authentication). To publish content for real, connect a backend (Supabase Storage, S3, etc.) and these same screens can be wired to that API.",
+    "notasPublicadas": "Published notes",
+    "escalasPublicadas": "Published scales",
+    "acordesPublicados": "Published chords",
+    "borradoresPendientes": "Pending drafts",
+    "agregarContenido": "Add content",
+    "titulo": "Title",
+    "tituloPlaceholder": "E.g. Arpeggio exercise in C major",
+    "notasDescripcion": "Notes / description",
+    "notasPlaceholder": "Goal, level, context…",
+    "archivo": "File",
+    "seleccionarArchivo": "Select a file…",
+    "guardarBorrador": "Save draft",
+    "borradores": "Drafts",
+    "sinBorradores": "No drafts yet.",
+    "descartar": "Discard draft {title}",
+    "contenidoPublicado": "Published content",
+    "contenidoPublicadoDesc": "Pulled directly from the site's data (read-only from here).",
+    "tipoNota": "Note",
+    "tipoEscala": "Scale",
+    "tipoEjercicio": "Exercise",
+    "tipoVideo": "Video",
+    "tipoAudio": "Audio",
+    "tipoPdf": "PDF",
+    "tipoImagen": "Image"
+  },
+  "exercises": {
+    "principiante": "Beginner",
+    "intermedio": "Intermediate",
+    "avanzado": "Advanced",
+    "pdf": "PDF",
+    "min": "min"
+  },
+  "videoPlaceholder": {
+    "pendingText": "Video pending — it can be embedded from YouTube or uploaded from the admin panel."
+  },
+  "fingering": {
+    "diagramaLlaves": "Key diagram",
+    "dedosPorMano": "Fingers by hand",
+    "saxofonCompleto": "Full saxophone",
+    "llavePresionada": "Key pressed",
+    "llaveLibre": "Key open",
+    "manoIzquierda": "Left hand",
+    "manoDerecha": "Right hand",
+    "manoRelajada": "This hand stays relaxed, not pressing any keys.",
+    "vistaGeneral": "Overview of the instrument — the keys active for this note are shown in gold.",
+    "pulgar": "Thumb",
+    "indice": "Index",
+    "medio": "Middle",
+    "anular": "Ring",
+    "menique": "Pinky"
+  },
+  "audioPlayer": {
+    "cargando": "Loading…",
+    "errorCarga": "Couldn't load the audio",
+    "reproduciendo": "Playing…",
+    "listo": "Ready to play",
+    "reproducirAudio": "Play audio",
+    "detenerAudio": "Stop audio",
+    "repetirBucle": "Loop",
+    "velocidad": "Speed"
+  },
+  "noteExerciseGoals": {
+    "goal1": "Long sustained tone on {name} for 4 beats, repeated 8 times, focusing on steady air support.",
+    "goal2": "Slurs from {name} to neighboring notes, working on smooth transitions without breaking the sound.",
+    "goal3": "Rhythmic pattern on {name} at different dynamics (piano, forte) and articulations (legato, staccato).",
+    "pdfTitle": "PDF available soon"
+  },
+  "scaleExerciseGoals": {
+    "goal1": "Play {name} ascending and descending in quarter notes at 60 BPM, paying attention to each note's fingering.",
+    "goal2": "Play {name} in thirds (skipping a note) ascending and descending, at 80 BPM.",
+    "goal3": "Improvise a short 4-measure phrase using only the notes of {name}, without repeating the same pattern twice."
+  }
+}

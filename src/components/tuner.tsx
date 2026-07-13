@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Pitchfinder from "pitchfinder";
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import { Mic, MicOff } from "lucide-react";
 import { frequencyToNote, type PitchResult } from "@/lib/pitch-utils";
 import { cn } from "@/lib/utils";
@@ -13,6 +14,7 @@ const IN_TUNE_CENTS = 5;
 const CLOSE_CENTS = 15;
 
 export function Tuner() {
+  const t = useTranslations("tuner");
   const [listening, setListening] = useState(false);
   const [pitch, setPitch] = useState<PitchResult | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -69,9 +71,7 @@ export function Tuner() {
       tick();
       setListening(true);
     } catch {
-      setError(
-        "No se pudo acceder al micrófono. Revisa los permisos del navegador."
-      );
+      setError(t("errorMicrofono"));
     }
   };
 
@@ -96,7 +96,7 @@ export function Tuner() {
           {pitch ? pitch.nameEs : "—"}
         </span>
         <span className="mt-1 text-sm text-muted">
-          {pitch ? `${pitch.nameEn}${pitch.octave}` : "Toca una nota"}
+          {pitch ? `${pitch.nameEn}${pitch.octave}` : t("tocaNota")}
         </span>
         {pitch && (
           <span className="mt-3 font-mono text-xs text-muted">
@@ -116,19 +116,19 @@ export function Tuner() {
         />
       </div>
       <div className="mt-2 flex justify-between text-xs text-muted">
-        <span>-50¢ grave</span>
-        <span>Afinado</span>
-        <span>+50¢ agudo</span>
+        <span>{t("gradosGrave")}</span>
+        <span>{t("afinado")}</span>
+        <span>{t("gradosAgudo")}</span>
       </div>
 
       {pitch && (
         <p className="mt-4 text-sm font-medium">
           {inTune ? (
-            <span className="text-emerald-500">Afinado ✓</span>
+            <span className="text-emerald-500">{t("afinadoCheck")}</span>
           ) : cents > 0 ? (
-            <span className="text-accent">{Math.abs(cents)}¢ demasiado alto</span>
+            <span className="text-accent">{t("demasiadoAlto", { cents: Math.abs(cents) })}</span>
           ) : (
-            <span className="text-accent">{Math.abs(cents)}¢ demasiado bajo</span>
+            <span className="text-accent">{t("demasiadoBajo", { cents: Math.abs(cents) })}</span>
           )}
         </p>
       )}
@@ -144,7 +144,7 @@ export function Tuner() {
         )}
       >
         {listening ? <MicOff size={16} /> : <Mic size={16} />}
-        {listening ? "Detener afinador" : "Activar micrófono"}
+        {listening ? t("detenerAfinador") : t("activarMicrofono")}
       </button>
 
       {error && <p className="mt-4 text-sm text-rose-500">{error}</p>}

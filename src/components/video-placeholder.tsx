@@ -1,4 +1,5 @@
 import { PlayCircle } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 interface VideoPlaceholderProps {
   title: string;
@@ -6,6 +7,8 @@ interface VideoPlaceholderProps {
 }
 
 export function VideoPlaceholder({ title, youtubeId }: VideoPlaceholderProps) {
+  const t = useTranslations("videoPlaceholder");
+
   if (youtubeId) {
     return (
       <div className="aspect-video overflow-hidden rounded-2xl border border-border">
@@ -25,10 +28,7 @@ export function VideoPlaceholder({ title, youtubeId }: VideoPlaceholderProps) {
       <PlayCircle size={36} className="text-muted" />
       <div>
         <p className="text-sm font-medium text-foreground">{title}</p>
-        <p className="mt-1 px-6 text-xs text-muted">
-          Video pendiente de publicar — se podrá incrustar desde YouTube o
-          subir un archivo propio desde el panel admin.
-        </p>
+        <p className="mt-1 px-6 text-xs text-muted">{t("pendingText")}</p>
       </div>
     </div>
   );

@@ -1,27 +1,29 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { useTranslations } from "next-intl";
+import { Link, usePathname } from "@/i18n/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { SearchPalette } from "@/components/search-palette";
+import { LanguageSwitcher } from "@/components/language-switcher";
 import { cn } from "@/lib/utils";
 
-const NAV_LINKS = [
-  { href: "/escalas", label: "Escalas" },
-  { href: "/notas", label: "Notas" },
-  { href: "/acordes", label: "Acordes" },
-  { href: "/teoria", label: "Teoría" },
-  { href: "/afinador", label: "Afinador" },
-  { href: "/metronomo", label: "Metrónomo" },
-  { href: "/progreso", label: "Mi progreso" },
-];
-
 export function SiteHeader() {
+  const t = useTranslations("nav");
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+
+  const NAV_LINKS = [
+    { href: "/escalas", label: t("escalas") },
+    { href: "/notas", label: t("notas") },
+    { href: "/acordes", label: t("acordes") },
+    { href: "/teoria", label: t("teoria") },
+    { href: "/afinador", label: t("afinador") },
+    { href: "/metronomo", label: t("metronomo") },
+    { href: "/progreso", label: t("progreso") },
+  ];
 
   return (
     <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-xl">
@@ -55,12 +57,13 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-2">
           <SearchPalette />
+          <LanguageSwitcher />
           <ThemeToggle />
           <button
             type="button"
             className="flex h-9 w-9 items-center justify-center rounded-full border border-border lg:hidden"
             onClick={() => setOpen((v) => !v)}
-            aria-label="Abrir menú"
+            aria-label={t("abrirMenu")}
             aria-expanded={open}
           >
             {open ? <X size={16} /> : <Menu size={16} />}

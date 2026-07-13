@@ -1,13 +1,18 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useTranslations, useLocale } from "next-intl";
+import { useRouter } from "@/i18n/navigation";
+import type { AppLocale } from "@/i18n/routing";
 import { AnimatePresence, motion } from "framer-motion";
 import { Search, X } from "lucide-react";
-import { searchItems, type SearchItem } from "@/lib/search-index";
+import { buildSearchIndex, searchItems, type SearchItem } from "@/lib/search-index";
 import { cn } from "@/lib/utils";
 
 export function SearchPalette() {
+  const t = useTranslations("search");
+  const tNav = useTranslations("nav");
+  const locale = useLocale() as AppLocale;
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
@@ -16,7 +21,33 @@ export function SearchPalette() {
   const openRef = useRef(open);
   const router = useRouter();
 
-  const results = searchItems(query);
+  const index = useMemo(
+    () =>
+      buildSearchIndex(locale, {
+        nota: t("categoriaNota"),
+        escala: t("categoriaEscala"),
+        acorde: t("categoriaAcorde"),
+        herramienta: t("categoriaHerramienta"),
+        pagina: t("categoriaPagina"),
+        afinador: tNav("afinador"),
+        afinadorSub: t("afinadorSub"),
+        metronomo: tNav("metronomo"),
+        metronomoSub: t("metronomoSub"),
+        progreso: tNav("progreso"),
+        progresoSub: t("progresoSub"),
+        teoria: tNav("teoria"),
+        teoriaSub: t("teoriaSub"),
+        escalasPage: tNav("escalas"),
+        escalasPageSub: t("escalasPageSub"),
+        notasPage: tNav("notas"),
+        notasPageSub: t("notasPageSub"),
+        acordesPage: tNav("acordes"),
+        acordesPageSub: t("acordesPageSub"),
+      }),
+    [locale, t, tNav]
+  );
+
+  const results = searchItems(query, index);
 
   if (query !== prevQuery) {
     setPrevQuery(query);
@@ -80,10 +111,10 @@ export function SearchPalette() {
         type="button"
         onClick={openPalette}
         className="flex h-9 items-center gap-2 rounded-full border border-border px-3 text-sm text-muted transition-colors hover:border-brass-400 hover:text-foreground"
-        aria-label="Buscar"
+        aria-label={t("ariaLabel")}
       >
         <Search size={14} />
-        <span className="hidden sm:inline">Buscar</span>
+        <span className="hidden sm:inline">{tNav("buscar")}</span>
         <kbd className="hidden rounded border border-border px-1.5 py-0.5 font-mono text-[10px] sm:inline">
           ⌘K
         </kbd>
@@ -106,7 +137,7 @@ export function SearchPalette() {
               onClick={(e) => e.stopPropagation()}
               role="dialog"
               aria-modal="true"
-              aria-label="Buscador"
+              aria-label={tNav("buscar")}
               className="w-full max-w-lg overflow-hidden rounded-2xl border border-border bg-surface shadow-2xl"
             >
               <div className="flex items-center gap-3 border-b border-border px-4 py-3">
@@ -116,14 +147,14 @@ export function SearchPalette() {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   onKeyDown={handleKeyDown}
-                  placeholder="Busca notas, escalas, acordes, herramientas…"
+                  placeholder={t("placeholder")}
                   className="flex-1 bg-transparent text-sm outline-none placeholder:text-muted"
-                  aria-label="Buscar en Sax Academy"
+                  aria-label={t("ariaLabel")}
                 />
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
-                  aria-label="Cerrar buscador"
+                  aria-label={t("cerrar")}
                   className="text-muted hover:text-foreground"
                 >
                   <X size={16} />
@@ -133,7 +164,7 @@ export function SearchPalette() {
               <ul className="max-h-80 overflow-y-auto p-2">
                 {results.length === 0 && (
                   <li className="px-3 py-6 text-center text-sm text-muted">
-                    Sin resultados para &ldquo;{query}&rdquo;
+                    {t("sinResultados", { query })}
                   </li>
                 )}
                 {results.map((item, i) => (

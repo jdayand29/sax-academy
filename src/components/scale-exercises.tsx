@@ -1,35 +1,19 @@
 import { Clock, Download } from "lucide-react";
+import { useTranslations, useLocale } from "next-intl";
 import type { ScaleType } from "@/lib/scales-data";
-
-interface Exercise {
-  level: "Principiante" | "Intermedio" | "Avanzado";
-  goal: string;
-  minutes: number;
-}
-
-function buildExercises(scale: ScaleType): Exercise[] {
-  const name = scale.nameEs;
-  return [
-    {
-      level: "Principiante",
-      goal: `Toca ${name} ascendente y descendente en negras a 60 BPM, cuidando la digitación de cada nota.`,
-      minutes: 6,
-    },
-    {
-      level: "Intermedio",
-      goal: `Toca ${name} en terceras (saltando una nota) ascendente y descendente, a 80 BPM.`,
-      minutes: 8,
-    },
-    {
-      level: "Avanzado",
-      goal: `Improvisa un fraseo corto de 4 compases usando solo las notas de ${name}, sin repetir el mismo patrón dos veces.`,
-      minutes: 12,
-    },
-  ];
-}
+import type { AppLocale } from "@/i18n/routing";
 
 export function ScaleExercises({ scale }: { scale: ScaleType }) {
-  const exercises = buildExercises(scale);
+  const locale = useLocale() as AppLocale;
+  const t = useTranslations("exercises");
+  const tGoals = useTranslations("scaleExerciseGoals");
+  const name = scale.name[locale] ?? scale.name.es;
+
+  const exercises = [
+    { level: t("principiante"), goal: tGoals("goal1", { name }), minutes: 6 },
+    { level: t("intermedio"), goal: tGoals("goal2", { name }), minutes: 8 },
+    { level: t("avanzado"), goal: tGoals("goal3", { name }), minutes: 12 },
+  ];
 
   return (
     <div className="grid gap-4 md:grid-cols-3">
@@ -43,15 +27,15 @@ export function ScaleExercises({ scale }: { scale: ScaleType }) {
           </p>
           <div className="mt-5 flex items-center justify-between border-t border-border pt-4 text-xs text-muted">
             <span className="flex items-center gap-1.5">
-              <Clock size={13} /> {ex.minutes} min
+              <Clock size={13} /> {ex.minutes} {t("min")}
             </span>
             <button
               type="button"
               disabled
               className="flex items-center gap-1.5 text-muted/60"
-              title="PDF disponible próximamente"
+              title={t("pdf")}
             >
-              <Download size={13} /> PDF
+              <Download size={13} /> {t("pdf")}
             </button>
           </div>
         </div>

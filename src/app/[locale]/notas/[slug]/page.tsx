@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ArrowLeft, ArrowRight, Gauge } from "lucide-react";
+import { Link } from "@/i18n/navigation";
+import type { AppLocale } from "@/i18n/routing";
 import { NOTES, getAdjacentNotes, getNoteBySlug } from "@/lib/notes-data";
 import { FingeringDiagram } from "@/components/fingering-diagram";
 import { NoteAudioPlayer } from "@/components/note-audio-player";
@@ -11,7 +13,7 @@ import { RevealSection } from "@/components/reveal-section";
 import { MarkLearnedButton } from "@/components/mark-learned-button";
 
 interface NotePageProps {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ locale: string; slug: string }>;
 }
 
 export function generateStaticParams() {
@@ -19,26 +21,25 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: NotePageProps): Promise<Metadata> {
-  const { slug } = await params;
+  const { locale, slug } = await params;
   const note = getNoteBySlug(slug);
   if (!note) return {};
-  const title = `Nota ${note.sharpEs ?? note.nameEs} (${note.sharpEn ?? note.nameEn})`;
+  const title = `${(locale === "en" ? "Note" : locale === "pt" ? "Nota" : "Nota")} ${note.sharpEs ?? note.nameEs} (${note.sharpEn ?? note.nameEn})`;
   return {
     title,
-    description: note.explanation,
+    description: note.explanation[locale as AppLocale] ?? note.explanation.es,
   };
 }
 
-const DIFFICULTY_LABEL = {
-  principiante: "Principiante",
-  intermedio: "Intermedio",
-  avanzado: "Avanzado",
-} as const;
-
 export default async function NotePage({ params }: NotePageProps) {
-  const { slug } = await params;
+  const { locale, slug } = await params;
+  setRequestLocale(locale);
   const note = getNoteBySlug(slug);
   if (!note) notFound();
+
+  const l = locale as AppLocale;
+  const t = await getTranslations("noteDetail");
+  const tDiff = await getTranslations("difficulty");
 
   const { prev, next } = getAdjacentNotes(note.id);
   const displayEs = note.sharpEs ?? note.nameEs;
@@ -49,7 +50,7 @@ export default async function NotePage({ params }: NotePageProps) {
       <div className="container-page">
         <nav className="flex items-center justify-between text-sm text-muted">
           <Link href="/escalas" className="hover:text-accent">
-            ← Volver a Escalas
+            {t("volverEscalas")}
           </Link>
           <div className="flex items-center gap-4">
             {prev && (
@@ -69,14 +70,14 @@ export default async function NotePage({ params }: NotePageProps) {
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
               <span className="text-sm font-medium text-accent">
-                {DIFFICULTY_LABEL[note.difficulty]}
+                {tDiff(note.difficulty)}
               </span>
               <h1 className="mt-2 text-5xl font-semibold tracking-tight md:text-6xl">
-                Nota {displayEs} <span className="text-muted">({displayEn})</span>
+                {displayEs} <span className="text-muted">({displayEn})</span>
               </h1>
               {note.flatEn && (
                 <p className="mt-2 text-muted">
-                  Enarmónico: {note.flatEs} / {note.flatEn}
+                  {t("enarmonico")}: {note.flatEs} / {note.flatEn}
                 </p>
               )}
             </div>
@@ -96,17 +97,22 @@ export default async function NotePage({ params }: NotePageProps) {
           </RevealSection>
 
           <RevealSection className="flex flex-col gap-6">
-            <NoteAudioPlayer src={note.audio} label={`Do real de saxofón — ${displayEs}`} />
+            <NoteAudioPlayer
+              src={note.audio}
+              label={t("audioLabel", { nombre: displayEs })}
+            />
 
             <div className="rounded-2xl border border-border bg-surface p-6">
-              <h2 className="font-semibold">Explicación</h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{note.explanation}</p>
+              <h2 className="font-semibold">{t("explicacion")}</h2>
+              <p className="mt-2 text-sm leading-relaxed text-muted">
+                {note.explanation[l] ?? note.explanation.es}
+              </p>
             </div>
 
             <div className="rounded-2xl border border-border bg-surface p-6">
-              <h2 className="font-semibold">Consejos</h2>
+              <h2 className="font-semibold">{t("consejos")}</h2>
               <ul className="mt-3 space-y-2">
-                {note.tips.map((tip) => (
+                {(note.tips[l] ?? note.tips.es).map((tip) => (
                   <li key={tip} className="flex gap-2 text-sm text-muted">
                     <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-brass-500" />
                     {tip}
@@ -118,20 +124,19 @@ export default async function NotePage({ params }: NotePageProps) {
         </div>
 
         <RevealSection className="mt-20">
-          <h2 className="text-2xl font-semibold tracking-tight">Video de la técnica</h2>
+          <h2 className="text-2xl font-semibold tracking-tight">{t("videoTitle")}</h2>
           <p className="mt-2 max-w-2xl text-muted">
-            Colocación de la boca, cómo soplar, errores comunes y cómo lograr
-            un sonido limpio en {displayEs}.
+            {t("videoDesc", { nombre: displayEs })}
           </p>
           <div className="mt-6">
-            <VideoPlaceholder title={`Técnica de ${displayEs}`} />
+            <VideoPlaceholder title={`${t("videoTitle")} — ${displayEs}`} />
           </div>
         </RevealSection>
 
         <RevealSection className="mt-20">
-          <h2 className="text-2xl font-semibold tracking-tight">Ejercicios</h2>
+          <h2 className="text-2xl font-semibold tracking-tight">{t("ejerciciosTitle")}</h2>
           <p className="mt-2 max-w-2xl text-muted">
-            Practica {displayEs} en tres niveles de dificultad progresiva.
+            {t("ejerciciosDesc", { nombre: displayEs })}
           </p>
           <div className="mt-6">
             <NoteExercises note={note} />

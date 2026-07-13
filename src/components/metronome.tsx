@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Minus, Pause, Play, Plus } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 import { getAudioContext } from "@/lib/audio-engine";
 import { MetronomeEngine, type ClickSound } from "@/lib/metronome-engine";
@@ -14,22 +15,23 @@ const TIME_SIGNATURES = [
   { label: "6/8", beats: 6 },
 ];
 
-const SOUNDS: { id: ClickSound; label: string }[] = [
-  { id: "click", label: "Click" },
-  { id: "beep", label: "Beep" },
-  { id: "wood", label: "Madera" },
-];
-
 const MIN_BPM = 40;
 const MAX_BPM = 240;
 
 export function Metronome() {
+  const t = useTranslations("metronome");
   const [bpm, setBpm] = useState(100);
   const [playing, setPlaying] = useState(false);
   const [beatsPerBar, setBeatsPerBar] = useState(4);
   const [accentFirst, setAccentFirst] = useState(true);
   const [sound, setSound] = useState<ClickSound>("click");
   const [activeBeat, setActiveBeat] = useState<number | null>(null);
+
+  const SOUNDS: { id: ClickSound; label: string }[] = [
+    { id: "click", label: t("click") },
+    { id: "beep", label: t("beep") },
+    { id: "wood", label: t("madera") },
+  ];
 
   const engineRef = useRef<MetronomeEngine | null>(null);
   const tapTimesRef = useRef<number[]>([]);
@@ -75,13 +77,13 @@ export function Metronome() {
 
   const handleTap = () => {
     const now = performance.now();
-    const times = tapTimesRef.current.filter((t) => now - t < 2000);
+    const times = tapTimesRef.current.filter((tt) => now - tt < 2000);
     times.push(now);
     tapTimesRef.current = times.slice(-6);
     if (tapTimesRef.current.length >= 2) {
       const intervals = tapTimesRef.current
         .slice(1)
-        .map((t, i) => t - tapTimesRef.current[i]);
+        .map((tt, i) => tt - tapTimesRef.current[i]);
       const avg = intervals.reduce((a, b) => a + b, 0) / intervals.length;
       setBpm(clampBpm(Math.round(60000 / avg)));
     }
@@ -102,7 +104,7 @@ export function Metronome() {
             type="button"
             onClick={() => setBpm((b) => clampBpm(b - 1))}
             className="flex h-11 w-11 items-center justify-center rounded-full border border-border hover:border-brass-400"
-            aria-label="Bajar tempo"
+            aria-label={t("bajarTempo")}
           >
             <Minus size={16} />
           </button>
@@ -120,7 +122,7 @@ export function Metronome() {
             type="button"
             onClick={() => setBpm((b) => clampBpm(b + 1))}
             className="flex h-11 w-11 items-center justify-center rounded-full border border-border hover:border-brass-400"
-            aria-label="Subir tempo"
+            aria-label={t("subirTempo")}
           >
             <Plus size={16} />
           </button>
@@ -147,7 +149,7 @@ export function Metronome() {
             type="button"
             onClick={toggle}
             className="flex h-16 w-16 items-center justify-center rounded-full bg-brass-500 text-[#14120f] transition-transform hover:scale-105 active:scale-95"
-            aria-label={playing ? "Pausar metrónomo" : "Iniciar metrónomo"}
+            aria-label={playing ? t("pausar") : t("iniciar")}
           >
             {playing ? <Pause size={22} /> : <Play size={22} className="ml-0.5" />}
           </button>
@@ -157,7 +159,7 @@ export function Metronome() {
             onClick={handleTap}
             className="h-16 rounded-full border border-border px-6 text-sm font-medium hover:border-brass-400"
           >
-            Tap Tempo
+            {t("tapTempo")}
           </button>
         </div>
       </div>
@@ -165,7 +167,7 @@ export function Metronome() {
       <div className="mt-12 grid gap-8 sm:grid-cols-2">
         <div>
           <h3 className="text-xs font-semibold uppercase tracking-wide text-muted">
-            Compás
+            {t("compas")}
           </h3>
           <div className="mt-3 flex flex-wrap gap-2">
             {TIME_SIGNATURES.map((ts) => (
@@ -187,7 +189,7 @@ export function Metronome() {
 
         <div>
           <h3 className="text-xs font-semibold uppercase tracking-wide text-muted">
-            Sonido del click
+            {t("sonidoClick")}
           </h3>
           <div className="mt-3 flex flex-wrap gap-2">
             {SOUNDS.map((s) => (
@@ -209,7 +211,7 @@ export function Metronome() {
       </div>
 
       <label className="mt-8 flex items-center justify-between rounded-2xl bg-surface-muted px-5 py-4">
-        <span className="text-sm font-medium">Acentuar primer tiempo</span>
+        <span className="text-sm font-medium">{t("acentuarPrimerTiempo")}</span>
         <input
           type="checkbox"
           checked={accentFirst}

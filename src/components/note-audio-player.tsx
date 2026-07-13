@@ -2,15 +2,17 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Play, Square, Repeat } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 import { getAudioContext, loadAudioBuffer } from "@/lib/audio-engine";
 
 interface NoteAudioPlayerProps {
   src: string;
-  label?: string;
+  label: string;
 }
 
 export function NoteAudioPlayer({ src, label }: NoteAudioPlayerProps) {
+  const t = useTranslations("audioPlayer");
   const [playing, setPlaying] = useState(false);
   const [loop, setLoop] = useState(false);
   const [speed, setSpeed] = useState(1);
@@ -66,16 +68,16 @@ export function NoteAudioPlayer({ src, label }: NoteAudioPlayerProps) {
           type="button"
           onClick={playing ? stop : play}
           disabled={loading}
-          aria-label={playing ? "Detener audio" : "Reproducir audio"}
+          aria-label={playing ? t("detenerAudio") : t("reproducirAudio")}
           className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brass-500 text-[#14120f] transition-transform hover:scale-105 active:scale-95 disabled:opacity-60"
         >
           {playing ? <Square size={18} /> : <Play size={18} className="ml-0.5" />}
         </button>
 
         <div className="flex-1">
-          <p className="text-sm font-medium">{label ?? "Audio real de saxofón"}</p>
+          <p className="text-sm font-medium">{label}</p>
           <p className="text-xs text-muted">
-            {loading ? "Cargando…" : error ? "No se pudo cargar el audio" : playing ? "Reproduciendo…" : "Listo para reproducir"}
+            {loading ? t("cargando") : error ? t("errorCarga") : playing ? t("reproduciendo") : t("listo")}
           </p>
         </div>
 
@@ -83,7 +85,7 @@ export function NoteAudioPlayer({ src, label }: NoteAudioPlayerProps) {
           type="button"
           onClick={() => setLoop((v) => !v)}
           aria-pressed={loop}
-          aria-label="Repetir en bucle"
+          aria-label={t("repetirBucle")}
           className={cn(
             "flex h-9 w-9 items-center justify-center rounded-full border transition-colors",
             loop
@@ -96,7 +98,7 @@ export function NoteAudioPlayer({ src, label }: NoteAudioPlayerProps) {
       </div>
 
       <div className="mt-4 flex items-center gap-3">
-        <span className="text-xs text-muted">Velocidad</span>
+        <span className="text-xs text-muted">{t("velocidad")}</span>
         <input
           type="range"
           min={0.5}

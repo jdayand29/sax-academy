@@ -2,10 +2,12 @@
 
 import { useEffect, useState } from "react";
 import { Check } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { completeLesson, loadProgress } from "@/lib/progress-store";
 import { cn } from "@/lib/utils";
 
 export function MarkLearnedButton({ lessonId }: { lessonId: string }) {
+  const t = useTranslations("noteDetail");
   const [done, setDone] = useState(false);
   const [mounted, setMounted] = useState(false);
 
@@ -39,7 +41,7 @@ export function MarkLearnedButton({ lessonId }: { lessonId: string }) {
       )}
     >
       <Check size={16} />
-      {done ? "Nota aprendida (+10 XP)" : "Marcar como aprendida"}
+      {done ? t("notaAprendida") : t("marcarAprendida")}
     </button>
   );
 }

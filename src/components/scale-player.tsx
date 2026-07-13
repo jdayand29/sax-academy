@@ -2,20 +2,24 @@
 
 import { useRef, useState } from "react";
 import { Play, Square } from "lucide-react";
+import { useTranslations } from "next-intl";
 import type { NoteData } from "@/lib/notes-data";
 import { playNoteSequence } from "@/lib/scale-audio";
 import { cn } from "@/lib/utils";
 
-const SPEEDS = [
-  { label: "Lento", duration: 0.7 },
-  { label: "Normal", duration: 0.42 },
-  { label: "Rápido", duration: 0.24 },
-];
+const DURATIONS = [0.7, 0.42, 0.24];
 
 export function ScalePlayer({ notes }: { notes: NoteData[] }) {
+  const t = useTranslations("scalePlayer");
   const [playing, setPlaying] = useState(false);
   const [speedIndex, setSpeedIndex] = useState(1);
   const sourcesRef = useRef<AudioBufferSourceNode[]>([]);
+
+  const speeds = [
+    { label: t("lento"), duration: DURATIONS[0] },
+    { label: t("normal"), duration: DURATIONS[1] },
+    { label: t("rapido"), duration: DURATIONS[2] },
+  ];
 
   const stop = () => {
     sourcesRef.current.forEach((s) => {
@@ -32,7 +36,7 @@ export function ScalePlayer({ notes }: { notes: NoteData[] }) {
   const play = async () => {
     stop();
     setPlaying(true);
-    const { endsAt, sources } = await playNoteSequence(notes, SPEEDS[speedIndex].duration);
+    const { endsAt, sources } = await playNoteSequence(notes, speeds[speedIndex].duration);
     sourcesRef.current = sources;
     const ctx = sources[0]?.context;
     const remainingMs = ctx ? (endsAt - ctx.currentTime) * 1000 : 0;
@@ -45,13 +49,13 @@ export function ScalePlayer({ notes }: { notes: NoteData[] }) {
         type="button"
         onClick={playing ? stop : play}
         className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brass-500 text-[#14120f] transition-transform hover:scale-105 active:scale-95"
-        aria-label={playing ? "Detener escala" : "Reproducir escala"}
+        aria-label={playing ? t("detenerEscala") : t("reproducirEscala")}
       >
         {playing ? <Square size={18} /> : <Play size={18} className="ml-0.5" />}
       </button>
 
       <div className="flex gap-1.5">
-        {SPEEDS.map((speed, i) => (
+        {speeds.map((speed, i) => (
           <button
             key={speed.label}
             onClick={() => setSpeedIndex(i)}
@@ -68,7 +72,7 @@ export function ScalePlayer({ notes }: { notes: NoteData[] }) {
       </div>
 
       <span className="text-sm text-muted">
-        {playing ? "Reproduciendo escala…" : `${notes.length} notas`}
+        {playing ? t("reproduciendo") : t("notas", { count: notes.length })}
       </span>
     </div>
   );

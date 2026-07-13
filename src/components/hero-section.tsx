@@ -1,10 +1,13 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import { ButtonLink } from "@/components/ui/button";
 import { ChevronDown } from "lucide-react";
 
 export function HeroSection() {
+  const t = useTranslations("home");
+
   return (
     <section className="relative flex min-h-[92vh] items-center overflow-hidden bg-[#0a0908]">
       <div className="absolute inset-0">
@@ -29,7 +32,7 @@ export function HeroSection() {
           transition={{ duration: 0.6 }}
           className="mb-6 inline-block rounded-full border border-brass-500/40 bg-brass-500/10 px-4 py-1.5 text-xs font-medium tracking-wide text-brass-400"
         >
-          La forma más clara de aprender saxofón
+          {t("badge")}
         </motion.span>
 
         <motion.h1
@@ -38,9 +41,9 @@ export function HeroSection() {
           transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
           className="mx-auto max-w-4xl text-balance text-4xl font-semibold tracking-tight text-white sm:text-6xl md:text-7xl"
         >
-          Aprende Saxofón de forma{" "}
+          {t("title")}{" "}
           <span className="bg-gradient-to-r from-brass-300 via-brass-400 to-brass-500 bg-clip-text text-transparent">
-            visual e interactiva
+            {t("titleHighlight")}
           </span>
         </motion.h1>
 
@@ -50,8 +53,7 @@ export function HeroSection() {
           transition={{ duration: 0.8, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
           className="mx-auto mt-6 max-w-xl text-lg text-white/70"
         >
-          Digitaciones claras, audio real de saxofón, afinador en tiempo real
-          y un metrónomo profesional — todo en un solo lugar.
+          {t("subtitle")}
         </motion.p>
 
         <motion.div
@@ -61,7 +63,7 @@ export function HeroSection() {
           className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row"
         >
           <ButtonLink href="/notas" size="lg" variant="primary">
-            Comenzar
+            {t("ctaComenzar")}
           </ButtonLink>
           <ButtonLink
             href="/escalas"
@@ -69,7 +71,7 @@ export function HeroSection() {
             variant="secondary"
             className="border-white/20 bg-white/5 text-white hover:border-brass-400 hover:text-brass-300"
           >
-            Explorar Escalas
+            {t("ctaExplorarEscalas")}
           </ButtonLink>
         </motion.div>
       </div>

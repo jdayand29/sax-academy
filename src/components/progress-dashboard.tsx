@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Flame, Music4, Star, Timer } from "lucide-react";
+import { useTranslations } from "next-intl";
 import {
   getLevel,
   loadProgress,
@@ -11,6 +12,7 @@ import {
 import { getNoteBySlug } from "@/lib/notes-data";
 
 export function ProgressDashboard() {
+  const t = useTranslations("progressDashboard");
   const [state, setState] = useState<ProgressState | null>(null);
   const [minutesInput, setMinutesInput] = useState("10");
 
@@ -32,10 +34,10 @@ export function ProgressDashboard() {
     .map((slug) => getNoteBySlug(slug)?.sharpEs ?? getNoteBySlug(slug)?.nameEs ?? slug);
 
   const stats = [
-    { icon: Star, label: "Nivel", value: level },
-    { icon: Music4, label: "XP", value: state.xp },
-    { icon: Flame, label: "Racha (días)", value: state.streakCurrent },
-    { icon: Timer, label: "Minutos practicados", value: state.totalPracticeMinutes },
+    { icon: Star, label: t("nivel"), value: level },
+    { icon: Music4, label: t("xp"), value: state.xp },
+    { icon: Flame, label: t("racha"), value: state.streakCurrent },
+    { icon: Timer, label: t("minutosPracticados"), value: state.totalPracticeMinutes },
   ];
 
   return (
@@ -54,12 +56,9 @@ export function ProgressDashboard() {
 
       <div className="mt-6 grid gap-6 md:grid-cols-2">
         <div className="rounded-2xl border border-border bg-surface p-6">
-          <h3 className="font-semibold">Últimas notas aprendidas</h3>
+          <h3 className="font-semibold">{t("ultimasNotas")}</h3>
           {recentNotes.length === 0 ? (
-            <p className="mt-3 text-sm text-muted">
-              Todavía no marcaste ninguna nota como aprendida. Ve a la sección
-              de Notas y empieza por Sol, La o Si.
-            </p>
+            <p className="mt-3 text-sm text-muted">{t("sinNotas")}</p>
           ) : (
             <ul className="mt-3 flex flex-wrap gap-2">
               {recentNotes.map((note, i) => (
@@ -72,11 +71,8 @@ export function ProgressDashboard() {
         </div>
 
         <div className="rounded-2xl border border-border bg-surface p-6">
-          <h3 className="font-semibold">Registrar sesión de práctica</h3>
-          <p className="mt-2 text-sm text-muted">
-            Suma los minutos que acabas de practicar para llevar tu cuenta y
-            mantener la racha.
-          </p>
+          <h3 className="font-semibold">{t("registrarSesion")}</h3>
+          <p className="mt-2 text-sm text-muted">{t("registrarDesc")}</p>
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -98,16 +94,13 @@ export function ProgressDashboard() {
               type="submit"
               className="rounded-full bg-brass-500 px-5 py-2 text-sm font-medium text-[#14120f] hover:bg-brass-400"
             >
-              Registrar
+              {t("registrar")}
             </button>
           </form>
         </div>
       </div>
 
-      <p className="mt-6 text-center text-xs text-muted">
-        Tu progreso se guarda solo en este navegador (localStorage) — no
-        requiere cuenta ni conexión.
-      </p>
+      <p className="mt-6 text-center text-xs text-muted">{t("localOnly")}</p>
     </div>
   );
 }

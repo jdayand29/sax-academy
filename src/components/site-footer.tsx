@@ -1,26 +1,29 @@
-import Link from "next/link";
+import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
 
-const COLUMNS = [
-  {
-    title: "Aprender",
-    links: [
-      { href: "/notas", label: "Notas" },
-      { href: "/escalas", label: "Escalas" },
-      { href: "/teoria", label: "Lectura musical" },
-      { href: "/acordes", label: "Acordes" },
-    ],
-  },
-  {
-    title: "Herramientas",
-    links: [
-      { href: "/afinador", label: "Afinador" },
-      { href: "/metronomo", label: "Metrónomo" },
-      { href: "/progreso", label: "Mi progreso" },
-    ],
-  },
-];
+export async function SiteFooter() {
+  const t = await getTranslations();
 
-export function SiteFooter() {
+  const columns = [
+    {
+      title: t("footer.aprender"),
+      links: [
+        { href: "/notas", label: t("nav.notas") },
+        { href: "/escalas", label: t("nav.escalas") },
+        { href: "/teoria", label: t("nav.teoria") },
+        { href: "/acordes", label: t("nav.acordes") },
+      ],
+    },
+    {
+      title: t("footer.herramientas"),
+      links: [
+        { href: "/afinador", label: t("nav.afinador") },
+        { href: "/metronomo", label: t("nav.metronomo") },
+        { href: "/progreso", label: t("nav.progreso") },
+      ],
+    },
+  ];
+
   return (
     <footer className="border-t border-border/60 bg-surface-muted/40">
       <div className="container-page grid gap-10 py-16 md:grid-cols-[1.5fr_1fr_1fr]">
@@ -32,12 +35,11 @@ export function SiteFooter() {
             Sax Academy
           </div>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
-            Aprende saxofón desde cero con una experiencia visual, interactiva
-            y guiada por escalas, ejercicios y sonido real de saxofón.
+            {t("footer.description")}
           </p>
         </div>
 
-        {COLUMNS.map((col) => (
+        {columns.map((col) => (
           <div key={col.title}>
             <h3 className="text-sm font-semibold text-foreground">{col.title}</h3>
             <ul className="mt-4 space-y-3">
@@ -57,8 +59,8 @@ export function SiteFooter() {
       </div>
 
       <div className="container-page flex flex-col gap-2 border-t border-border/60 py-6 text-xs text-muted md:flex-row md:items-center md:justify-between">
-        <p>© {new Date().getFullYear()} Sax Academy. Todos los derechos reservados.</p>
-        <p>Samples de saxofón cortesía de University of Iowa Electronic Music Studios.</p>
+        <p>© {new Date().getFullYear()} Sax Academy. {t("footer.rights")}</p>
+        <p>{t("footer.audioCourtesy")}</p>
       </div>
     </footer>
   );

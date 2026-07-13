@@ -1,65 +1,93 @@
 import { NOTES } from "./notes-data";
 import { SCALE_TYPES } from "./scales-data";
 import { CHORD_TYPES } from "./chords-data";
+import type { AppLocale } from "@/i18n/routing";
 
 export interface SearchItem {
   title: string;
   subtitle: string;
   href: string;
-  category: "Nota" | "Escala" | "Acorde" | "Herramienta" | "Página";
+  category: string;
   keywords: string;
 }
 
-const NOTE_ITEMS: SearchItem[] = NOTES.map((n) => ({
-  title: `${n.sharpEs ?? n.nameEs} (${n.sharpEn ?? n.nameEn})`,
-  subtitle: `Nota · ${n.frequency.toFixed(1)} Hz`,
-  href: `/notas/${n.slug}`,
-  category: "Nota",
-  keywords: `${n.nameEs} ${n.nameEn} ${n.sharpEs ?? ""} ${n.sharpEn ?? ""} ${n.flatEs ?? ""} ${n.flatEn ?? ""}`,
-}));
+interface SearchLabels {
+  nota: string;
+  escala: string;
+  acorde: string;
+  herramienta: string;
+  pagina: string;
+  afinador: string;
+  afinadorSub: string;
+  metronomo: string;
+  metronomoSub: string;
+  progreso: string;
+  progresoSub: string;
+  teoria: string;
+  teoriaSub: string;
+  escalasPage: string;
+  escalasPageSub: string;
+  notasPage: string;
+  notasPageSub: string;
+  acordesPage: string;
+  acordesPageSub: string;
+}
 
-const SCALE_ITEMS: SearchItem[] = SCALE_TYPES.map((s) => ({
-  title: s.nameEs,
-  subtitle: `Escala · ${s.nameEn}`,
-  href: `/escalas/${s.slug}`,
-  category: "Escala",
-  keywords: `${s.nameEs} ${s.nameEn}`,
-}));
+export function buildSearchIndex(locale: AppLocale, labels: SearchLabels) {
+  const noteItems: SearchItem[] = NOTES.map((n) => ({
+    title: `${n.sharpEs ?? n.nameEs} (${n.sharpEn ?? n.nameEn})`,
+    subtitle: `${labels.nota} · ${n.frequency.toFixed(1)} Hz`,
+    href: `/notas/${n.slug}`,
+    category: labels.nota,
+    keywords: `${n.nameEs} ${n.nameEn} ${n.sharpEs ?? ""} ${n.sharpEn ?? ""} ${n.flatEs ?? ""} ${n.flatEn ?? ""}`,
+  }));
 
-const CHORD_ITEMS: SearchItem[] = CHORD_TYPES.map((c) => ({
-  title: c.nameEs,
-  subtitle: `Acorde · ${c.symbol}`,
-  href: "/acordes",
-  category: "Acorde",
-  keywords: `${c.nameEs} ${c.nameEn} ${c.symbol} acorde`,
-}));
+  const scaleItems: SearchItem[] = SCALE_TYPES.map((s) => ({
+    title: s.name[locale] ?? s.name.es,
+    subtitle: `${labels.escala} · ${s.nameEn}`,
+    href: `/escalas/${s.slug}`,
+    category: labels.escala,
+    keywords: `${s.name.es} ${s.name.en} ${s.name.pt}`,
+  }));
 
-const TOOL_AND_PAGE_ITEMS: SearchItem[] = [
-  { title: "Afinador", subtitle: "Herramienta en tiempo real", href: "/afinador", category: "Herramienta", keywords: "afinador tuner microfono cents" },
-  { title: "Metrónomo", subtitle: "Herramienta de tempo", href: "/metronomo", category: "Herramienta", keywords: "metronomo tempo bpm compas" },
-  { title: "Mi progreso", subtitle: "Nivel, XP y racha", href: "/progreso", category: "Página", keywords: "progreso nivel xp racha practica" },
-  { title: "Lectura musical", subtitle: "Teoría: pentagrama, compases, silencios", href: "/teoria", category: "Página", keywords: "teoria pentagrama clave silencios ligaduras alteraciones intervalos" },
-  { title: "Escalas", subtitle: "Equivalencia de notas y tipos de escala", href: "/escalas", category: "Página", keywords: "escalas equivalencia sostenidos bemoles" },
-  { title: "Notas", subtitle: "Todas las notas del saxofón", href: "/notas", category: "Página", keywords: "notas digitacion" },
-  { title: "Acordes", subtitle: "Teoría de acordes y arpegios", href: "/acordes", category: "Página", keywords: "acordes arpegios triadas septimas" },
-];
+  const chordItems: SearchItem[] = CHORD_TYPES.map((c) => ({
+    title: c.name[locale] ?? c.name.es,
+    subtitle: `${labels.acorde} · ${c.symbol}`,
+    href: "/acordes",
+    category: labels.acorde,
+    keywords: `${c.name.es} ${c.name.en} ${c.name.pt} ${c.symbol}`,
+  }));
 
-export const SEARCH_INDEX: SearchItem[] = [
-  ...TOOL_AND_PAGE_ITEMS,
-  ...NOTE_ITEMS,
-  ...SCALE_ITEMS,
-  ...CHORD_ITEMS,
-];
+  const toolAndPageItems: SearchItem[] = [
+    { title: labels.afinador, subtitle: labels.afinadorSub, href: "/afinador", category: labels.herramienta, keywords: "afinador tuner microfono cents" },
+    { title: labels.metronomo, subtitle: labels.metronomoSub, href: "/metronomo", category: labels.herramienta, keywords: "metronomo metronome tempo bpm compas" },
+    { title: labels.progreso, subtitle: labels.progresoSub, href: "/progreso", category: labels.pagina, keywords: "progreso progress nivel xp racha practica" },
+    { title: labels.teoria, subtitle: labels.teoriaSub, href: "/teoria", category: labels.pagina, keywords: "teoria theory pentagrama clave silencios ligaduras alteraciones intervalos" },
+    { title: labels.escalasPage, subtitle: labels.escalasPageSub, href: "/escalas", category: labels.pagina, keywords: "escalas scales equivalencia sostenidos bemoles" },
+    { title: labels.notasPage, subtitle: labels.notasPageSub, href: "/notas", category: labels.pagina, keywords: "notas notes digitacion fingering" },
+    { title: labels.acordesPage, subtitle: labels.acordesPageSub, href: "/acordes", category: labels.pagina, keywords: "acordes chords arpegios triadas septimas" },
+  ];
 
-export function searchItems(query: string, limit = 8): SearchItem[] {
+  return {
+    all: [...toolAndPageItems, ...noteItems, ...scaleItems, ...chordItems],
+    toolAndPageItems,
+  };
+}
+
+export function searchItems(
+  query: string,
+  index: { all: SearchItem[]; toolAndPageItems: SearchItem[] },
+  limit = 8
+): SearchItem[] {
   const q = query.trim().toLowerCase();
-  if (!q) return TOOL_AND_PAGE_ITEMS.slice(0, limit);
+  if (!q) return index.toolAndPageItems.slice(0, limit);
 
-  return SEARCH_INDEX.map((item) => {
-    const haystack = `${item.title} ${item.subtitle} ${item.keywords}`.toLowerCase();
-    const idx = haystack.indexOf(q);
-    return { item, idx };
-  })
+  return index.all
+    .map((item) => {
+      const haystack = `${item.title} ${item.subtitle} ${item.keywords}`.toLowerCase();
+      const idx = haystack.indexOf(q);
+      return { item, idx };
+    })
     .filter(({ idx }) => idx !== -1)
     .sort((a, b) => a.idx - b.idx)
     .slice(0, limit)

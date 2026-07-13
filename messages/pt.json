@@ -1,0 +1,298 @@
+{
+  "layout": {
+    "skipToContent": "Pular para o conteúdo principal"
+  },
+  "nav": {
+    "escalas": "Escalas",
+    "notas": "Notas",
+    "acordes": "Acordes",
+    "teoria": "Teoria",
+    "afinador": "Afinador",
+    "metronomo": "Metrônomo",
+    "progreso": "Meu progresso",
+    "buscar": "Buscar",
+    "abrirMenu": "Abrir menu",
+    "cambiarModoClaro": "Mudar para modo claro",
+    "cambiarModoOscuro": "Mudar para modo escuro"
+  },
+  "seo": {
+    "siteTitle": "Sax Academy — Aprenda Saxofone de forma visual e interativa",
+    "siteDescription": "A plataforma mais completa para aprender saxofone do zero: escalas, digitações, afinador em tempo real, metrônomo profissional e exercícios guiados.",
+    "ogDescription": "Escalas, digitações, afinador, metrônomo e exercícios guiados para aprender saxofone do zero.",
+    "twitterDescription": "Aprenda saxofone de forma visual e interativa.",
+    "courseDescription": "Curso interativo para aprender saxofone: notas, digitações, escalas, acordes, teoria musical, afinador e metrônomo."
+  },
+  "footer": {
+    "description": "Aprenda saxofone do zero com uma experiência visual, interativa e guiada por escalas, exercícios e som real de saxofone.",
+    "aprender": "Aprender",
+    "herramientas": "Ferramentas",
+    "rights": "Todos os direitos reservados.",
+    "audioCourtesy": "Amostras de saxofone cortesia da University of Iowa Electronic Music Studios."
+  },
+  "difficulty": {
+    "principiante": "Iniciante",
+    "intermedio": "Intermediário",
+    "avanzado": "Avançado"
+  },
+  "home": {
+    "badge": "A forma mais clara de aprender saxofone",
+    "title": "Aprenda Saxofone de forma",
+    "titleHighlight": "visual e interativa",
+    "subtitle": "Digitações claras, áudio real de saxofone, afinador em tempo real e um metrônomo profissional — tudo em um só lugar.",
+    "ctaComenzar": "Começar",
+    "ctaExplorarEscalas": "Explorar Escalas",
+    "featuresTitle": "Tudo o que você precisa para começar bem",
+    "featuresSubtitle": "Uma plataforma pensada como um app da Apple, com a profundidade pedagógica de um método profissional de saxofone.",
+    "feature1Title": "Notas e digitações",
+    "feature1Desc": "Cada nota com sua digitação exata, equivalência em espanhol e inglês, e áudio real de saxofone.",
+    "feature2Title": "Afinador em tempo real",
+    "feature2Desc": "Use o microfone para ver se sua nota está aguda, grave ou afinada, com precisão em cents.",
+    "feature3Title": "Metrônomo profissional",
+    "feature3Desc": "De 40 a 240 BPM, com tap tempo, acentos e todos os compassos habituais.",
+    "feature4Title": "Progresso e sequência",
+    "feature4Desc": "Acompanhe seu nível, XP, lições concluídas e tempo praticado em um perfil pessoal.",
+    "exploreNotesTitle": "Explore as notas",
+    "exploreNotesDesc": "Cada nota tem sua ficha completa: digitação, áudio, vídeo, frequência e dicas para conseguir um som limpo.",
+    "verTodas": "Ver todas as notas e escalas",
+    "ctaFinalTitle": "Seu primeiro som limpo está a um clique de distância",
+    "ctaFinalDesc": "Comece com Sol, Lá e Si — as três primeiras notas de quase qualquer método de saxofone.",
+    "ctaFinalButton": "Começar com Sol"
+  },
+  "notesIndex": {
+    "eyebrow": "Notas",
+    "title": "Comece por uma nota",
+    "subtitle": "Dó a Dó, a oitava completa. Cada ficha inclui digitação interativa, áudio real de saxofone e exercícios guiados."
+  },
+  "noteCard": {
+    "verFicha": "Ver ficha →"
+  },
+  "noteDetail": {
+    "volverEscalas": "← Voltar para Escalas",
+    "enarmonico": "Enarmônico",
+    "explicacion": "Explicação",
+    "consejos": "Dicas",
+    "videoTitle": "Vídeo da técnica",
+    "videoDesc": "Posicionamento da boca, como soprar, erros comuns e como conseguir um som limpo em {nombre}.",
+    "ejerciciosTitle": "Exercícios",
+    "ejerciciosDesc": "Pratique {nombre} em três níveis progressivos de dificuldade.",
+    "marcarAprendida": "Marcar como aprendida",
+    "notaAprendida": "Nota aprendida (+10 XP)",
+    "audioLabel": "Áudio real de saxofone — {nombre}"
+  },
+  "escalasPage": {
+    "eyebrow": "Escalas",
+    "title": "Equivalência de notas",
+    "subtitle": "O mesmo som, dois idiomas. Aprenda a transitar entre a notação em espanhol/português (Dó, Ré, Mi…) e a anglo-saxônica (C, D, E…) usada em partituras, apps e bandas internacionais.",
+    "colEspanol": "Português",
+    "colIngles": "Inglês",
+    "accidentalsTitle": "Sustenidos (♯) e bemóis (♭)",
+    "accidentalsDesc": "Um sustenido (♯) sobe uma nota meio tom; um bemol (♭) desce meio tom. Muitas vezes dois nomes diferentes soam exatamente igual — chamam-se notas <strong>enarmônicas</strong>. Por exemplo, Dó# e Ré♭ são a mesma tecla no saxofone.",
+    "colSostenidoEs": "Sustenido (PT)",
+    "colSostenidoEn": "Sustenido (EN)",
+    "colBemolEs": "Bemol (PT)",
+    "colBemolEn": "Bemol (EN)",
+    "scaleTypesTitle": "Tipos de escala",
+    "scaleTypesDesc": "Cada escala com sua notação, áudio real de saxofone tocado nota a nota, digitação e exercícios progressivos.",
+    "verEscala": "Ver escala →",
+    "allNotesTitle": "Todas as notas",
+    "fichasDisponibles": "{count} fichas disponíveis"
+  },
+  "scaleDetail": {
+    "volver": "← Voltar para Escalas",
+    "tonica": "tônica Dó (C4)",
+    "notasDigitacion": "Notas e digitação",
+    "consejos": "Dicas",
+    "videoTitle": "Vídeo da técnica",
+    "ejerciciosTitle": "Exercícios"
+  },
+  "scalePlayer": {
+    "lento": "Lento",
+    "normal": "Normal",
+    "rapido": "Rápido",
+    "reproduciendo": "Tocando escala…",
+    "notas": "{count} notas",
+    "detenerEscala": "Parar escala",
+    "reproducirEscala": "Tocar escala"
+  },
+  "chordsPage": {
+    "eyebrow": "Acordes",
+    "title": "Acordes e arpejos",
+    "intro": "O saxofone é um instrumento monofônico: você não pode tocar várias notas ao mesmo tempo. Mas entender como os acordes são construídos permite tocar suas notas em sequência — o <strong>arpejo</strong> — algo essencial para improvisar sobre uma progressão harmônica.",
+    "howBuiltTitle": "Como se constrói um acorde?",
+    "howBuiltDesc": "Empilham-se intervalos de terça sobre uma nota fundamental. Uma tríade usa fundamental + terça + quinta; um acorde de sétima adiciona mais uma terça em cima. Se essas terças são maiores ou menores é o que define a cor do acorde: maior, menor, aumentado, diminuto, etc.",
+    "typesTitle": "Tipos de acorde",
+    "typesDesc": "Cada cartão mostra o acorde em bloco e depois desmembrado como arpejo — toque em reproduzir para ouvi-lo com áudio real de saxofone, nota a nota.",
+    "applicationTitle": "Aplicação no saxofone",
+    "applicationDesc": "Quando você improvisa sobre uma progressão de acordes, tocar as notas do arpejo correspondente (fundamental, terça, quinta e sétima) quase sempre &ldquo;funciona&rdquo; harmonicamente. É o primeiro recurso melódico ensinado nos métodos de improvisação de jazz, antes de passar para escalas e alterações mais avançadas."
+  },
+  "teoriaPage": {
+    "eyebrow": "Teoria",
+    "title": "Leitura musical",
+    "subtitle": "Os fundamentos para ler uma partitura: o pentagrama, a clave de sol, pausas, compassos, ligaduras, alterações e intervalos — com notação real gerada no navegador.",
+    "pentagramaTitle": "O pentagrama e a clave de sol",
+    "pentagramaDesc": "Cinco linhas e quatro espaços sobre os quais as notas são escritas. A clave de sol fixa que a segunda linha corresponde a Sol4, e a partir daí todas as outras se ordenam.",
+    "compasesTitle": "Compassos",
+    "compasesDesc": "O compasso indica quantos tempos há em cada medida e qual figura vale um tempo. Aqui estão os mais comuns no repertório de saxofone.",
+    "silenciosTitle": "Pausas",
+    "silenciosDesc": "Uma pausa indica quanto tempo você deve ficar em silêncio. Sua duração funciona igual às notas: semibreve, mínima, semínima e colcheia.",
+    "alteracionesTitle": "Alterações",
+    "alteracionesDesc": "O sustenido (♯) sobe meio tom, o bemol (♭) desce meio tom e o bequadro (♮) cancela uma alteração anterior.",
+    "ligadurasTitle": "Ligaduras",
+    "ligadurasDesc": "Uma ligadura de prolongação une duas notas da mesma altura e soma suas durações: aqui uma mínima ligada a uma semínima soa como uma única nota de três tempos.",
+    "intervalosTitle": "Intervalos",
+    "intervalosDesc": "A distância entre duas notas, medida em semitons. Reconhecê-los de ouvido é essencial para afinar e para improvisar.",
+    "segundaMayor": "Segunda maior",
+    "terceraMayor": "Terça maior",
+    "quintaJusta": "Quinta justa",
+    "octava": "Oitava",
+    "semitonos": "{count} semitons"
+  },
+  "afinadorPage": {
+    "eyebrow": "Ferramenta",
+    "title": "Afinador",
+    "subtitle": "Ative o microfone e toque uma nota sustentada. Você verá em tempo real se está afinada, aguda ou grave, e por quantos cents.",
+    "privacyNote": "O navegador vai pedir permissão para usar o microfone. O áudio é processado localmente no seu dispositivo: nunca é gravado nem enviado a nenhum servidor."
+  },
+  "tuner": {
+    "tocaNota": "Toque uma nota",
+    "gradosGrave": "-50¢ grave",
+    "afinado": "Afinado",
+    "gradosAgudo": "+50¢ agudo",
+    "afinadoCheck": "Afinado ✓",
+    "demasiadoAlto": "{cents}¢ agudo demais",
+    "demasiadoBajo": "{cents}¢ grave demais",
+    "activarMicrofono": "Ativar microfone",
+    "detenerAfinador": "Parar afinador",
+    "errorMicrofono": "Não foi possível acessar o microfone. Verifique as permissões do navegador."
+  },
+  "metronomoPage": {
+    "eyebrow": "Ferramenta",
+    "title": "Metrônomo",
+    "subtitle": "Timing preciso em nível de amostra com Web Audio API — sem atrasos nem desajustes, mesmo com o navegador ocupado."
+  },
+  "metronome": {
+    "bajarTempo": "Diminuir tempo",
+    "subirTempo": "Aumentar tempo",
+    "iniciar": "Iniciar metrônomo",
+    "pausar": "Pausar metrônomo",
+    "tapTempo": "Tap Tempo",
+    "compas": "Compasso",
+    "sonidoClick": "Som do click",
+    "click": "Click",
+    "beep": "Beep",
+    "madera": "Madeira",
+    "acentuarPrimerTiempo": "Acentuar primeiro tempo"
+  },
+  "progresoPage": {
+    "eyebrow": "Perfil",
+    "title": "Meu progresso"
+  },
+  "progressDashboard": {
+    "nivel": "Nível",
+    "xp": "XP",
+    "racha": "Sequência (dias)",
+    "minutosPracticados": "Minutos praticados",
+    "ultimasNotas": "Últimas notas aprendidas",
+    "sinNotas": "Você ainda não marcou nenhuma nota como aprendida. Vá até a seção de Notas e comece com Sol, Lá ou Si.",
+    "registrarSesion": "Registrar sessão de prática",
+    "registrarDesc": "Some os minutos que você acabou de praticar para manter sua contagem e sua sequência.",
+    "registrar": "Registrar",
+    "localOnly": "Seu progresso é salvo apenas neste navegador (localStorage) — não requer conta nem conexão."
+  },
+  "search": {
+    "placeholder": "Busque notas, escalas, acordes, ferramentas…",
+    "ariaLabel": "Buscar na Sax Academy",
+    "cerrar": "Fechar busca",
+    "sinResultados": "Nenhum resultado para \"{query}\"",
+    "categoriaNota": "Nota",
+    "categoriaEscala": "Escala",
+    "categoriaAcorde": "Acorde",
+    "categoriaHerramienta": "Ferramenta",
+    "categoriaPagina": "Página",
+    "afinadorSub": "Ferramenta em tempo real",
+    "metronomoSub": "Ferramenta de tempo",
+    "progresoSub": "Nível, XP e sequência",
+    "teoriaSub": "Teoria: pentagrama, compassos, pausas",
+    "escalasPageSub": "Equivalência de notas e tipos de escala",
+    "notasPageSub": "Todas as notas do saxofone",
+    "acordesPageSub": "Teoria de acordes e arpejos"
+  },
+  "admin": {
+    "eyebrow": "Admin",
+    "title": "Painel de administração",
+    "subtitle": "Gerencie notas, escalas, exercícios e arquivos de mídia do site.",
+    "warningTitle": "Este painel ainda não persiste nem publica arquivos.",
+    "warningDesc": "Não há backend conectado, então o que você adicionar aqui é salvo apenas como <strong>rascunho local</strong> neste navegador (nada é enviado a um servidor, não é visível para outros usuários, e não há autenticação real). Para publicar conteúdo de verdade, conecte um backend (Supabase Storage, S3, etc.) e essas mesmas telas podem ser conectadas a essa API.",
+    "notasPublicadas": "Notas publicadas",
+    "escalasPublicadas": "Escalas publicadas",
+    "acordesPublicados": "Acordes publicados",
+    "borradoresPendientes": "Rascunhos pendentes",
+    "agregarContenido": "Adicionar conteúdo",
+    "titulo": "Título",
+    "tituloPlaceholder": "Ex. Exercício de arpejos em Dó maior",
+    "notasDescripcion": "Notas / descrição",
+    "notasPlaceholder": "Objetivo, nível, contexto…",
+    "archivo": "Arquivo",
+    "seleccionarArchivo": "Selecionar arquivo…",
+    "guardarBorrador": "Salvar rascunho",
+    "borradores": "Rascunhos",
+    "sinBorradores": "Ainda não há rascunhos.",
+    "descartar": "Descartar rascunho {title}",
+    "contenidoPublicado": "Conteúdo publicado",
+    "contenidoPublicadoDesc": "Vem diretamente dos dados do site (somente leitura a partir daqui).",
+    "tipoNota": "Nota",
+    "tipoEscala": "Escala",
+    "tipoEjercicio": "Exercício",
+    "tipoVideo": "Vídeo",
+    "tipoAudio": "Áudio",
+    "tipoPdf": "PDF",
+    "tipoImagen": "Imagem"
+  },
+  "exercises": {
+    "principiante": "Iniciante",
+    "intermedio": "Intermediário",
+    "avanzado": "Avançado",
+    "pdf": "PDF",
+    "min": "min"
+  },
+  "videoPlaceholder": {
+    "pendingText": "Vídeo pendente de publicação — poderá ser incorporado do YouTube ou enviado pelo painel admin."
+  },
+  "fingering": {
+    "diagramaLlaves": "Diagrama de chaves",
+    "dedosPorMano": "Dedos por mão",
+    "saxofonCompleto": "Saxofone completo",
+    "llavePresionada": "Chave pressionada",
+    "llaveLibre": "Chave livre",
+    "manoIzquierda": "Mão esquerda",
+    "manoDerecha": "Mão direita",
+    "manoRelajada": "Esta mão permanece relaxada, sem pressionar chaves.",
+    "vistaGeneral": "Vista geral do instrumento — as chaves ativas para esta nota aparecem em dourado.",
+    "pulgar": "Polegar",
+    "indice": "Indicador",
+    "medio": "Médio",
+    "anular": "Anular",
+    "menique": "Mindinho"
+  },
+  "audioPlayer": {
+    "cargando": "Carregando…",
+    "errorCarga": "Não foi possível carregar o áudio",
+    "reproduciendo": "Tocando…",
+    "listo": "Pronto para tocar",
+    "reproducirAudio": "Tocar áudio",
+    "detenerAudio": "Parar áudio",
+    "repetirBucle": "Repetir em loop",
+    "velocidad": "Velocidade"
+  },
+  "noteExerciseGoals": {
+    "goal1": "Som longo sustentado em {name} durante 4 tempos, repetido 8 vezes, cuidando da estabilidade do ar.",
+    "goal2": "Ligados de {name} para as notas vizinhas, trabalhando transições suaves sem cortar o som.",
+    "goal3": "Padrão rítmico com {name} em diferentes dinâmicas (piano, forte) e articulações (legato, staccato).",
+    "pdfTitle": "PDF disponível em breve"
+  },
+  "scaleExerciseGoals": {
+    "goal1": "Toque {name} ascendente e descendente em semínimas a 60 BPM, cuidando da digitação de cada nota.",
+    "goal2": "Toque {name} em terças (pulando uma nota) ascendente e descendente, a 80 BPM.",
+    "goal3": "Improvise uma frase curta de 4 compassos usando apenas as notas de {name}, sem repetir o mesmo padrão duas vezes."
+  }
+}

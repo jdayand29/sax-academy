@@ -2,26 +2,9 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { SAX_KEYS } from "@/lib/fingering-keys";
+import { useTranslations } from "next-intl";
+import { SAX_KEYS, type Finger } from "@/lib/fingering-keys";
 import { cn } from "@/lib/utils";
-
-const FINGER_LABELS: Record<string, string> = {
-  octave: "Pulgar izquierdo",
-  lh1: "Índice izquierdo",
-  lh2: "Medio izquierdo",
-  lh3: "Anular izquierdo",
-  bis: "Índice izquierdo (llave Bis)",
-  gsharp: "Meñique izquierdo",
-  lowCs: "Meñique izquierdo",
-  lowB: "Meñique izquierdo",
-  lowBb: "Meñique izquierdo",
-  rh1: "Índice derecho",
-  rh2: "Medio derecho",
-  rh3: "Anular derecho",
-  sideFs: "Índice derecho (lateral)",
-  lowC: "Meñique derecho",
-  lowEb: "Meñique derecho",
-};
 
 interface FingeringDiagramProps {
   fingering: string[];
@@ -30,19 +13,20 @@ interface FingeringDiagramProps {
 type View = "keys" | "hands" | "full";
 
 export function FingeringDiagram({ fingering }: FingeringDiagramProps) {
+  const t = useTranslations("fingering");
   const [view, setView] = useState<View>("keys");
   const pressed = new Set(fingering);
+
+  const tabs: { id: View; label: string }[] = [
+    { id: "keys", label: t("diagramaLlaves") },
+    { id: "hands", label: t("dedosPorMano") },
+    { id: "full", label: t("saxofonCompleto") },
+  ];
 
   return (
     <div className="rounded-3xl border border-border bg-surface p-6 md:p-8">
       <div className="mb-6 flex flex-wrap gap-2">
-        {(
-          [
-            { id: "keys", label: "Diagrama de llaves" },
-            { id: "hands", label: "Dedos por mano" },
-            { id: "full", label: "Saxofón completo" },
-          ] as { id: View; label: string }[]
-        ).map((tab) => (
+        {tabs.map((tab) => (
           <button
             key={tab.id}
             onClick={() => setView(tab.id)}
@@ -66,6 +50,7 @@ export function FingeringDiagram({ fingering }: FingeringDiagramProps) {
 }
 
 function KeysView({ pressed }: { pressed: Set<string> }) {
+  const t = useTranslations("fingering");
   return (
     <div className="grid gap-8 md:grid-cols-[1fr_auto]">
       <div className="relative mx-auto aspect-[3/5] w-full max-w-xs">
@@ -100,10 +85,10 @@ function KeysView({ pressed }: { pressed: Set<string> }) {
 
       <ul className="flex flex-col gap-2 self-center text-sm">
         <li className="flex items-center gap-2 text-muted">
-          <span className="h-3 w-3 rounded-full bg-brass-500" /> Llave presionada
+          <span className="h-3 w-3 rounded-full bg-brass-500" /> {t("llavePresionada")}
         </li>
         <li className="flex items-center gap-2 text-muted">
-          <span className="h-3 w-3 rounded-full border-2 border-border bg-surface" /> Llave libre
+          <span className="h-3 w-3 rounded-full border-2 border-border bg-surface" /> {t("llaveLibre")}
         </li>
       </ul>
     </div>
@@ -111,35 +96,42 @@ function KeysView({ pressed }: { pressed: Set<string> }) {
 }
 
 function HandsView({ pressed }: { pressed: Set<string> }) {
+  const t = useTranslations("fingering");
   const left = SAX_KEYS.filter((k) => k.hand === "L" && pressed.has(k.id));
   const right = SAX_KEYS.filter((k) => k.hand === "R" && pressed.has(k.id));
 
   return (
     <div className="grid gap-8 sm:grid-cols-2">
-      <HandCard title="Mano izquierda" activeKeys={left} />
-      <HandCard title="Mano derecha" activeKeys={right} />
+      <HandCard title={t("manoIzquierda")} activeFingers={left.map((k) => k.finger)} />
+      <HandCard title={t("manoDerecha")} activeFingers={right.map((k) => k.finger)} />
     </div>
   );
 }
 
 function HandCard({
   title,
-  activeKeys,
+  activeFingers,
 }: {
   title: string;
-  activeKeys: { id: string; label: string }[];
+  activeFingers: Finger[];
 }) {
-  const fingers = ["Pulgar", "Índice", "Medio", "Anular", "Meñique"];
-  const activeFingerNames = new Set(
-    activeKeys.map((k) => FINGER_LABELS[k.id]?.split(" ")[0])
-  );
+  const t = useTranslations("fingering");
+  const fingers: Finger[] = ["thumb", "index", "middle", "ring", "pinky"];
+  const activeSet = new Set(activeFingers);
+  const FINGER_KEY: Record<Finger, string> = {
+    thumb: "pulgar",
+    index: "indice",
+    middle: "medio",
+    ring: "anular",
+    pinky: "menique",
+  };
 
   return (
     <div className="rounded-2xl bg-surface-muted p-6">
       <h3 className="mb-4 text-sm font-semibold text-foreground">{title}</h3>
       <div className="flex flex-col gap-2">
         {fingers.map((finger) => {
-          const active = activeFingerNames.has(finger);
+          const active = activeSet.has(finger);
           return (
             <div
               key={finger}
@@ -150,7 +142,7 @@ function HandCard({
                   : "border-border text-muted"
               )}
             >
-              <span>{finger}</span>
+              <span>{t(FINGER_KEY[finger])}</span>
               <span
                 className={cn(
                   "h-2.5 w-2.5 rounded-full",
@@ -161,14 +153,15 @@ function HandCard({
           );
         })}
       </div>
-      {activeKeys.length === 0 && (
-        <p className="mt-3 text-xs text-muted">Esta mano permanece relajada, sin presionar llaves.</p>
+      {activeFingers.length === 0 && (
+        <p className="mt-3 text-xs text-muted">{t("manoRelajada")}</p>
       )}
     </div>
   );
 }
 
 function FullSaxView({ pressed }: { pressed: Set<string> }) {
+  const t = useTranslations("fingering");
   return (
     <div className="mx-auto max-w-sm">
       <svg viewBox="0 0 100 140" className="h-auto w-full">
@@ -191,10 +184,7 @@ function FullSaxView({ pressed }: { pressed: Set<string> }) {
           );
         })}
       </svg>
-      <p className="mt-4 text-center text-xs text-muted">
-        Vista general del instrumento — las llaves activas para esta nota se
-        muestran en dorado.
-      </p>
+      <p className="mt-4 text-center text-xs text-muted">{t("vistaGeneral")}</p>
     </div>
   );
 }

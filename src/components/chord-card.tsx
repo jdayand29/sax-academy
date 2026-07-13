@@ -1,34 +1,42 @@
 "use client";
 
+import { useLocale } from "next-intl";
 import { CHORD_TYPES, getChordNotes, type ChordType } from "@/lib/chords-data";
+import type { AppLocale } from "@/i18n/routing";
 import { VexStaff } from "@/components/vex-staff";
 import { ScalePlayer } from "@/components/scale-player";
 
 export function ChordCard({ chord }: { chord: ChordType }) {
+  const locale = useLocale() as AppLocale;
   const notes = getChordNotes(chord);
   const stacked = `(${notes.map((n) => `${n.pitchClass}${n.octave}`).join(" ")})/q`;
   const arpeggio = notes.map((n) => `${n.pitchClass}${n.octave}/q`).join(", ");
   const easyScoreNotes = `${stacked}, ${arpeggio}`;
   const time = `${notes.length + 1}/4`;
+  const degreeLabels = chord.degreeLabels[locale] ?? chord.degreeLabels.es;
 
   return (
     <div className="rounded-2xl border border-border bg-surface p-6">
       <div className="flex items-start justify-between">
         <div>
           <span className="text-xs font-medium uppercase tracking-wide text-accent">
-            {chord.category}
+            {chord.category[locale] ?? chord.category.es}
           </span>
-          <h3 className="mt-1 text-lg font-semibold">{chord.nameEs}</h3>
+          <h3 className="mt-1 text-lg font-semibold">
+            {chord.name[locale] ?? chord.name.es}
+          </h3>
           <p className="text-sm text-muted">
-            {chord.nameEn} · <span className="font-mono">{chord.symbol}</span>
+            <span className="font-mono">{chord.symbol}</span>
           </p>
         </div>
       </div>
 
-      <p className="mt-3 text-sm leading-relaxed text-muted">{chord.description}</p>
+      <p className="mt-3 text-sm leading-relaxed text-muted">
+        {chord.description[locale] ?? chord.description.es}
+      </p>
 
       <div className="mt-4 flex flex-wrap gap-1.5">
-        {chord.degreeLabels.map((label, i) => (
+        {degreeLabels.map((label, i) => (
           <span
             key={label}
             className="rounded-full bg-surface-muted px-2.5 py-1 text-xs text-muted"
