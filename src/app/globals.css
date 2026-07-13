@@ -1,26 +1,142 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fafaf9;
+  --foreground: #14120f;
+  --surface: #ffffff;
+  --surface-muted: #f2efea;
+  --border: #e6e2da;
+  --muted: #6f6a61;
+
+  --brass-50: #fdf8ee;
+  --brass-100: #f8ecd2;
+  --brass-200: #f0d8a3;
+  --brass-300: #e6bd6c;
+  --brass-400: #dba648;
+  --brass-500: #cf9330;
+  --brass-600: #b07423;
+  --brass-700: #8c581e;
+  --brass-800: #71461f;
+  --brass-900: #5e3b1d;
+}
+
+:root[data-theme="dark"] {
+  --background: #0a0908;
+  --foreground: #f3efe7;
+  --surface: #131211;
+  --surface-muted: #1b1917;
+  --border: #2a2725;
+  --muted: #9a948a;
+
+  --brass-50: #5e3b1d;
+  --brass-100: #71461f;
+  --brass-200: #8c581e;
+  --brass-300: #b07423;
+  --brass-400: #cf9330;
+  --brass-500: #dba648;
+  --brass-600: #e6bd6c;
+  --brass-700: #f0d8a3;
+  --brass-800: #f8ecd2;
+  --brass-900: #fdf8ee;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --background: #0a0908;
+    --foreground: #f3efe7;
+    --surface: #131211;
+    --surface-muted: #1b1917;
+    --border: #2a2725;
+    --muted: #9a948a;
+
+    --brass-50: #5e3b1d;
+    --brass-100: #71461f;
+    --brass-200: #8c581e;
+    --brass-300: #b07423;
+    --brass-400: #cf9330;
+    --brass-500: #dba648;
+    --brass-600: #e6bd6c;
+    --brass-700: #f0d8a3;
+    --brass-800: #f8ecd2;
+    --brass-900: #fdf8ee;
+  }
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border);
+  --color-muted: var(--muted);
+
+  --color-brass-50: var(--brass-50);
+  --color-brass-100: var(--brass-100);
+  --color-brass-200: var(--brass-200);
+  --color-brass-300: var(--brass-300);
+  --color-brass-400: var(--brass-400);
+  --color-brass-500: var(--brass-500);
+  --color-brass-600: var(--brass-600);
+  --color-brass-700: var(--brass-700);
+  --color-brass-800: var(--brass-800);
+  --color-brass-900: var(--brass-900);
+
+  /* Texto/iconos "de marca" sobre el fondo de página: brass-500 solo
+     alcanza ~2.6:1 de contraste en modo claro (falla WCAG AA 4.5:1).
+     brass-700 ya está pensado como el extremo invertido de la escala
+     (claro en modo oscuro, oscuro en modo claro) y sí cumple ~5.7:1. */
+  --color-accent: var(--brass-700);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+::selection {
+  background: var(--brass-300);
+  color: #14120f;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.container-page {
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .container-page {
+    padding-inline: 2.5rem;
+  }
 }
