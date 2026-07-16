@@ -1,0 +1,36 @@
+import { createServerClient } from "@supabase/ssr";
+import { cookies } from "next/headers";
+
+/**
+ * Cliente de Supabase para Server Components y Server Actions (ADR-002:
+ * Server Actions son el único patrón de mutación en v1). `cookies()` es
+ * async en esta versión de Next.js — ver node_modules/next/dist/docs.
+ *
+ * El `setAll` puede fallar si se llama desde un Server Component puro (que
+ * no puede escribir cookies); se ignora ese error porque el middleware
+ * (AUTH-004) es responsable de refrescar la sesión en ese caso.
+ */
+export async function createClient() {
+  const cookieStore = await cookies();
+
+  return createServerClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    {
+      cookies: {
+        getAll() {
+          return cookieStore.getAll();
+        },
+        setAll(cookiesToSet) {
+          try {
+            cookiesToSet.forEach(({ name, value, options }) =>
+              cookieStore.set(name, value, options)
+            );
+          } catch {
+            // Ignorado a propósito: ver comentario del archivo.
+          }
+        },
+      },
+    }
+  );
+}
