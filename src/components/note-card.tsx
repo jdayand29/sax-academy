@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
-import type { NoteData } from "@/lib/notes-data";
+import type { NoteData } from "@/content/notes-data";
 import { cn } from "@/lib/utils";
 import { DURATION, EASE_PREMIUM, staggerDelay } from "@/lib/motion";
 import { CardLink } from "@/components/ui/card";

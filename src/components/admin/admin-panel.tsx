@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react";
 import { AlertTriangle, Trash2, Upload } from "lucide-react";
 import { useTranslations, useLocale } from "next-intl";
-import { NOTES } from "@/lib/notes-data";
-import { SCALE_TYPES } from "@/lib/scales-data";
-import { CHORD_TYPES } from "@/lib/chords-data";
+import { NOTES } from "@/content/notes-data";
+import { SCALE_TYPES } from "@/content/scales-data";
+import { CHORD_TYPES } from "@/content/chords-data";
 import type { AppLocale } from "@/i18n/routing";
 import {
   addDraft,

@@ -1,6 +1,6 @@
-import { NOTES } from "./notes-data";
-import { SCALE_TYPES } from "./scales-data";
-import { CHORD_TYPES } from "./chords-data";
+import { NOTES } from "@/content/notes-data";
+import { SCALE_TYPES } from "@/content/scales-data";
+import { CHORD_TYPES } from "@/content/chords-data";
 import type { AppLocale } from "@/i18n/routing";
 
 export interface SearchItem {

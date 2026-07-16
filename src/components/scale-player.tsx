@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { Play, Square } from "lucide-react";
 import { useTranslations } from "next-intl";
-import type { NoteData } from "@/lib/notes-data";
+import type { NoteData } from "@/content/notes-data";
 import { playNoteSequence } from "@/lib/scale-audio";
 import { cn } from "@/lib/utils";
 import { Card } from "@/components/ui/card";

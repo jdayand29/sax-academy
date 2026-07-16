@@ -1,7 +1,7 @@
 "use client";
 
 import { useLocale } from "next-intl";
-import { CHORD_TYPES, getChordNotes, type ChordType } from "@/lib/chords-data";
+import { CHORD_TYPES, getChordNotes, type ChordType } from "@/content/chords-data";
 import type { AppLocale } from "@/i18n/routing";
 import { VexStaff } from "@/components/vex-staff";
 import { ScalePlayer } from "@/components/scale-player";

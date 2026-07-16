@@ -9,7 +9,7 @@ import {
   logPracticeMinutes,
   type ProgressState,
 } from "@/lib/progress-store";
-import { getNoteBySlug } from "@/lib/notes-data";
+import { getNoteBySlug } from "@/content/notes-data";
 import { Card } from "@/components/ui/card";
 
 export function ProgressDashboard() {

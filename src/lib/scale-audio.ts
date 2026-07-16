@@ -1,7 +1,7 @@
 "use client";
 
 import { getAudioContext, loadAudioBuffer } from "./audio-engine";
-import type { NoteData } from "./notes-data";
+import type { NoteData } from "@/content/notes-data";
 
 export async function playNoteSequence(notes: NoteData[], noteDuration = 0.4) {
   const ctx = getAudioContext();

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { AppLocale } from "@/i18n/routing";
-import { NOTES } from "@/lib/notes-data";
-import { SCALE_TYPES } from "@/lib/scales-data";
+import { NOTES } from "@/content/notes-data";
+import { SCALE_TYPES } from "@/content/scales-data";
 import { NoteCard } from "@/components/note-card";
 import { RevealSection } from "@/components/reveal-section";
 import { PageHeader } from "@/components/ui/page-header";

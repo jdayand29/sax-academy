@@ -4,7 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ArrowLeft, ArrowRight, Gauge } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
-import { NOTES, getAdjacentNotes, getNoteBySlug } from "@/lib/notes-data";
+import { NOTES, getAdjacentNotes, getNoteBySlug } from "@/content/notes-data";
 import { FingeringDiagram } from "@/components/fingering-diagram";
 import { NoteAudioPlayer } from "@/components/note-audio-player";
 import { VideoPlaceholder } from "@/components/video-placeholder";

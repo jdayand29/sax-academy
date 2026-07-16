@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
-import { SCALE_TYPES, getScaleBySlug, getScaleNotes } from "@/lib/scales-data";
+import { SCALE_TYPES, getScaleBySlug, getScaleNotes } from "@/content/scales-data";
 import { VexStaff } from "@/components/vex-staff";
 import { ScalePlayer } from "@/components/scale-player";
 import { VideoPlaceholder } from "@/components/video-placeholder";

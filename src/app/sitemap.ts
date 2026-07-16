@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
-import { NOTES } from "@/lib/notes-data";
-import { SCALE_TYPES } from "@/lib/scales-data";
+import { NOTES } from "@/content/notes-data";
+import { SCALE_TYPES } from "@/content/scales-data";
 import { routing } from "@/i18n/routing";
 
 const SITE_URL = "https://sax-academy.example.com";

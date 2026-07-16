@@ -4,7 +4,7 @@ import { HeroSection } from "@/components/hero-section";
 import { NoteCard } from "@/components/note-card";
 import { ButtonLink } from "@/components/ui/button";
 import { CardLink } from "@/components/ui/card";
-import { NOTES } from "@/lib/notes-data";
+import { NOTES } from "@/content/notes-data";
 import { RevealSection } from "@/components/reveal-section";
 
 interface PageProps {
