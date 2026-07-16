@@ -34,3 +34,28 @@ export async function createClient() {
     }
   );
 }
+
+/**
+ * AUTH-002: garantiza que exista una sesión de usuario (anónima o real,
+ * ADR-004) antes de la primera lección, sin pedir ningún dato. Si ya hay
+ * una sesión (de cualquier tipo) no hace nada; si no hay ninguna, crea una
+ * anónima.
+ *
+ * Todavía no se invoca desde ninguna pantalla: el punto de entrada real es
+ * el flujo de Onboarding (FE-011), que aún no tiene wireframe aprobado. Se
+ * deja lista para conectarse en cuanto esa pantalla exista, en vez de
+ * decidir unilateralmente aquí en qué momento exacto de la navegación debe
+ * dispararse.
+ */
+export async function ensureSession() {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (user) return user;
+
+  const { data, error } = await supabase.auth.signInAnonymously();
+  if (error) throw error;
+  return data.user;
+}
