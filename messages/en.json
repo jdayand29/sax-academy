@@ -253,6 +253,7 @@
     "intermedio": "Intermediate",
     "avanzado": "Advanced",
     "pdf": "PDF",
+    "pdfTitle": "PDF available soon",
     "min": "min"
   },
   "videoPlaceholder": {
@@ -287,8 +288,7 @@
   "noteExerciseGoals": {
     "goal1": "Long sustained tone on {name} for 4 beats, repeated 8 times, focusing on steady air support.",
     "goal2": "Slurs from {name} to neighboring notes, working on smooth transitions without breaking the sound.",
-    "goal3": "Rhythmic pattern on {name} at different dynamics (piano, forte) and articulations (legato, staccato).",
-    "pdfTitle": "PDF available soon"
+    "goal3": "Rhythmic pattern on {name} at different dynamics (piano, forte) and articulations (legato, staccato)."
   },
   "scaleExerciseGoals": {
     "goal1": "Play {name} ascending and descending in quarter notes at 60 BPM, paying attention to each note's fingering.",

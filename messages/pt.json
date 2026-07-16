@@ -253,6 +253,7 @@
     "intermedio": "Intermediário",
     "avanzado": "Avançado",
     "pdf": "PDF",
+    "pdfTitle": "PDF disponível em breve",
     "min": "min"
   },
   "videoPlaceholder": {
@@ -287,8 +288,7 @@
   "noteExerciseGoals": {
     "goal1": "Som longo sustentado em {name} durante 4 tempos, repetido 8 vezes, cuidando da estabilidade do ar.",
     "goal2": "Ligados de {name} para as notas vizinhas, trabalhando transições suaves sem cortar o som.",
-    "goal3": "Padrão rítmico com {name} em diferentes dinâmicas (piano, forte) e articulações (legato, staccato).",
-    "pdfTitle": "PDF disponível em breve"
+    "goal3": "Padrão rítmico com {name} em diferentes dinâmicas (piano, forte) e articulações (legato, staccato)."
   },
   "scaleExerciseGoals": {
     "goal1": "Toque {name} ascendente e descendente em semínimas a 60 BPM, cuidando da digitação de cada nota.",

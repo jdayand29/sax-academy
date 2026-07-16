@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AdminPanel } from "@/components/admin/admin-panel";
+import { PageHeader } from "@/components/ui/page-header";
 
 interface PageProps {
   params: Promise<{ locale: string }>;
@@ -21,13 +22,9 @@ export default async function AdminPage({ params }: PageProps) {
   const t = await getTranslations("admin");
 
   return (
-    <div className="py-16 md:py-20">
+    <div className="section-py">
       <div className="container-page">
-        <span className="text-sm font-medium text-accent">{t("eyebrow")}</span>
-        <h1 className="mt-2 text-3xl font-semibold tracking-tight md:text-4xl">
-          {t("title")}
-        </h1>
-        <p className="mt-3 max-w-2xl text-muted">{t("subtitle")}</p>
+        <PageHeader eyebrow={t("eyebrow")} title={t("title")} subtitle={t("subtitle")} size="md" />
 
         <div className="mt-10">
           <AdminPanel />

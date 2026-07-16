@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 import { getAudioContext } from "@/lib/audio-engine";
 import { MetronomeEngine, type ClickSound } from "@/lib/metronome-engine";
+import { Card } from "@/components/ui/card";
 
 const TIME_SIGNATURES = [
   { label: "2/4", beats: 2 },
@@ -90,7 +91,7 @@ export function Metronome() {
   };
 
   return (
-    <div className="mx-auto max-w-2xl rounded-3xl border border-border bg-surface p-8 md:p-12">
+    <Card panel padding="xl" className="mx-auto max-w-2xl">
       <div className="flex flex-col items-center">
         <div className="flex items-end gap-1">
           <span className="text-7xl font-semibold tabular-nums tracking-tight">
@@ -219,6 +220,6 @@ export function Metronome() {
           className="h-5 w-5 accent-[var(--brass-500)]"
         />
       </label>
-    </div>
+    </Card>
   );
 }

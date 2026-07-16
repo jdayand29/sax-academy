@@ -5,6 +5,8 @@ import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { SAX_KEYS, type Finger } from "@/lib/fingering-keys";
 import { cn } from "@/lib/utils";
+import { SPRING_SNAPPY } from "@/lib/motion";
+import { Card } from "@/components/ui/card";
 
 interface FingeringDiagramProps {
   fingering: string[];
@@ -24,7 +26,7 @@ export function FingeringDiagram({ fingering }: FingeringDiagramProps) {
   ];
 
   return (
-    <div className="rounded-3xl border border-border bg-surface p-6 md:p-8">
+    <Card panel padding="lg">
       <div className="mb-6 flex flex-wrap gap-2">
         {tabs.map((tab) => (
           <button
@@ -45,7 +47,7 @@ export function FingeringDiagram({ fingering }: FingeringDiagramProps) {
       {view === "keys" && <KeysView pressed={pressed} />}
       {view === "hands" && <HandsView pressed={pressed} />}
       {view === "full" && <FullSaxView pressed={pressed} />}
-    </div>
+    </Card>
   );
 }
 
@@ -75,7 +77,7 @@ function KeysView({ pressed }: { pressed: Set<string> }) {
                       : "fill-surface stroke-border"
                   )}
                   animate={{ scale: active ? 1.15 : 1 }}
-                  transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                  transition={SPRING_SNAPPY}
                 />
               </g>
             );

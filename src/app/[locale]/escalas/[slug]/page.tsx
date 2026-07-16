@@ -7,8 +7,9 @@ import { SCALE_TYPES, getScaleBySlug, getScaleNotes } from "@/lib/scales-data";
 import { VexStaff } from "@/components/vex-staff";
 import { ScalePlayer } from "@/components/scale-player";
 import { VideoPlaceholder } from "@/components/video-placeholder";
-import { ScaleExercises } from "@/components/scale-exercises";
+import { ExerciseList } from "@/components/exercise-list";
 import { RevealSection } from "@/components/reveal-section";
+import { Card, CardLink } from "@/components/ui/card";
 
 interface ScalePageProps {
   params: Promise<{ locale: string; slug: string }>;
@@ -38,15 +39,22 @@ export default async function ScalePage({ params }: ScalePageProps) {
   const l = locale as AppLocale;
   const t = await getTranslations("scaleDetail");
   const tDiff = await getTranslations("difficulty");
+  const tLevel = await getTranslations("exercises");
+  const tGoals = await getTranslations("scaleExerciseGoals");
 
   const notes = getScaleNotes(scale);
   const easyScoreNotes = notes.map((n) => `${n.pitchClass}${n.octave}/q`).join(", ");
   const time = `${notes.length}/4`;
   const width = Math.max(340, notes.length * 55);
   const scaleName = scale.name[l] ?? scale.name.es;
+  const exerciseItems = [
+    { level: tLevel("principiante"), goal: tGoals("goal1", { name: scaleName }), minutes: 6 },
+    { level: tLevel("intermedio"), goal: tGoals("goal2", { name: scaleName }), minutes: 8 },
+    { level: tLevel("avanzado"), goal: tGoals("goal3", { name: scaleName }), minutes: 12 },
+  ];
 
   return (
-    <div className="py-16 md:py-24">
+    <div className="section-py">
       <div className="container-page">
         <Link href="/escalas" className="text-sm text-muted hover:text-accent">
           {t("volver")}
@@ -69,8 +77,10 @@ export default async function ScalePage({ params }: ScalePageProps) {
           </p>
         </RevealSection>
 
-        <RevealSection className="mt-12 overflow-x-auto rounded-2xl border border-border bg-surface p-6 md:p-8">
-          <VexStaff notes={easyScoreNotes} time={time} width={width} height={150} />
+        <RevealSection className="mt-12">
+          <Card padding="lg" className="overflow-x-auto">
+            <VexStaff notes={easyScoreNotes} time={time} width={width} height={150} />
+          </Card>
         </RevealSection>
 
         <RevealSection className="mt-6">
@@ -81,14 +91,15 @@ export default async function ScalePage({ params }: ScalePageProps) {
           <h2 className="font-semibold">{t("notasDigitacion")}</h2>
           <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
             {notes.map((note, i) => (
-              <Link
+              <CardLink
                 key={`${note.id}-${i}`}
                 href={`/notas/${note.slug}`}
-                className="flex flex-col items-center rounded-xl border border-border bg-surface p-4 text-center transition-colors hover:border-brass-400"
+                padding="xs"
+                className="flex flex-col items-center text-center"
               >
                 <span className="text-lg font-semibold">{note.sharpEs ?? note.nameEs}</span>
                 <span className="text-xs text-muted">{note.sharpEn ?? note.nameEn}</span>
-              </Link>
+              </CardLink>
             ))}
           </div>
         </RevealSection>
@@ -115,7 +126,7 @@ export default async function ScalePage({ params }: ScalePageProps) {
         <RevealSection className="mt-16">
           <h2 className="text-2xl font-semibold tracking-tight">{t("ejerciciosTitle")}</h2>
           <div className="mt-6">
-            <ScaleExercises scale={scale} />
+            <ExerciseList items={exerciseItems} />
           </div>
         </RevealSection>
       </div>

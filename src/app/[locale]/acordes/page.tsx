@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ChordGrid } from "@/components/chord-card";
 import { RevealSection } from "@/components/reveal-section";
+import { PageHeader } from "@/components/ui/page-header";
+import { Card } from "@/components/ui/card";
 
 interface PageProps {
   params: Promise<{ locale: string }>;
@@ -22,24 +24,21 @@ export default async function AcordesPage({ params }: PageProps) {
   const t = await getTranslations("chordsPage");
 
   return (
-    <div className="py-20 md:py-28">
+    <div className="section-py">
       <div className="container-page">
-        <div className="max-w-2xl">
-          <span className="text-sm font-medium text-accent">{t("eyebrow")}</span>
-          <h1 className="mt-3 text-4xl font-semibold tracking-tight md:text-5xl">
-            {t("title")}
-          </h1>
-          <p
-            className="mt-4 text-lg text-muted"
-            dangerouslySetInnerHTML={{ __html: t.raw("intro") }}
-          />
-        </div>
+        <PageHeader
+          eyebrow={t("eyebrow")}
+          title={t("title")}
+          subtitle={<span dangerouslySetInnerHTML={{ __html: t.raw("intro") }} />}
+        />
 
-        <RevealSection className="mt-14 rounded-2xl border border-border bg-surface p-6 md:p-8">
-          <h2 className="font-semibold">{t("howBuiltTitle")}</h2>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
-            {t("howBuiltDesc")}
-          </p>
+        <RevealSection className="mt-14">
+          <Card padding="lg">
+            <h2 className="font-semibold">{t("howBuiltTitle")}</h2>
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
+              {t("howBuiltDesc")}
+            </p>
+          </Card>
         </RevealSection>
 
         <RevealSection className="mt-14">
@@ -50,12 +49,14 @@ export default async function AcordesPage({ params }: PageProps) {
           </div>
         </RevealSection>
 
-        <RevealSection className="mt-16 rounded-2xl border border-border bg-surface p-6 md:p-8">
-          <h2 className="font-semibold">{t("applicationTitle")}</h2>
-          <p
-            className="mt-2 max-w-2xl text-sm leading-relaxed text-muted"
-            dangerouslySetInnerHTML={{ __html: t.raw("applicationDesc") }}
-          />
+        <RevealSection className="mt-16">
+          <Card padding="lg">
+            <h2 className="font-semibold">{t("applicationTitle")}</h2>
+            <p
+              className="mt-2 max-w-2xl text-sm leading-relaxed text-muted"
+              dangerouslySetInnerHTML={{ __html: t.raw("applicationDesc") }}
+            />
+          </Card>
         </RevealSection>
       </div>
     </div>

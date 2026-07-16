@@ -5,6 +5,7 @@ import { CHORD_TYPES, getChordNotes, type ChordType } from "@/lib/chords-data";
 import type { AppLocale } from "@/i18n/routing";
 import { VexStaff } from "@/components/vex-staff";
 import { ScalePlayer } from "@/components/scale-player";
+import { Card } from "@/components/ui/card";
 
 export function ChordCard({ chord }: { chord: ChordType }) {
   const locale = useLocale() as AppLocale;
@@ -16,7 +17,7 @@ export function ChordCard({ chord }: { chord: ChordType }) {
   const degreeLabels = chord.degreeLabels[locale] ?? chord.degreeLabels.es;
 
   return (
-    <div className="rounded-2xl border border-border bg-surface p-6">
+    <Card>
       <div className="flex items-start justify-between">
         <div>
           <span className="text-xs font-medium uppercase tracking-wide text-accent">
@@ -53,7 +54,7 @@ export function ChordCard({ chord }: { chord: ChordType }) {
       <div className="mt-4">
         <ScalePlayer notes={notes} />
       </div>
-    </div>
+    </Card>
   );
 }
 

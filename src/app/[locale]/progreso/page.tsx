@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ProgressDashboard } from "@/components/progress-dashboard";
 import { RevealSection } from "@/components/reveal-section";
+import { PageHeader } from "@/components/ui/page-header";
 
 interface PageProps {
   params: Promise<{ locale: string }>;
@@ -19,14 +20,9 @@ export default async function ProgresoPage({ params }: PageProps) {
   const t = await getTranslations("progresoPage");
 
   return (
-    <div className="py-20 md:py-28">
+    <div className="section-py">
       <div className="container-page">
-        <div className="mx-auto max-w-xl text-center">
-          <span className="text-sm font-medium text-accent">{t("eyebrow")}</span>
-          <h1 className="mt-3 text-4xl font-semibold tracking-tight md:text-5xl">
-            {t("title")}
-          </h1>
-        </div>
+        <PageHeader eyebrow={t("eyebrow")} title={t("title")} align="center" />
 
         <RevealSection className="mt-14">
           <ProgressDashboard />

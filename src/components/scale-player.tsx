@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import type { NoteData } from "@/lib/notes-data";
 import { playNoteSequence } from "@/lib/scale-audio";
 import { cn } from "@/lib/utils";
+import { Card } from "@/components/ui/card";
 
 const DURATIONS = [0.7, 0.42, 0.24];
 
@@ -44,7 +45,7 @@ export function ScalePlayer({ notes }: { notes: NoteData[] }) {
   };
 
   return (
-    <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-border bg-surface p-5">
+    <Card padding="sm" className="flex flex-wrap items-center gap-4">
       <button
         type="button"
         onClick={playing ? stop : play}
@@ -74,6 +75,6 @@ export function ScalePlayer({ notes }: { notes: NoteData[] }) {
       <span className="text-sm text-muted">
         {playing ? t("reproduciendo") : t("notas", { count: notes.length })}
       </span>
-    </div>
+    </Card>
   );
 }

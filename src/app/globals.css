@@ -18,6 +18,20 @@
   --brass-700: #8c581e;
   --brass-800: #71461f;
   --brass-900: #5e3b1d;
+
+  /* Semántica de estado (afinador, progreso, dificultad). Mismo criterio de
+     contraste que --accent: el tono "700" es el extremo con suficiente
+     contraste sobre superficie clara; se invierte en modo oscuro. */
+  --success: #047857;
+  --success-strong: #10b981;
+  --danger: #be123c;
+  --danger-strong: #f43f5e;
+
+  /* Elevación: tinte cálido (brass-900) en vez de negro puro, para que la
+     sombra se sienta parte de la identidad de marca y no "web genérica". */
+  --elevation-card: 0 1px 2px 0 rgba(94, 59, 29, 0.04), 0 1px 3px 0 rgba(94, 59, 29, 0.03);
+  --elevation-elevated: 0 8px 24px -4px rgba(94, 59, 29, 0.1), 0 4px 8px -2px rgba(94, 59, 29, 0.06);
+  --elevation-floating: 0 24px 48px -12px rgba(20, 18, 15, 0.2), 0 8px 16px -4px rgba(20, 18, 15, 0.1);
 }
 
 :root[data-theme="dark"] {
@@ -38,6 +52,18 @@
   --brass-700: #f0d8a3;
   --brass-800: #f8ecd2;
   --brass-900: #fdf8ee;
+
+  --success: #34d399;
+  --success-strong: #10b981;
+  --danger: #fb7185;
+  --danger-strong: #f43f5e;
+
+  /* En oscuro una sombra negra desaparece sobre el fondo; en su lugar se usa
+     negro más profundo para separación de plano + un filo cálido sutil
+     (brass) que "atrapa luz" en vez de simular una sombra que no se ve. */
+  --elevation-card: 0 1px 2px 0 rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.02);
+  --elevation-elevated: 0 12px 28px -6px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(219, 166, 72, 0.06);
+  --elevation-floating: 0 32px 64px -16px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.06);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -59,6 +85,15 @@
     --brass-700: #f0d8a3;
     --brass-800: #f8ecd2;
     --brass-900: #fdf8ee;
+
+    --success: #34d399;
+    --success-strong: #10b981;
+    --danger: #fb7185;
+    --danger-strong: #f43f5e;
+
+    --elevation-card: 0 1px 2px 0 rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.02);
+    --elevation-elevated: 0 12px 28px -6px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(219, 166, 72, 0.06);
+    --elevation-floating: 0 32px 64px -16px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.06);
   }
 }
 
@@ -87,8 +122,53 @@
      (claro en modo oscuro, oscuro en modo claro) y sí cumple ~5.7:1. */
   --color-accent: var(--brass-700);
 
+  --color-success: var(--success);
+  --color-success-strong: var(--success-strong);
+  --color-danger: var(--danger);
+  --color-danger-strong: var(--danger-strong);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* Escala tipográfica semántica: reemplaza combinaciones ad-hoc de
+     text-4xl/5xl/6xl repetidas por página. Cada nivel trae su propio
+     line-height y tracking para que ningún título quede "suelto". */
+  --text-display: 4.5rem;
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.02em;
+
+  --text-h1: 3rem;
+  --text-h1--line-height: 1.1;
+  --text-h1--letter-spacing: -0.02em;
+
+  --text-h2: 2.25rem;
+  --text-h2--line-height: 1.15;
+  --text-h2--letter-spacing: -0.01em;
+
+  --text-h3: 1.375rem;
+  --text-h3--line-height: 1.3;
+
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.65;
+
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.5;
+
+  --text-micro: 0.75rem;
+  --text-micro--line-height: 1.4;
+  --text-micro--letter-spacing: 0.02em;
+
+  /* Radios semánticos: "card" para superficies de contenido estándar,
+     "panel" para bloques grandes/monolíticos (hero, afinador, metrónomo,
+     modales). Sustituyen la mezcla libre de rounded-2xl/3xl por página. */
+  --radius-card: 1.25rem;
+  --radius-panel: 1.75rem;
+
+  --shadow-card: var(--elevation-card);
+  --shadow-elevated: var(--elevation-elevated);
+  --shadow-floating: var(--elevation-floating);
+
+  --ease-premium: cubic-bezier(0.16, 1, 0.3, 1);
 
   --animate-fade-up: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 
@@ -138,5 +218,28 @@ body {
 @media (min-width: 768px) {
   .container-page {
     padding-inline: 2.5rem;
+  }
+}
+
+/* Ritmo vertical unificado: antes cada página elegía py-16/20/24 y
+   md:py-24/28/32 a mano sin criterio. Dos escalas cubren todos los casos:
+   estándar para páginas de contenido, "lg" para momentos de marca (home). */
+.section-py {
+  padding-block: 4rem;
+}
+
+@media (min-width: 768px) {
+  .section-py {
+    padding-block: 6rem;
+  }
+}
+
+.section-py-lg {
+  padding-block: 6rem;
+}
+
+@media (min-width: 768px) {
+  .section-py-lg {
+    padding-block: 8rem;
   }
 }

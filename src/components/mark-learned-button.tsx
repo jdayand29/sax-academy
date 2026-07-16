@@ -36,7 +36,7 @@ export function MarkLearnedButton({ lessonId }: { lessonId: string }) {
       className={cn(
         "flex h-11 items-center gap-2 rounded-full px-5 text-sm font-medium transition-colors",
         done
-          ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+          ? "bg-success/10 text-success"
           : "bg-brass-500 text-[#14120f] hover:bg-brass-400"
       )}
     >

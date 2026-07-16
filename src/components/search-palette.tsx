@@ -8,6 +8,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Search, X } from "lucide-react";
 import { buildSearchIndex, searchItems, type SearchItem } from "@/lib/search-index";
 import { cn } from "@/lib/utils";
+import { modalPop } from "@/lib/motion";
 
 export function SearchPalette() {
   const t = useTranslations("search");
@@ -130,15 +131,15 @@ export function SearchPalette() {
             onClick={() => setOpen(false)}
           >
             <motion.div
-              initial={{ opacity: 0, y: -12, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -12, scale: 0.98 }}
-              transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+              variants={modalPop}
+              initial="hidden"
+              animate="visible"
+              exit="exit"
               onClick={(e) => e.stopPropagation()}
               role="dialog"
               aria-modal="true"
               aria-label={tNav("buscar")}
-              className="w-full max-w-lg overflow-hidden rounded-2xl border border-border bg-surface shadow-2xl"
+              className="w-full max-w-lg overflow-hidden rounded-card border border-border bg-surface shadow-floating"
             >
               <div className="flex items-center gap-3 border-b border-border px-4 py-3">
                 <Search size={16} className="text-muted" />

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Tuner } from "@/components/tuner";
 import { RevealSection } from "@/components/reveal-section";
+import { PageHeader } from "@/components/ui/page-header";
 
 interface PageProps {
   params: Promise<{ locale: string }>;
@@ -22,15 +23,9 @@ export default async function AfinadorPage({ params }: PageProps) {
   const t = await getTranslations("afinadorPage");
 
   return (
-    <div className="py-20 md:py-28">
+    <div className="section-py">
       <div className="container-page">
-        <div className="mx-auto max-w-xl text-center">
-          <span className="text-sm font-medium text-accent">{t("eyebrow")}</span>
-          <h1 className="mt-3 text-4xl font-semibold tracking-tight md:text-5xl">
-            {t("title")}
-          </h1>
-          <p className="mt-4 text-lg text-muted">{t("subtitle")}</p>
-        </div>
+        <PageHeader eyebrow={t("eyebrow")} title={t("title")} subtitle={t("subtitle")} align="center" />
 
         <RevealSection className="mt-14">
           <Tuner />

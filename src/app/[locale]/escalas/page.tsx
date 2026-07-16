@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 import { NOTES } from "@/lib/notes-data";
 import { SCALE_TYPES } from "@/lib/scales-data";
 import { NoteCard } from "@/components/note-card";
 import { RevealSection } from "@/components/reveal-section";
+import { PageHeader } from "@/components/ui/page-header";
+import { CardLink } from "@/components/ui/card";
 
 interface PageProps {
   params: Promise<{ locale: string }>;
@@ -40,15 +41,9 @@ export default async function EscalasPage({ params }: PageProps) {
   const tDiff = await getTranslations("difficulty");
 
   return (
-    <div className="py-20 md:py-28">
+    <div className="section-py">
       <div className="container-page">
-        <div className="max-w-2xl">
-          <span className="text-sm font-medium text-accent">{t("eyebrow")}</span>
-          <h1 className="mt-3 text-4xl font-semibold tracking-tight md:text-5xl">
-            {t("title")}
-          </h1>
-          <p className="mt-4 text-lg text-muted">{t("subtitle")}</p>
-        </div>
+        <PageHeader eyebrow={t("eyebrow")} title={t("title")} subtitle={t("subtitle")} />
 
         <RevealSection className="mt-14 overflow-x-auto rounded-2xl border border-border">
           <table className="w-full min-w-[480px] text-left text-sm">
@@ -109,11 +104,7 @@ export default async function EscalasPage({ params }: PageProps) {
           <p className="mt-3 max-w-2xl text-muted">{t("scaleTypesDesc")}</p>
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {SCALE_TYPES.map((scale) => (
-              <Link
-                key={scale.slug}
-                href={`/escalas/${scale.slug}`}
-                className="group flex flex-col rounded-2xl border border-border bg-surface p-6 transition-all hover:-translate-y-1 hover:border-brass-400"
-              >
+              <CardLink key={scale.slug} href={`/escalas/${scale.slug}`} className="flex flex-col">
                 <span className="text-xs font-medium uppercase tracking-wide text-accent">
                   {tDiff(scale.difficulty)}
                 </span>
@@ -127,7 +118,7 @@ export default async function EscalasPage({ params }: PageProps) {
                 <span className="mt-4 text-sm text-accent opacity-0 transition-opacity group-hover:opacity-100">
                   {t("verEscala")}
                 </span>
-              </Link>
+              </CardLink>
             ))}
           </div>
         </RevealSection>

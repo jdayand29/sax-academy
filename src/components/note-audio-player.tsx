@@ -5,6 +5,7 @@ import { Play, Square, Repeat } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 import { getAudioContext, loadAudioBuffer } from "@/lib/audio-engine";
+import { Card } from "@/components/ui/card";
 
 interface NoteAudioPlayerProps {
   src: string;
@@ -62,7 +63,7 @@ export function NoteAudioPlayer({ src, label }: NoteAudioPlayerProps) {
   }, []);
 
   return (
-    <div className="rounded-2xl border border-border bg-surface p-5">
+    <Card padding="sm">
       <div className="flex items-center gap-3">
         <button
           type="button"
@@ -112,6 +113,6 @@ export function NoteAudioPlayer({ src, label }: NoteAudioPlayerProps) {
           {speed.toFixed(2)}x
         </span>
       </div>
-    </div>
+    </Card>
   );
 }

@@ -2,14 +2,15 @@
 
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
 import type { NoteData } from "@/lib/notes-data";
 import { cn } from "@/lib/utils";
+import { DURATION, EASE_PREMIUM, staggerDelay } from "@/lib/motion";
+import { CardLink } from "@/components/ui/card";
 
 const DIFFICULTY_COLOR: Record<NoteData["difficulty"], string> = {
-  principiante: "text-emerald-600 dark:text-emerald-400",
+  principiante: "text-success",
   intermedio: "text-accent",
-  avanzado: "text-rose-600 dark:text-rose-400",
+  avanzado: "text-danger",
 };
 
 export function NoteCard({ note, index = 0 }: { note: NoteData; index?: number }) {
@@ -20,12 +21,9 @@ export function NoteCard({ note, index = 0 }: { note: NoteData; index?: number }
       initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
-      transition={{ duration: 0.5, delay: (index % 6) * 0.05, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: DURATION.slow, delay: staggerDelay(index), ease: EASE_PREMIUM }}
     >
-      <Link
-        href={`/notas/${note.slug}`}
-        className="group flex flex-col rounded-2xl border border-border bg-surface p-5 transition-all hover:-translate-y-1 hover:border-brass-400 hover:shadow-lg hover:shadow-brass-500/5"
-      >
+      <CardLink href={`/notas/${note.slug}`} padding="sm" className="flex flex-col">
         <div className="flex items-start justify-between">
           <div>
             <p className="text-2xl font-semibold tracking-tight">
@@ -51,7 +49,7 @@ export function NoteCard({ note, index = 0 }: { note: NoteData; index?: number }
             {t("noteCard.verFicha")}
           </span>
         </div>
-      </Link>
+      </CardLink>
     </motion.div>
   );
 }

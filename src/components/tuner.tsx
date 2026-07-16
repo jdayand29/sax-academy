@@ -7,6 +7,8 @@ import { useTranslations } from "next-intl";
 import { Mic, MicOff } from "lucide-react";
 import { frequencyToNote, type PitchResult } from "@/lib/pitch-utils";
 import { cn } from "@/lib/utils";
+import { SPRING_FLUID } from "@/lib/motion";
+import { Card } from "@/components/ui/card";
 
 const MIN_FREQ = 60;
 const MAX_FREQ = 1500;
@@ -84,13 +86,13 @@ export function Tuner() {
   const statusColor = !pitch
     ? "bg-border"
     : inTune
-      ? "bg-emerald-500"
+      ? "bg-success-strong"
       : close
         ? "bg-brass-500"
-        : "bg-rose-500";
+        : "bg-danger-strong";
 
   return (
-    <div className="mx-auto max-w-lg rounded-3xl border border-border bg-surface p-8 text-center md:p-12">
+    <Card panel padding="xl" className="mx-auto max-w-lg text-center">
       <div className="mx-auto flex h-64 w-64 flex-col items-center justify-center rounded-full border-4 border-border">
         <span className="text-6xl font-semibold tracking-tight">
           {pitch ? pitch.nameEs : "—"}
@@ -112,7 +114,7 @@ export function Tuner() {
           animate={{
             left: `calc(${50 + Math.max(-50, Math.min(50, cents))}% - 8px)`,
           }}
-          transition={{ type: "spring", stiffness: 200, damping: 20 }}
+          transition={SPRING_FLUID}
         />
       </div>
       <div className="mt-2 flex justify-between text-xs text-muted">
@@ -124,7 +126,7 @@ export function Tuner() {
       {pitch && (
         <p className="mt-4 text-sm font-medium">
           {inTune ? (
-            <span className="text-emerald-500">{t("afinadoCheck")}</span>
+            <span className="text-success">{t("afinadoCheck")}</span>
           ) : cents > 0 ? (
             <span className="text-accent">{t("demasiadoAlto", { cents: Math.abs(cents) })}</span>
           ) : (
@@ -139,7 +141,7 @@ export function Tuner() {
         className={cn(
           "mt-8 inline-flex h-12 items-center gap-2 rounded-full px-6 text-sm font-medium transition-colors",
           listening
-            ? "bg-rose-500/10 text-rose-500 hover:bg-rose-500/20"
+            ? "bg-danger-strong/10 text-danger-strong hover:bg-danger-strong/20"
             : "bg-brass-500 text-[#14120f] hover:bg-brass-400"
         )}
       >
@@ -147,7 +149,7 @@ export function Tuner() {
         {listening ? t("detenerAfinador") : t("activarMicrofono")}
       </button>
 
-      {error && <p className="mt-4 text-sm text-rose-500">{error}</p>}
-    </div>
+      {error && <p className="mt-4 text-sm text-danger-strong">{error}</p>}
+    </Card>
   );
 }

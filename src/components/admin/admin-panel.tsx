@@ -15,6 +15,7 @@ import {
   type DraftType,
 } from "@/lib/admin-store";
 import { cn } from "@/lib/utils";
+import { Card, cardClassName } from "@/components/ui/card";
 
 const CONTENT_TYPES: DraftType[] = [
   "nota",
@@ -99,15 +100,15 @@ export function AdminPanel() {
 
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {stats.map((s) => (
-          <div key={s.label} className="rounded-2xl border border-border bg-surface p-6">
+          <Card key={s.label}>
             <p className="text-3xl font-semibold tabular-nums">{s.value}</p>
             <p className="text-sm text-muted">{s.label}</p>
-          </div>
+          </Card>
         ))}
       </div>
 
       <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_1.2fr]">
-        <form onSubmit={handleSubmit} className="rounded-2xl border border-border bg-surface p-6">
+        <form onSubmit={handleSubmit} className={cardClassName({})}>
           <h2 className="font-semibold">{t("agregarContenido")}</h2>
 
           <div className="mt-4 flex flex-wrap gap-1.5">
@@ -169,7 +170,7 @@ export function AdminPanel() {
           </button>
         </form>
 
-        <div className="rounded-2xl border border-border bg-surface p-6">
+        <Card>
           <h2 className="font-semibold">{t("borradores")} ({drafts.length})</h2>
           {drafts.length === 0 ? (
             <p className="mt-3 text-sm text-muted">{t("sinBorradores")}</p>
@@ -196,7 +197,7 @@ export function AdminPanel() {
                     type="button"
                     onClick={() => handleRemove(d.id)}
                     aria-label={t("descartar", { title: d.title })}
-                    className="shrink-0 text-muted hover:text-rose-500"
+                    className="shrink-0 text-muted hover:text-danger-strong"
                   >
                     <Trash2 size={16} />
                   </button>
@@ -204,10 +205,10 @@ export function AdminPanel() {
               ))}
             </ul>
           )}
-        </div>
+        </Card>
       </div>
 
-      <div className="mt-10 rounded-2xl border border-border bg-surface p-6">
+      <Card className="mt-10">
         <h2 className="font-semibold">{t("contenidoPublicado")}</h2>
         <p className="mt-1 text-sm text-muted">{t("contenidoPublicadoDesc")}</p>
         <div className="mt-4 grid gap-4 sm:grid-cols-3">
@@ -242,7 +243,7 @@ export function AdminPanel() {
             </ul>
           </div>
         </div>
-      </div>
+      </Card>
     </div>
   );
 }

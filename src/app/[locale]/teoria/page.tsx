@@ -3,6 +3,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { VexStaff } from "@/components/vex-staff";
 import { VexTieExample } from "@/components/vex-tie-example";
 import { RevealSection } from "@/components/reveal-section";
+import { PageHeader } from "@/components/ui/page-header";
+import { Card } from "@/components/ui/card";
 
 interface PageProps {
   params: Promise<{ locale: string }>;
@@ -27,11 +29,11 @@ function TheoryCard({
   children: React.ReactNode;
 }) {
   return (
-    <div className="rounded-2xl border border-border bg-surface p-6 md:p-8">
+    <Card padding="lg">
       <h3 className="text-lg font-semibold">{title}</h3>
       <p className="mt-2 text-sm leading-relaxed text-muted">{description}</p>
       <div className="mt-6 overflow-x-auto">{children}</div>
-    </div>
+    </Card>
   );
 }
 
@@ -48,15 +50,9 @@ export default async function TeoriaPage({ params }: PageProps) {
   ];
 
   return (
-    <div className="py-20 md:py-28">
+    <div className="section-py">
       <div className="container-page">
-        <div className="max-w-2xl">
-          <span className="text-sm font-medium text-accent">{t("eyebrow")}</span>
-          <h1 className="mt-3 text-4xl font-semibold tracking-tight md:text-5xl">
-            {t("title")}
-          </h1>
-          <p className="mt-4 text-lg text-muted">{t("subtitle")}</p>
-        </div>
+        <PageHeader eyebrow={t("eyebrow")} title={t("title")} subtitle={t("subtitle")} />
 
         <RevealSection className="mt-14 grid gap-6 md:grid-cols-2">
           <TheoryCard title={t("pentagramaTitle")} description={t("pentagramaDesc")}>

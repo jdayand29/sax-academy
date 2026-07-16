@@ -10,6 +10,7 @@ import {
   type ProgressState,
 } from "@/lib/progress-store";
 import { getNoteBySlug } from "@/lib/notes-data";
+import { Card } from "@/components/ui/card";
 
 export function ProgressDashboard() {
   const t = useTranslations("progressDashboard");
@@ -44,18 +45,18 @@ export function ProgressDashboard() {
     <div>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {stats.map(({ icon: Icon, label, value }) => (
-          <div key={label} className="rounded-2xl border border-border bg-surface p-6">
+          <Card key={label}>
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brass-500/10 text-accent">
               <Icon size={18} />
             </div>
             <p className="mt-4 text-3xl font-semibold tabular-nums">{value}</p>
             <p className="text-sm text-muted">{label}</p>
-          </div>
+          </Card>
         ))}
       </div>
 
       <div className="mt-6 grid gap-6 md:grid-cols-2">
-        <div className="rounded-2xl border border-border bg-surface p-6">
+        <Card>
           <h3 className="font-semibold">{t("ultimasNotas")}</h3>
           {recentNotes.length === 0 ? (
             <p className="mt-3 text-sm text-muted">{t("sinNotas")}</p>
@@ -68,9 +69,9 @@ export function ProgressDashboard() {
               ))}
             </ul>
           )}
-        </div>
+        </Card>
 
-        <div className="rounded-2xl border border-border bg-surface p-6">
+        <Card>
           <h3 className="font-semibold">{t("registrarSesion")}</h3>
           <p className="mt-2 text-sm text-muted">{t("registrarDesc")}</p>
           <form
@@ -97,7 +98,7 @@ export function ProgressDashboard() {
               {t("registrar")}
             </button>
           </form>
-        </div>
+        </Card>
       </div>
 
       <p className="mt-6 text-center text-xs text-muted">{t("localOnly")}</p>

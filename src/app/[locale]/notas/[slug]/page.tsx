@@ -8,9 +8,10 @@ import { NOTES, getAdjacentNotes, getNoteBySlug } from "@/lib/notes-data";
 import { FingeringDiagram } from "@/components/fingering-diagram";
 import { NoteAudioPlayer } from "@/components/note-audio-player";
 import { VideoPlaceholder } from "@/components/video-placeholder";
-import { NoteExercises } from "@/components/note-exercises";
+import { ExerciseList } from "@/components/exercise-list";
 import { RevealSection } from "@/components/reveal-section";
 import { MarkLearnedButton } from "@/components/mark-learned-button";
+import { Card } from "@/components/ui/card";
 
 interface NotePageProps {
   params: Promise<{ locale: string; slug: string }>;
@@ -40,13 +41,20 @@ export default async function NotePage({ params }: NotePageProps) {
   const l = locale as AppLocale;
   const t = await getTranslations("noteDetail");
   const tDiff = await getTranslations("difficulty");
+  const tLevel = await getTranslations("exercises");
+  const tGoals = await getTranslations("noteExerciseGoals");
 
   const { prev, next } = getAdjacentNotes(note.id);
   const displayEs = note.sharpEs ?? note.nameEs;
   const displayEn = note.sharpEn ?? note.nameEn;
+  const exerciseItems = [
+    { level: tLevel("principiante"), goal: tGoals("goal1", { name: displayEs }), minutes: 5 },
+    { level: tLevel("intermedio"), goal: tGoals("goal2", { name: displayEs }), minutes: 8 },
+    { level: tLevel("avanzado"), goal: tGoals("goal3", { name: displayEs }), minutes: 10 },
+  ];
 
   return (
-    <div className="py-16 md:py-24">
+    <div className="section-py">
       <div className="container-page">
         <nav className="flex items-center justify-between text-sm text-muted">
           <Link href="/escalas" className="hover:text-accent">
@@ -102,14 +110,14 @@ export default async function NotePage({ params }: NotePageProps) {
               label={t("audioLabel", { nombre: displayEs })}
             />
 
-            <div className="rounded-2xl border border-border bg-surface p-6">
+            <Card>
               <h2 className="font-semibold">{t("explicacion")}</h2>
               <p className="mt-2 text-sm leading-relaxed text-muted">
                 {note.explanation[l] ?? note.explanation.es}
               </p>
-            </div>
+            </Card>
 
-            <div className="rounded-2xl border border-border bg-surface p-6">
+            <Card>
               <h2 className="font-semibold">{t("consejos")}</h2>
               <ul className="mt-3 space-y-2">
                 {(note.tips[l] ?? note.tips.es).map((tip) => (
@@ -119,7 +127,7 @@ export default async function NotePage({ params }: NotePageProps) {
                   </li>
                 ))}
               </ul>
-            </div>
+            </Card>
           </RevealSection>
         </div>
 
@@ -139,7 +147,7 @@ export default async function NotePage({ params }: NotePageProps) {
             {t("ejerciciosDesc", { nombre: displayEs })}
           </p>
           <div className="mt-6">
-            <NoteExercises note={note} />
+            <ExerciseList items={exerciseItems} />
           </div>
         </RevealSection>
       </div>

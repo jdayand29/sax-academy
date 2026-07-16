@@ -9,6 +9,7 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { SearchPalette } from "@/components/search-palette";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { cn } from "@/lib/utils";
+import { EASE_PREMIUM } from "@/lib/motion";
 
 export function SiteHeader() {
   const t = useTranslations("nav");
@@ -77,7 +78,7 @@ export function SiteHeader() {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.25, ease: EASE_PREMIUM }}
             className="overflow-hidden border-t border-border/60 lg:hidden"
           >
             <div className="container-page flex flex-col py-2">
