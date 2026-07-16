@@ -1,7 +1,7 @@
 import createMiddleware from "next-intl/middleware";
 import { createServerClient } from "@supabase/ssr";
 import type { NextRequest } from "next/server";
-import { routing } from "./src/i18n/routing";
+import { routing } from "./i18n/routing";
 
 const intlMiddleware = createMiddleware(routing);
 
@@ -13,7 +13,7 @@ const intlMiddleware = createMiddleware(routing);
  * el comportamiento de ruteo ya existente; la sesión de Supabase se adjunta
  * sobre la misma respuesta.
  */
-export default async function middleware(request: NextRequest) {
+export default async function proxy(request: NextRequest) {
   const response = intlMiddleware(request);
 
   const supabase = createServerClient(
@@ -25,6 +25,15 @@ export default async function middleware(request: NextRequest) {
           return request.cookies.getAll();
         },
         setAll(cookiesToSet) {
+          // Patrón oficial de @supabase/ssr: replicar también sobre
+          // request.cookies para que, si algo dentro de este mismo request
+          // vuelve a leer cookies después de un refresh de sesión, vea el
+          // valor actualizado. A diferencia del ejemplo de la documentación,
+          // NO se recrea `response` con `NextResponse.next({ request })`
+          // acá — eso descartaría lo que next-intl ya resolvió (redirects/
+          // rewrites de locale). Se adjunta la cookie sobre esa misma
+          // respuesta en su lugar.
+          cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
           cookiesToSet.forEach(({ name, value, options }) =>
             response.cookies.set(name, value, options)
           );
