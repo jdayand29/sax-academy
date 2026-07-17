@@ -1,12 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
-import { useTranslations } from "next-intl";
+import { motion, AnimatePresence } from "framer-motion";
+import { useTranslations, useLocale } from "next-intl";
 import { SAX_KEYS, type Finger } from "@/lib/fingering-keys";
+import type { AppLocale } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
-import { SPRING_SNAPPY } from "@/lib/motion";
 import { Card } from "@/components/ui/card";
+import { SPRING_SNAPPY } from "@/lib/motion";
 
 interface FingeringDiagramProps {
   fingering: string[];
@@ -51,38 +52,87 @@ export function FingeringDiagram({ fingering }: FingeringDiagramProps) {
   );
 }
 
+/**
+ * Vista principal — referencia Tomplay: el saxofón es el protagonista de
+ * toda la pantalla de nota, grande y limpio, con cada llave interactiva
+ * (hover/foco muestra su nombre real, no solo un punto genérico).
+ */
 function KeysView({ pressed }: { pressed: Set<string> }) {
   const t = useTranslations("fingering");
+  const locale = useLocale() as AppLocale;
+  const [activeKeyId, setActiveKeyId] = useState<string | null>(null);
+  const activeKey = SAX_KEYS.find((k) => k.id === activeKeyId);
+
   return (
     <div className="grid gap-8 md:grid-cols-[1fr_auto]">
-      <div className="relative mx-auto aspect-[3/5] w-full max-w-xs">
-        <svg viewBox="0 0 100 100" className="h-full w-full overflow-visible">
-          <path
-            d="M 46 4 L 42 10 L 40 60 Q 40 80 55 88 Q 68 94 66 82 Q 64 72 52 70 L 44 62 L 46 4 Z"
-            className="fill-surface-muted stroke-border"
-            strokeWidth={0.6}
-          />
-          {SAX_KEYS.map((key) => {
-            const active = pressed.has(key.id);
-            return (
-              <g key={key.id}>
-                <motion.circle
-                  cx={key.x}
-                  cy={key.y}
-                  r={key.group === "thumb" ? 4 : key.group === "main" ? 3.6 : 2.6}
-                  className={cn(
-                    "stroke-2 transition-colors",
-                    active
-                      ? "fill-brass-500 stroke-brass-600"
-                      : "fill-surface stroke-border"
+      <div>
+        <div className="relative mx-auto aspect-[2/5] w-full max-w-sm">
+          <svg viewBox="0 0 100 100" className="h-full w-full overflow-visible">
+            <path
+              d="M 46 4 L 42 10 L 40 60 Q 40 80 55 88 Q 68 94 66 82 Q 64 72 52 70 L 44 62 L 46 4 Z"
+              className="fill-surface-muted stroke-border"
+              strokeWidth={0.6}
+            />
+            {SAX_KEYS.map((key) => {
+              const active = pressed.has(key.id);
+              const radius = key.group === "thumb" ? 4 : key.group === "main" ? 3.6 : 2.6;
+              return (
+                <g
+                  key={key.id}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={key.nombre[locale] ?? key.nombre.es}
+                  onMouseEnter={() => setActiveKeyId(key.id)}
+                  onMouseLeave={() => setActiveKeyId((id) => (id === key.id ? null : id))}
+                  onFocus={() => setActiveKeyId(key.id)}
+                  onBlur={() => setActiveKeyId((id) => (id === key.id ? null : id))}
+                  className="cursor-pointer outline-none"
+                >
+                  {active && (
+                    <motion.circle
+                      cx={key.x}
+                      cy={key.y}
+                      r={radius + 2.5}
+                      className="fill-brass-500/25"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: [0.5, 0.9, 0.5] }}
+                      transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                    />
                   )}
-                  animate={{ scale: active ? 1.15 : 1 }}
-                  transition={SPRING_SNAPPY}
-                />
-              </g>
-            );
-          })}
-        </svg>
+                  {activeKeyId === key.id && !active && (
+                    <circle cx={key.x} cy={key.y} r={radius + 1.5} className="fill-none stroke-accent" strokeWidth={0.5} />
+                  )}
+                  <motion.circle
+                    cx={key.x}
+                    cy={key.y}
+                    r={radius}
+                    className={cn(
+                      "stroke-2 transition-colors",
+                      active ? "fill-brass-500 stroke-brass-600" : "fill-surface stroke-border"
+                    )}
+                    animate={{ scale: active ? 1.15 : 1 }}
+                    transition={SPRING_SNAPPY}
+                  />
+                </g>
+              );
+            })}
+          </svg>
+        </div>
+
+        <div className="mt-4 h-10 text-center">
+          <AnimatePresence mode="wait">
+            <motion.p
+              key={activeKey?.id ?? "hint"}
+              initial={{ opacity: 0, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.15 }}
+              className="text-sm font-medium text-foreground"
+            >
+              {activeKey ? activeKey.nombre[locale] ?? activeKey.nombre.es : t("pasaElMouse")}
+            </motion.p>
+          </AnimatePresence>
+        </div>
       </div>
 
       <ul className="flex flex-col gap-2 self-center text-sm">

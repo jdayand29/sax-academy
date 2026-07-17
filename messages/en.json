@@ -265,6 +265,7 @@
     "saxofonCompleto": "Full saxophone",
     "llavePresionada": "Key pressed",
     "llaveLibre": "Key open",
+    "pasaElMouse": "Hover or tap a key to see its name",
     "manoIzquierda": "Left hand",
     "manoDerecha": "Right hand",
     "manoRelajada": "This hand stays relaxed, not pressing any keys.",
