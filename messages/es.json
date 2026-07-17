@@ -296,5 +296,10 @@
   },
   "celebracion": {
     "continuar": "Continuar"
+  },
+  "onboarding": {
+    "eyebrow": "Antes de empezar",
+    "pregunta": "¿Cuánto tiempo querés practicar por sesión?",
+    "minutosPorDia": "{count} min"
   }
 }
