@@ -1,5 +1,8 @@
 import { createClient } from "@/lib/supabase/server";
 import { calcularRacha, type PracticeEvent, type StreakResult } from "./streak";
+import { UNITS } from "@/content/units-data";
+import type { Unidad, LeccionTipo } from "@/content/lesson-types";
+import type { AppLocale } from "@/i18n/routing";
 
 export interface ProgresoResumen {
   xp: number;
@@ -58,4 +61,94 @@ export async function obtenerProgreso(
   const racha = calcularRacha(eventos, zonaHorariaActual);
 
   return { xp, totalMinutos, racha };
+}
+
+async function obtenerLeccionesCompletadas(): Promise<Set<string> | null> {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return null;
+
+  const { data, error } = await supabase
+    .from("leccion_completada")
+    .select("leccion_id")
+    .eq("usuario_id", user.id);
+  if (error) throw error;
+
+  return new Set((data ?? []).map((row) => row.leccion_id));
+}
+
+export type UnidadEstado = "bloqueada" | "activa" | "completada";
+
+export interface UnidadConEstado {
+  unidad: Unidad;
+  estado: UnidadEstado;
+  leccionesCompletadas: Set<string>;
+}
+
+/**
+ * BE-005: estado del mapa de Aprender. En este MVP el camino es
+ * estrictamente lineal (sin ramificaciones todavía), así que alcanza con
+ * 3 estados: la primera unidad con alguna lección pendiente es "activa",
+ * las anteriores están "completada", las siguientes "bloqueada". El estado
+ * "disponible" (definido en la arquitectura para unidades desbloqueadas
+ * pero no recomendadas) no se usa todavía porque no hay ningún escenario
+ * en el contenido actual que lo produzca — agregarlo ahora sería código
+ * muerto.
+ */
+export async function obtenerMapaDeAprendizaje(): Promise<UnidadConEstado[] | null> {
+  const completadas = await obtenerLeccionesCompletadas();
+  if (!completadas) return null;
+
+  let siguienteAsignada = false;
+  return UNITS.map((unidad) => {
+    const todasCompletas = unidad.lecciones.every((l) => completadas.has(l.slug));
+    let estado: UnidadEstado;
+    if (todasCompletas) {
+      estado = "completada";
+    } else if (!siguienteAsignada) {
+      estado = "activa";
+      siguienteAsignada = true;
+    } else {
+      estado = "bloqueada";
+    }
+    return { unidad, estado, leccionesCompletadas: completadas };
+  });
+}
+
+export interface PlanDelDiaItem {
+  leccionSlug: string;
+  unidadSlug: string;
+  tipo: LeccionTipo;
+  objetivo: string;
+  minutos: number;
+  contenidoSlug: string;
+}
+
+const MAX_ITEMS_PLAN_DEL_DIA = 4;
+
+/**
+ * BE-007: versión simple del plan del día — todas las lecciones pendientes
+ * de la unidad activa, hasta un tope razonable de una sesión. No es
+ * repetición espaciada real (eso queda documentado como mejora futura,
+ * no como algo resuelto acá).
+ */
+export async function obtenerPlanDelDia(locale: AppLocale): Promise<PlanDelDiaItem[]> {
+  const completadas = await obtenerLeccionesCompletadas();
+  if (!completadas) return [];
+
+  const unidadActiva = UNITS.find((u) => u.lecciones.some((l) => !completadas.has(l.slug)));
+  if (!unidadActiva) return [];
+
+  const pendientes = unidadActiva.lecciones.filter((l) => !completadas.has(l.slug));
+
+  return pendientes.slice(0, MAX_ITEMS_PLAN_DEL_DIA).map((leccion) => ({
+    leccionSlug: leccion.slug,
+    unidadSlug: unidadActiva.slug,
+    tipo: leccion.tipo,
+    objetivo: leccion.objetivo[locale] ?? leccion.objetivo.es,
+    minutos: leccion.minutos,
+    contenidoSlug: leccion.contenidoSlug,
+  }));
 }
