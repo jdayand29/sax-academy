@@ -295,5 +295,8 @@
     "goal1": "Toque {name} ascendente e descendente em semínimas a 60 BPM, cuidando da digitação de cada nota.",
     "goal2": "Toque {name} em terças (pulando uma nota) ascendente e descendente, a 80 BPM.",
     "goal3": "Improvise uma frase curta de 4 compassos usando apenas as notas de {name}, sem repetir o mesmo padrão duas vezes."
+  },
+  "celebracion": {
+    "continuar": "Continuar"
   }
 }

@@ -295,5 +295,8 @@
     "goal1": "Play {name} ascending and descending in quarter notes at 60 BPM, paying attention to each note's fingering.",
     "goal2": "Play {name} in thirds (skipping a note) ascending and descending, at 80 BPM.",
     "goal3": "Improvise a short 4-measure phrase using only the notes of {name}, without repeating the same pattern twice."
+  },
+  "celebracion": {
+    "continuar": "Continue"
   }
 }

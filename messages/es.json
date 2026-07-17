@@ -295,5 +295,8 @@
     "goal1": "Toca {name} ascendente y descendente en negras a 60 BPM, cuidando la digitación de cada nota.",
     "goal2": "Toca {name} en terceras (saltando una nota) ascendente y descendente, a 80 BPM.",
     "goal3": "Improvisa un fraseo corto de 4 compases usando solo las notas de {name}, sin repetir el mismo patrón dos veces."
+  },
+  "celebracion": {
+    "continuar": "Continuar"
   }
 }
