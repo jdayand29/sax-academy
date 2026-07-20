@@ -197,7 +197,7 @@
     "minutosPracticados": "Minutes practiced",
     "unidadesProgreso": "{completadas} of {total} units completed",
     "ctaPractica": "Go to today's practice",
-    "necesitaOnboardingDesc": "We haven't built your practice plan yet.",
+    "necesitaOnboardingDesc": "There's no progress to show yet.",
     "ctaOnboarding": "Get started"
   },
   "perfilPage": {
@@ -325,6 +325,10 @@
   "noteStage": {
     "reproducir": "Play {nombre}",
     "detener": "Stop {nombre}"
+  },
+  "leccionEscala": {
+    "notas": "{count} notes",
+    "digitaciones": "Fingering for each note"
   },
   "leccion": {
     "listoLaToque": "Done, I played it",

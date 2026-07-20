@@ -197,7 +197,7 @@
     "minutosPracticados": "Minutos practicados",
     "unidadesProgreso": "{completadas} de {total} unidades completadas",
     "ctaPractica": "Ir a mi práctica de hoy",
-    "necesitaOnboardingDesc": "Todavía no armamos tu plan de práctica.",
+    "necesitaOnboardingDesc": "Todavía no hay progreso para mostrar.",
     "ctaOnboarding": "Empezar"
   },
   "perfilPage": {
@@ -325,6 +325,10 @@
   "noteStage": {
     "reproducir": "Reproducir {nombre}",
     "detener": "Detener {nombre}"
+  },
+  "leccionEscala": {
+    "notas": "{count} notas",
+    "digitaciones": "Digitación de cada nota"
   },
   "leccion": {
     "listoLaToque": "Listo, la toqué",

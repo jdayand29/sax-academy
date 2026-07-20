@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { useTranslations, useLocale } from "next-intl";
 import { Flame } from "lucide-react";
-import { ChevronDown } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
 import { HomeHeroDemo } from "@/components/home-hero-demo";
 import { ProgressBar } from "@/components/progress-bar";
@@ -89,7 +88,7 @@ function HomeVisitante() {
   const t = useTranslations("home");
 
   return (
-    <section className="relative flex min-h-[92vh] items-center overflow-hidden bg-[#0a0908]">
+    <section className="relative flex min-h-[92vh] items-center overflow-hidden bg-[#0a0908] py-20">
       <div className="absolute inset-0">
         <div className="absolute inset-0 bg-gradient-to-b from-[#161310] via-[#0d0b09] to-[#0a0908]" />
         <motion.div
@@ -143,7 +142,7 @@ function HomeVisitante() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.4, ease: EASE_PREMIUM }}
-          className="mt-10"
+          className="mt-8"
         >
           <HomeHeroDemo />
         </motion.div>
@@ -159,14 +158,6 @@ function HomeVisitante() {
           </ButtonLink>
         </motion.div>
       </div>
-
-      <motion.div
-        animate={{ y: [0, 8, 0] }}
-        transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2 text-white/40"
-      >
-        <ChevronDown size={22} />
-      </motion.div>
     </section>
   );
 }

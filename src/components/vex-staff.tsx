@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef } from "react";
+import { cn } from "@/lib/utils";
 
 interface VexStaffProps {
   notes: string;
@@ -34,6 +35,15 @@ export function VexStaff({
       const vf = new Factory({
         renderer: { elementId, width, height },
       });
+
+      /** VexFlow dibuja en negro fijo por defecto — invisible sobre el
+       * fondo oscuro del tema dark. currentColor hereda el color de texto
+       * del contenedor (ya themeado vía --foreground), así el pentagrama
+       * se ve bien en ambos temas sin duplicar lógica de color acá. */
+      const context = vf.getContext();
+      context.setFillStyle("currentColor");
+      context.setStrokeStyle("currentColor");
+
       const score = vf.EasyScore();
       const system = vf.System({ width: width - 20 });
 
@@ -52,5 +62,5 @@ export function VexStaff({
     };
   }, [notes, clef, time, width, height, elementId]);
 
-  return <div ref={containerRef} id={elementId} className={className} />;
+  return <div ref={containerRef} id={elementId} className={cn("text-foreground", className)} />;
 }

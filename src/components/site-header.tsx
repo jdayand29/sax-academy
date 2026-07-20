@@ -24,6 +24,30 @@ export function SiteHeader() {
     { href: "/progreso", label: t("progreso") },
   ];
 
+  /** Onboarding es una sola decisión enfocada — mostrarle el menú completo
+   * (6 links + buscador + perfil) es darle 8 salidas de una pantalla que
+   * necesita cero distracciones. Mismo logo, sin el resto del cromado. */
+  const enfocado = pathname === "/onboarding";
+
+  if (enfocado) {
+    return (
+      <header className="border-b border-border/60 bg-background/80 backdrop-blur-xl">
+        <div className="container-page flex h-16 items-center justify-between">
+          <Link href="/" className="flex items-center gap-2 text-[15px] font-semibold tracking-tight">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brass-500 text-[#14120f]">
+              ♪
+            </span>
+            Sax Academy
+          </Link>
+          <div className="flex items-center gap-2">
+            <LanguageSwitcher />
+            <ThemeToggle />
+          </div>
+        </div>
+      </header>
+    );
+  }
+
   return (
     <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-xl">
       <div className="container-page flex h-16 items-center justify-between">

@@ -9,6 +9,7 @@ import type { NoteData } from "@/content/notes-data";
 import { SAX_KEYS, type Finger } from "@/lib/fingering-keys";
 import { getAudioContext, loadAudioBuffer } from "@/lib/audio-engine";
 import { VexStaff } from "@/components/vex-staff";
+import { LessonStageShell } from "@/components/lesson-stage-shell";
 import { cn } from "@/lib/utils";
 import { EASE_PREMIUM, SPRING_SNAPPY } from "@/lib/motion";
 
@@ -93,10 +94,8 @@ export function NoteLessonStage({ nota, nombre }: { nota: NoteData; nombre: stri
   const staffNote = `${nota.pitchClass}${nota.octave}/w`;
 
   return (
-    <div className="relative overflow-hidden rounded-panel border border-border bg-surface">
-      <AmbientGlow sonando={sonando} />
-
-      <div className="relative grid gap-8 p-6 sm:p-10 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-10">
+    <LessonStageShell activo={sonando}>
+      <div className="grid gap-8 p-6 sm:p-10 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-10">
         <div className="flex flex-col gap-5">
           <div className="rounded-2xl border border-border/70 bg-background/50 px-5 py-5">
             <div className="flex items-baseline justify-between">
@@ -134,18 +133,7 @@ export function NoteLessonStage({ nota, nombre }: { nota: NoteData; nombre: stri
 
         <Saxophone pressed={pressed} sonando={sonando} playToken={playToken} />
       </div>
-    </div>
-  );
-}
-
-function AmbientGlow({ sonando }: { sonando: boolean }) {
-  return (
-    <motion.div
-      aria-hidden
-      className="pointer-events-none absolute left-1/2 top-1/2 h-[36rem] w-[36rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brass-500/15 blur-[110px]"
-      animate={{ opacity: sonando ? 0.9 : 0.4, scale: sonando ? 1.08 : 1 }}
-      transition={{ duration: 0.6, ease: EASE_PREMIUM }}
-    />
+    </LessonStageShell>
   );
 }
 

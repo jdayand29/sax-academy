@@ -9,6 +9,7 @@ import { routing } from "@/i18n/routing";
 import { ThemeProvider } from "@/components/theme-provider";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { HideOnRoutes } from "@/components/chrome-gate";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -142,7 +143,9 @@ export default async function LocaleLayout({
             <main id="main-content" className="flex-1">
               {children}
             </main>
-            <SiteFooter />
+            <HideOnRoutes routes={["/onboarding"]}>
+              <SiteFooter />
+            </HideOnRoutes>
           </ThemeProvider>
         </NextIntlClientProvider>
       </body>

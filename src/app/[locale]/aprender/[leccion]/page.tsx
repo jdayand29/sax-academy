@@ -9,12 +9,10 @@ import { getNoteBySlug } from "@/content/notes-data";
 import { getScaleBySlug, getScaleNotes } from "@/content/scales-data";
 import { getCancionBySlug } from "@/content/songs-data";
 import { NoteLessonStage } from "@/components/note-lesson-stage";
-import { VexStaff } from "@/components/vex-staff";
-import { ScalePlayer } from "@/components/scale-player";
-import { SongPlayer } from "@/components/song-player";
+import { ScaleLessonStage } from "@/components/scale-lesson-stage";
+import { SongLessonStage } from "@/components/song-lesson-stage";
 import { RevealSection } from "@/components/reveal-section";
 import { LeccionCompletarButton } from "@/components/leccion-completar-button";
-import { Card } from "@/components/ui/card";
 
 interface LeccionPageProps {
   params: Promise<{ locale: string; leccion: string }>;
@@ -56,25 +54,12 @@ export default async function LeccionPage({ params }: LeccionPageProps) {
     if (!escala) notFound();
     nombreContenido = escala.name[l] ?? escala.name.es;
     const notas = getScaleNotes(escala);
-    const easyScoreNotes = notas.map((n) => `${n.pitchClass}${n.octave}/q`).join(", ");
-    contenido = (
-      <div className="flex flex-col gap-6">
-        <Card padding="lg" className="overflow-x-auto">
-          <VexStaff
-            notes={easyScoreNotes}
-            time={`${notas.length}/4`}
-            width={Math.max(340, notas.length * 55)}
-            height={150}
-          />
-        </Card>
-        <ScalePlayer notes={notas} />
-      </div>
-    );
+    contenido = <ScaleLessonStage escala={escala} notas={notas} />;
   } else {
     const cancion = getCancionBySlug(leccion.contenidoSlug);
     if (!cancion) notFound();
     nombreContenido = cancion.titulo[l] ?? cancion.titulo.es;
-    contenido = <SongPlayer secuencia={cancion.secuencia} />;
+    contenido = <SongLessonStage cancion={cancion} nombre={nombreContenido} />;
   }
 
   const containerMaxW = leccion.tipo === "nota" ? "max-w-4xl" : "max-w-3xl";

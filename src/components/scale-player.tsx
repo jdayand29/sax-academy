@@ -10,7 +10,16 @@ import { Card } from "@/components/ui/card";
 
 const DURATIONS = [0.7, 0.42, 0.24];
 
-export function ScalePlayer({ notes }: { notes: NoteData[] }) {
+export function ScalePlayer({
+  notes,
+  onPlayingChange,
+}: {
+  notes: NoteData[];
+  /** Permite a un contenedor (p. ej. LessonStageShell) sincronizar su
+   * propio brillo ambiente con la reproducción, sin acoplarse a cómo
+   * este componente maneja su audio internamente. */
+  onPlayingChange?: (playing: boolean) => void;
+}) {
   const t = useTranslations("scalePlayer");
   const [playing, setPlaying] = useState(false);
   const [speedIndex, setSpeedIndex] = useState(1);
@@ -22,6 +31,11 @@ export function ScalePlayer({ notes }: { notes: NoteData[] }) {
     { label: t("rapido"), duration: DURATIONS[2] },
   ];
 
+  const setPlayingState = (value: boolean) => {
+    setPlaying(value);
+    onPlayingChange?.(value);
+  };
+
   const stop = () => {
     sourcesRef.current.forEach((s) => {
       try {
@@ -31,17 +45,17 @@ export function ScalePlayer({ notes }: { notes: NoteData[] }) {
       }
     });
     sourcesRef.current = [];
-    setPlaying(false);
+    setPlayingState(false);
   };
 
   const play = async () => {
     stop();
-    setPlaying(true);
+    setPlayingState(true);
     const { endsAt, sources } = await playNoteSequence(notes, speeds[speedIndex].duration);
     sourcesRef.current = sources;
     const ctx = sources[0]?.context;
     const remainingMs = ctx ? (endsAt - ctx.currentTime) * 1000 : 0;
-    window.setTimeout(() => setPlaying(false), Math.max(0, remainingMs));
+    window.setTimeout(() => setPlayingState(false), Math.max(0, remainingMs));
   };
 
   return (

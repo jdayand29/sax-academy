@@ -10,11 +10,24 @@ import { Card } from "@/components/ui/card";
 
 const VELOCIDADES = [0.7, 1, 1.3];
 
-export function SongPlayer({ secuencia }: { secuencia: CancionNota[] }) {
+export function SongPlayer({
+  secuencia,
+  onPlayingChange,
+}: {
+  secuencia: CancionNota[];
+  /** Permite a un contenedor (p. ej. LessonStageShell) sincronizar su
+   * propio brillo ambiente con la reproducción. */
+  onPlayingChange?: (playing: boolean) => void;
+}) {
   const t = useTranslations("scalePlayer");
   const [playing, setPlaying] = useState(false);
   const [velocidadIndex, setVelocidadIndex] = useState(1);
   const sourcesRef = useRef<AudioBufferSourceNode[]>([]);
+
+  const setPlayingState = (value: boolean) => {
+    setPlaying(value);
+    onPlayingChange?.(value);
+  };
 
   const stop = () => {
     sourcesRef.current.forEach((s) => {
@@ -25,17 +38,17 @@ export function SongPlayer({ secuencia }: { secuencia: CancionNota[] }) {
       }
     });
     sourcesRef.current = [];
-    setPlaying(false);
+    setPlayingState(false);
   };
 
   const play = async () => {
     stop();
-    setPlaying(true);
+    setPlayingState(true);
     const { endsAt, sources } = await playSongSequence(secuencia, VELOCIDADES[velocidadIndex]);
     sourcesRef.current = sources;
     const ctx = sources[0]?.context;
     const remainingMs = ctx ? (endsAt - ctx.currentTime) * 1000 : 0;
-    window.setTimeout(() => setPlaying(false), Math.max(0, remainingMs));
+    window.setTimeout(() => setPlayingState(false), Math.max(0, remainingMs));
   };
 
   return (
