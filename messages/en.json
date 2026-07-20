@@ -343,7 +343,8 @@
     "eyebrow": "Your path",
     "title": "Learn",
     "subtitle": "Each unit builds on the last. Follow the path in order.",
-    "lecciones": "lessons",
+    "leccionesConteo": "{count, plural, one {# lesson} other {# lessons}}",
+    "progresoLecciones": "{completadas}/{total, plural, one {# lesson} other {# lessons}}",
     "estadoUnidad": {
       "completada": "Completed",
       "activa": "In progress",

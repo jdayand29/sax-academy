@@ -7,7 +7,6 @@ import type { AppLocale } from "@/i18n/routing";
 import { LeccionNode, type LeccionNodeEstado } from "@/components/leccion-node";
 import { RevealSection } from "@/components/reveal-section";
 import { PageHeader } from "@/components/ui/page-header";
-import { cn } from "@/lib/utils";
 
 interface PageProps {
   params: Promise<{ locale: string }>;
@@ -72,6 +71,35 @@ export default async function AprenderPage({ params }: PageProps) {
               leccionesCompletadas.has(les.slug)
             ).length;
 
+            /** Una unidad bloqueada no tiene nada clicable adentro — mostrar
+             * las N lecciones en zigzag completo solo repite "candado" N
+             * veces y convierte el camino en una pared de círculos grises.
+             * Una fila compacta alcanza para comunicar "esto viene después". */
+            if (estado === "bloqueada") {
+              return (
+                <RevealSection key={unidad.slug}>
+                  <div className="flex items-center justify-between gap-4 rounded-2xl border border-border/70 bg-surface-muted/40 px-6 py-5">
+                    <div className="flex items-center gap-4">
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-surface-muted text-muted">
+                        <Lock size={16} />
+                      </span>
+                      <div>
+                        <h2 className="text-base font-semibold text-muted">
+                          {unidad.nombre[l] ?? unidad.nombre.es}
+                        </h2>
+                        <p className="text-sm text-muted/70">
+                          {t("leccionesConteo", { count: unidad.lecciones.length })}
+                        </p>
+                      </div>
+                    </div>
+                    <span className="shrink-0 text-xs font-medium text-muted">
+                      {t("estadoUnidad.bloqueada")}
+                    </span>
+                  </div>
+                </RevealSection>
+              );
+            }
+
             return (
               <RevealSection key={unidad.slug}>
                 <div className="mb-8 flex items-center justify-between">
@@ -80,16 +108,13 @@ export default async function AprenderPage({ params }: PageProps) {
                       {unidad.nombre[l] ?? unidad.nombre.es}
                     </h2>
                     <p className="text-sm text-muted">
-                      {completadasEnUnidad}/{unidad.lecciones.length} {t("lecciones")}
+                      {t("progresoLecciones", {
+                        completadas: completadasEnUnidad,
+                        total: unidad.lecciones.length,
+                      })}
                     </p>
                   </div>
-                  <span
-                    className={cn(
-                      "flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium",
-                      estado === "bloqueada" ? "bg-surface-muted text-muted" : "bg-brass-500/15 text-accent"
-                    )}
-                  >
-                    {estado === "bloqueada" && <Lock size={11} />}
+                  <span className="flex items-center gap-1.5 rounded-full bg-brass-500/15 px-3 py-1 text-xs font-medium text-accent">
                     {t(`estadoUnidad.${estado}`)}
                   </span>
                 </div>

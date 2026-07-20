@@ -343,7 +343,8 @@
     "eyebrow": "Tu camino",
     "title": "Aprender",
     "subtitle": "Cada unidad se construye sobre la anterior. Seguí el camino en orden.",
-    "lecciones": "lecciones",
+    "leccionesConteo": "{count, plural, one {# lección} other {# lecciones}}",
+    "progresoLecciones": "{completadas}/{total, plural, one {# lección} other {# lecciones}}",
     "estadoUnidad": {
       "completada": "Completada",
       "activa": "En curso",
