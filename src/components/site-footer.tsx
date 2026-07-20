@@ -8,10 +8,19 @@ export async function SiteFooter() {
     {
       title: t("footer.aprender"),
       links: [
+        { href: "/aprender", label: t("footer.camino") },
+        { href: "/aprender/practica", label: t("footer.practicaHoy") },
+        { href: "/canciones", label: t("nav.canciones") },
+        { href: "/progreso", label: t("nav.progreso") },
+      ],
+    },
+    {
+      title: t("nav.explorar"),
+      links: [
         { href: "/notas", label: t("nav.notas") },
         { href: "/escalas", label: t("nav.escalas") },
-        { href: "/teoria", label: t("nav.teoria") },
         { href: "/acordes", label: t("nav.acordes") },
+        { href: "/teoria", label: t("nav.teoria") },
       ],
     },
     {
@@ -19,14 +28,13 @@ export async function SiteFooter() {
       links: [
         { href: "/afinador", label: t("nav.afinador") },
         { href: "/metronomo", label: t("nav.metronomo") },
-        { href: "/progreso", label: t("nav.progreso") },
       ],
     },
   ];
 
   return (
     <footer className="border-t border-border/60 bg-surface-muted/40">
-      <div className="container-page grid gap-10 py-16 md:grid-cols-[1.5fr_1fr_1fr]">
+      <div className="container-page grid gap-10 py-16 md:grid-cols-[1.3fr_1fr_1fr_1fr]">
         <div>
           <div className="flex items-center gap-2 text-[15px] font-semibold tracking-tight">
             <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brass-500 text-[#14120f]">

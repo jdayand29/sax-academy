@@ -31,6 +31,16 @@ interface SearchLabels {
   notasPageSub: string;
   acordesPage: string;
   acordesPageSub: string;
+  aprender: string;
+  aprenderSub: string;
+  canciones: string;
+  cancionesSub: string;
+  explorar: string;
+  explorarSub: string;
+  herramientasPage: string;
+  herramientasSub: string;
+  perfil: string;
+  perfilSub: string;
 }
 
 export function buildSearchIndex(locale: AppLocale, labels: SearchLabels) {
@@ -59,9 +69,14 @@ export function buildSearchIndex(locale: AppLocale, labels: SearchLabels) {
   }));
 
   const toolAndPageItems: SearchItem[] = [
+    { title: labels.aprender, subtitle: labels.aprenderSub, href: "/aprender", category: labels.pagina, keywords: "aprender learn camino path unidades lecciones" },
+    { title: labels.canciones, subtitle: labels.cancionesSub, href: "/canciones", category: labels.pagina, keywords: "canciones songs repertorio melodias" },
+    { title: labels.explorar, subtitle: labels.explorarSub, href: "/explorar", category: labels.pagina, keywords: "explorar explore biblioteca referencia" },
     { title: labels.afinador, subtitle: labels.afinadorSub, href: "/afinador", category: labels.herramienta, keywords: "afinador tuner microfono cents" },
     { title: labels.metronomo, subtitle: labels.metronomoSub, href: "/metronomo", category: labels.herramienta, keywords: "metronomo metronome tempo bpm compas" },
+    { title: labels.herramientasPage, subtitle: labels.herramientasSub, href: "/herramientas", category: labels.pagina, keywords: "herramientas tools afinador metronomo" },
     { title: labels.progreso, subtitle: labels.progresoSub, href: "/progreso", category: labels.pagina, keywords: "progreso progress nivel xp racha practica" },
+    { title: labels.perfil, subtitle: labels.perfilSub, href: "/perfil", category: labels.pagina, keywords: "perfil profile cuenta meta diaria" },
     { title: labels.teoria, subtitle: labels.teoriaSub, href: "/teoria", category: labels.pagina, keywords: "teoria theory pentagrama clave silencios ligaduras alteraciones intervalos" },
     { title: labels.escalasPage, subtitle: labels.escalasPageSub, href: "/escalas", category: labels.pagina, keywords: "escalas scales equivalencia sostenidos bemoles" },
     { title: labels.notasPage, subtitle: labels.notasPageSub, href: "/notas", category: labels.pagina, keywords: "notas notes digitacion fingering" },

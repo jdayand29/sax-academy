@@ -79,6 +79,37 @@ async function obtenerLeccionesCompletadas(): Promise<Set<string> | null> {
   return new Set((data ?? []).map((row) => row.leccion_id));
 }
 
+export interface Preferencias {
+  metaDiariaMinutos: number;
+  tema: string;
+  sonidoMetronomo: string;
+}
+
+/** BE-008: lee las preferencias guardadas — null si el usuario no tiene
+ * sesión o todavía no las fijó nunca (actualizarPreferencias hace upsert la
+ * primera vez, así que antes de eso no existe fila). */
+export async function obtenerPreferencias(): Promise<Preferencias | null> {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return null;
+
+  const { data, error } = await supabase
+    .from("preferencias")
+    .select("meta_diaria_minutos, tema, sonido_metronomo")
+    .eq("usuario_id", user.id)
+    .maybeSingle();
+  if (error) throw error;
+  if (!data) return null;
+
+  return {
+    metaDiariaMinutos: data.meta_diaria_minutos,
+    tema: data.tema,
+    sonidoMetronomo: data.sonido_metronomo,
+  };
+}
+
 export type UnidadEstado = "bloqueada" | "activa" | "completada";
 
 export interface UnidadConEstado {

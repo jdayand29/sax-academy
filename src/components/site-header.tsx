@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, User, X } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { SearchPalette } from "@/components/search-palette";
 import { LanguageSwitcher } from "@/components/language-switcher";
@@ -17,12 +17,10 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
 
   const NAV_LINKS = [
-    { href: "/escalas", label: t("escalas") },
-    { href: "/notas", label: t("notas") },
-    { href: "/acordes", label: t("acordes") },
-    { href: "/teoria", label: t("teoria") },
-    { href: "/afinador", label: t("afinador") },
-    { href: "/metronomo", label: t("metronomo") },
+    { href: "/aprender", label: t("aprender") },
+    { href: "/canciones", label: t("canciones") },
+    { href: "/explorar", label: t("explorar") },
+    { href: "/herramientas", label: t("herramientas") },
     { href: "/progreso", label: t("progreso") },
   ];
 
@@ -60,6 +58,16 @@ export function SiteHeader() {
           <SearchPalette />
           <LanguageSwitcher />
           <ThemeToggle />
+          <Link
+            href="/perfil"
+            aria-label={t("perfil")}
+            className={cn(
+              "flex h-9 w-9 items-center justify-center rounded-full border border-border transition-colors hover:border-brass-400 hover:text-accent",
+              pathname === "/perfil" ? "text-accent" : "text-foreground/70"
+            )}
+          >
+            <User size={16} />
+          </Link>
           <button
             type="button"
             className="flex h-9 w-9 items-center justify-center rounded-full border border-border lg:hidden"
@@ -82,7 +90,7 @@ export function SiteHeader() {
             className="overflow-hidden border-t border-border/60 lg:hidden"
           >
             <div className="container-page flex flex-col py-2">
-              {NAV_LINKS.map((link) => (
+              {[...NAV_LINKS, { href: "/perfil", label: t("perfil") }].map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}

@@ -30,6 +30,8 @@
   "footer": {
     "description": "Aprenda saxofone do zero com uma experiência visual, interativa e guiada por escalas, exercícios e som real de saxofone.",
     "aprender": "Aprender",
+    "camino": "Caminho de aprendizado",
+    "practicaHoy": "Prática de hoje",
     "herramientas": "Ferramentas",
     "rights": "Todos os direitos reservados.",
     "audioCourtesy": "Amostras de saxofone cortesia da University of Iowa Electronic Music Studios."
@@ -187,20 +189,28 @@
     "acentuarPrimerTiempo": "Acentuar primeiro tempo"
   },
   "progresoPage": {
-    "eyebrow": "Perfil",
-    "title": "Meu progresso"
-  },
-  "progressDashboard": {
-    "nivel": "Nível",
+    "eyebrow": "Seu progresso",
+    "title": "Meu progresso",
     "xp": "XP",
-    "racha": "Sequência (dias)",
+    "rachaActual": "Sequência atual",
+    "rachaMasLarga": "Maior sequência",
     "minutosPracticados": "Minutos praticados",
-    "ultimasNotas": "Últimas notas aprendidas",
-    "sinNotas": "Você ainda não marcou nenhuma nota como aprendida. Vá até a seção de Notas e comece com Sol, Lá ou Si.",
-    "registrarSesion": "Registrar sessão de prática",
-    "registrarDesc": "Some os minutos que você acabou de praticar para manter sua contagem e sua sequência.",
-    "registrar": "Registrar",
-    "localOnly": "Seu progresso é salvo apenas neste navegador (localStorage) — não requer conta nem conexão."
+    "unidadesProgreso": "{completadas} de {total} unidades concluídas",
+    "ctaPractica": "Ir para minha prática de hoje",
+    "necesitaOnboardingDesc": "Ainda não montamos seu plano de prática.",
+    "ctaOnboarding": "Começar"
+  },
+  "perfilPage": {
+    "eyebrow": "Sua conta",
+    "title": "Perfil",
+    "sesionTitulo": "Sua sessão",
+    "sesionDesc": "Seu progresso é salvo neste dispositivo. Ainda não há contas com e-mail — esse recurso chega em uma próxima etapa.",
+    "metaTitulo": "Meta diária",
+    "metaDesc": "Quanto tempo você quer praticar por sessão. Isso define quantas lições sugerimos por dia.",
+    "minutosPorDia": "{count} min",
+    "verProgreso": "Ver meu progresso",
+    "necesitaOnboardingDesc": "Você ainda não configurou sua meta diária.",
+    "ctaOnboarding": "Começar"
   },
   "search": {
     "placeholder": "Busque notas, escalas, acordes, ferramentas…",
@@ -218,7 +228,12 @@
     "teoriaSub": "Teoria: pentagrama, compassos, pausas",
     "escalasPageSub": "Equivalência de notas e tipos de escala",
     "notasPageSub": "Todas as notas do saxofone",
-    "acordesPageSub": "Teoria de acordes e arpejos"
+    "acordesPageSub": "Teoria de acordes e arpejos",
+    "aprenderSub": "Seu caminho de lições",
+    "cancionesSub": "Repertório de músicas completas",
+    "explorarSub": "Biblioteca de referência",
+    "herramientasSub": "Afinador, metrônomo e mais",
+    "perfilSub": "Sua sessão e sua meta diária"
   },
   "admin": {
     "eyebrow": "Admin",

@@ -30,6 +30,8 @@
   "footer": {
     "description": "Learn saxophone from scratch with a visual, interactive experience guided by scales, exercises and real saxophone sound.",
     "aprender": "Learn",
+    "camino": "Learning path",
+    "practicaHoy": "Today's practice",
     "herramientas": "Tools",
     "rights": "All rights reserved.",
     "audioCourtesy": "Saxophone samples courtesy of University of Iowa Electronic Music Studios."
@@ -187,20 +189,28 @@
     "acentuarPrimerTiempo": "Accent first beat"
   },
   "progresoPage": {
-    "eyebrow": "Profile",
-    "title": "My progress"
-  },
-  "progressDashboard": {
-    "nivel": "Level",
+    "eyebrow": "Your progress",
+    "title": "My progress",
     "xp": "XP",
-    "racha": "Streak (days)",
+    "rachaActual": "Current streak",
+    "rachaMasLarga": "Longest streak",
     "minutosPracticados": "Minutes practiced",
-    "ultimasNotas": "Recently learned notes",
-    "sinNotas": "You haven't marked any note as learned yet. Go to the Notes section and start with G, A or B.",
-    "registrarSesion": "Log a practice session",
-    "registrarDesc": "Add the minutes you just practiced to keep your count and maintain your streak.",
-    "registrar": "Log it",
-    "localOnly": "Your progress is saved only in this browser (localStorage) — no account or connection required."
+    "unidadesProgreso": "{completadas} of {total} units completed",
+    "ctaPractica": "Go to today's practice",
+    "necesitaOnboardingDesc": "We haven't built your practice plan yet.",
+    "ctaOnboarding": "Get started"
+  },
+  "perfilPage": {
+    "eyebrow": "Your account",
+    "title": "Profile",
+    "sesionTitulo": "Your session",
+    "sesionDesc": "Your progress is saved on this device. There are no email accounts yet — that feature is coming in a future stage.",
+    "metaTitulo": "Daily goal",
+    "metaDesc": "How long you want to practice per session. This sets how many lessons we suggest each day.",
+    "minutosPorDia": "{count} min",
+    "verProgreso": "View my progress",
+    "necesitaOnboardingDesc": "You haven't set your daily goal yet.",
+    "ctaOnboarding": "Get started"
   },
   "search": {
     "placeholder": "Search notes, scales, chords, tools…",
@@ -218,7 +228,12 @@
     "teoriaSub": "Theory: staff, time signatures, rests",
     "escalasPageSub": "Note equivalence and scale types",
     "notasPageSub": "All the saxophone notes",
-    "acordesPageSub": "Chord theory and arpeggios"
+    "acordesPageSub": "Chord theory and arpeggios",
+    "aprenderSub": "Your lesson path",
+    "cancionesSub": "Repertoire of complete songs",
+    "explorarSub": "Reference library",
+    "herramientasSub": "Tuner, metronome and more",
+    "perfilSub": "Your session and daily goal"
   },
   "admin": {
     "eyebrow": "Admin",

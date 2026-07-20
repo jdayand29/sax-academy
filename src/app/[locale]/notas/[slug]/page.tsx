@@ -10,7 +10,6 @@ import { NoteAudioPlayer } from "@/components/note-audio-player";
 import { VideoPlaceholder } from "@/components/video-placeholder";
 import { ExerciseList } from "@/components/exercise-list";
 import { RevealSection } from "@/components/reveal-section";
-import { MarkLearnedButton } from "@/components/mark-learned-button";
 import { Card } from "@/components/ui/card";
 
 interface NotePageProps {
@@ -89,12 +88,9 @@ export default async function NotePage({ params }: NotePageProps) {
                 </p>
               )}
             </div>
-            <div className="flex flex-col items-end gap-3">
-              <div className="flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 text-sm">
-                <Gauge size={15} className="text-accent" />
-                <span className="font-mono">{note.frequency.toFixed(2)} Hz</span>
-              </div>
-              <MarkLearnedButton lessonId={note.slug} />
+            <div className="flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 text-sm">
+              <Gauge size={15} className="text-accent" />
+              <span className="font-mono">{note.frequency.toFixed(2)} Hz</span>
             </div>
           </div>
         </RevealSection>

@@ -44,6 +44,16 @@ export function SearchPalette() {
         notasPageSub: t("notasPageSub"),
         acordesPage: tNav("acordes"),
         acordesPageSub: t("acordesPageSub"),
+        aprender: tNav("aprender"),
+        aprenderSub: t("aprenderSub"),
+        canciones: tNav("canciones"),
+        cancionesSub: t("cancionesSub"),
+        explorar: tNav("explorar"),
+        explorarSub: t("explorarSub"),
+        herramientasPage: tNav("herramientas"),
+        herramientasSub: t("herramientasSub"),
+        perfil: tNav("perfil"),
+        perfilSub: t("perfilSub"),
       }),
     [locale, t, tNav]
   );

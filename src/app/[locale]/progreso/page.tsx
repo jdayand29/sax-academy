@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { ProgressDashboard } from "@/components/progress-dashboard";
+import { ProgresoContent } from "@/components/progreso-content";
 import { RevealSection } from "@/components/reveal-section";
 import { PageHeader } from "@/components/ui/page-header";
 
@@ -25,7 +25,7 @@ export default async function ProgresoPage({ params }: PageProps) {
         <PageHeader eyebrow={t("eyebrow")} title={t("title")} align="center" />
 
         <RevealSection className="mt-14">
-          <ProgressDashboard />
+          <ProgresoContent />
         </RevealSection>
       </div>
     </div>
