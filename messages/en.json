@@ -301,5 +301,49 @@
     "eyebrow": "Before you start",
     "pregunta": "How long do you want to practice per session?",
     "minutosPorDia": "{count} min"
+  },
+  "leccion": {
+    "listoLaToque": "Done, I played it",
+    "celebracion": {
+      "nota": "A few minutes ago {nombre} was unknown. Now it's part of your music.",
+      "escala": "You played the whole scale. Eight notes that now sound like one idea.",
+      "cancion": "You played {nombre} all the way through.",
+      "unidad": "Unit complete. You know this by heart now."
+    }
+  },
+  "aprenderPage": {
+    "eyebrow": "Your path",
+    "title": "Learn",
+    "subtitle": "Each unit builds on the last. Follow the path in order.",
+    "lecciones": "lessons",
+    "estadoUnidad": {
+      "completada": "Completed",
+      "activa": "In progress",
+      "bloqueada": "Locked"
+    }
+  },
+  "practicaPage": {
+    "eyebrow": "Today's practice",
+    "title": "Today's practice",
+    "subtitle": "{count} minutes total. Play each lesson in order, one leads to the next.",
+    "ctaComenzar": "Start practicing",
+    "necesitaOnboardingTitulo": "We haven't built your plan yet",
+    "necesitaOnboardingDesc": "Answer one quick question and we'll set up your first practice.",
+    "ctaOnboarding": "Get started",
+    "completoTitulo": "You've completed all available content",
+    "completoDesc": "While we add more units, practice with the songs you already play.",
+    "ctaRepertorio": "View repertoire"
+  },
+  "cancionesPage": {
+    "eyebrow": "Repertoire",
+    "title": "Songs",
+    "subtitle": "Complete melodies to play with the notes you already know.",
+    "notasRequeridas": "{count} notes required",
+    "verCancion": "View song →"
+  },
+  "cancionDetail": {
+    "volver": "← Back to songs",
+    "duracionEstimada": "About {minutos} minutes to play it through",
+    "notasRequisito": "Notes you need to know"
   }
 }

@@ -301,5 +301,49 @@
     "eyebrow": "Antes de empezar",
     "pregunta": "¿Cuánto tiempo querés practicar por sesión?",
     "minutosPorDia": "{count} min"
+  },
+  "leccion": {
+    "listoLaToque": "Listo, la toqué",
+    "celebracion": {
+      "nota": "Hace unos minutos {nombre} era desconocida. Ahora forma parte de tu música.",
+      "escala": "Tocaste la escala completa. Ocho notas que ahora suenan como una sola idea.",
+      "cancion": "Tocaste {nombre} completa.",
+      "unidad": "Unidad completa. Ya sabés tocar esto de memoria."
+    }
+  },
+  "aprenderPage": {
+    "eyebrow": "Tu camino",
+    "title": "Aprender",
+    "subtitle": "Cada unidad se construye sobre la anterior. Seguí el camino en orden.",
+    "lecciones": "lecciones",
+    "estadoUnidad": {
+      "completada": "Completada",
+      "activa": "En curso",
+      "bloqueada": "Bloqueada"
+    }
+  },
+  "practicaPage": {
+    "eyebrow": "Mi práctica de hoy",
+    "title": "Mi práctica de hoy",
+    "subtitle": "{count} minutos en total. Tocá cada lección en orden, una lleva a la siguiente.",
+    "ctaComenzar": "Empezar a practicar",
+    "necesitaOnboardingTitulo": "Todavía no armamos tu plan",
+    "necesitaOnboardingDesc": "Respondé una pregunta rápida y armamos tu primera práctica.",
+    "ctaOnboarding": "Empezar",
+    "completoTitulo": "Ya completaste todo el contenido disponible",
+    "completoDesc": "Mientras sumamos más unidades, practicá con el repertorio de canciones que ya tocás.",
+    "ctaRepertorio": "Ver repertorio"
+  },
+  "cancionesPage": {
+    "eyebrow": "Repertorio",
+    "title": "Canciones",
+    "subtitle": "Melodías completas para tocar con las notas que ya conocés.",
+    "notasRequeridas": "{count} notas requeridas",
+    "verCancion": "Ver canción →"
+  },
+  "cancionDetail": {
+    "volver": "← Volver a canciones",
+    "duracionEstimada": "Aprox. {minutos} minutos para tocarla completa",
+    "notasRequisito": "Notas que necesitás conocer"
   }
 }
