@@ -3,6 +3,11 @@
     "skipToContent": "Skip to main content"
   },
   "nav": {
+    "aprender": "Learn",
+    "canciones": "Songs",
+    "explorar": "Explore",
+    "herramientas": "Tools",
+    "perfil": "Profile",
     "escalas": "Scales",
     "notas": "Notes",
     "acordes": "Chords",
@@ -345,5 +350,16 @@
     "volver": "← Back to songs",
     "duracionEstimada": "About {minutos} minutes to play it through",
     "notasRequisito": "Notes you need to know"
+  },
+  "explorarPage": {
+    "eyebrow": "Reference library",
+    "title": "Explore",
+    "subtitle": "All of Sax Academy's reference material, to check whenever you need it.",
+    "cancionesPageSub": "Repertoire of complete songs"
+  },
+  "herramientasPage": {
+    "eyebrow": "Tools",
+    "title": "Tools",
+    "subtitle": "Everything you need to practice with precision, beyond the lessons."
   }
 }
