@@ -8,8 +8,7 @@ import { getAllLecciones, getLeccionBySlug } from "@/content/units-data";
 import { getNoteBySlug } from "@/content/notes-data";
 import { getScaleBySlug, getScaleNotes } from "@/content/scales-data";
 import { getCancionBySlug } from "@/content/songs-data";
-import { FingeringDiagram } from "@/components/fingering-diagram";
-import { NoteAudioPlayer } from "@/components/note-audio-player";
+import { NoteLessonStage } from "@/components/note-lesson-stage";
 import { VexStaff } from "@/components/vex-staff";
 import { ScalePlayer } from "@/components/scale-player";
 import { SongPlayer } from "@/components/song-player";
@@ -51,12 +50,7 @@ export default async function LeccionPage({ params }: LeccionPageProps) {
     const nota = getNoteBySlug(leccion.contenidoSlug);
     if (!nota) notFound();
     nombreContenido = nota.sharpEs ?? nota.nameEs;
-    contenido = (
-      <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr]">
-        <FingeringDiagram fingering={nota.fingering} />
-        <NoteAudioPlayer src={nota.audio} label={nombreContenido} />
-      </div>
-    );
+    contenido = <NoteLessonStage nota={nota} nombre={nombreContenido} />;
   } else if (leccion.tipo === "escala") {
     const escala = getScaleBySlug(leccion.contenidoSlug);
     if (!escala) notFound();
@@ -83,9 +77,11 @@ export default async function LeccionPage({ params }: LeccionPageProps) {
     contenido = <SongPlayer secuencia={cancion.secuencia} />;
   }
 
+  const containerMaxW = leccion.tipo === "nota" ? "max-w-4xl" : "max-w-3xl";
+
   return (
     <div className="section-py">
-      <div className="container-page max-w-3xl">
+      <div className={`container-page ${containerMaxW}`}>
         <RevealSection className="text-center">
           <span className="text-sm font-medium text-accent">{tDiff(leccion.nivel)}</span>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight md:text-4xl">

@@ -322,6 +322,10 @@
     "pregunta": "How long do you want to practice per session?",
     "minutosPorDia": "{count} min"
   },
+  "noteStage": {
+    "reproducir": "Play {nombre}",
+    "detener": "Stop {nombre}"
+  },
   "leccion": {
     "listoLaToque": "Done, I played it",
     "celebracion": {
