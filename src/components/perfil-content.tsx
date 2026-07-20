@@ -7,6 +7,7 @@ import { actualizarPreferencias } from "@/lib/progress/mutations";
 import { cn } from "@/lib/utils";
 import { ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const OPCIONES_MINUTOS = [5, 10, 15];
 
@@ -47,7 +48,24 @@ export function PerfilContent() {
   };
 
   if (estado.tipo === "cargando") {
-    return <div className="h-56 animate-pulse rounded-panel bg-surface-muted" />;
+    return (
+      <div className="flex flex-col gap-6">
+        <Card>
+          <Skeleton className="h-5 w-32" />
+          <Skeleton className="mt-3 h-4 w-full" />
+          <Skeleton className="mt-2 h-4 w-3/4" />
+        </Card>
+        <Card>
+          <Skeleton className="h-5 w-28" />
+          <Skeleton className="mt-3 h-4 w-full" />
+          <div className="mt-4 flex gap-3">
+            <Skeleton className="h-10 w-20 rounded-full" />
+            <Skeleton className="h-10 w-20 rounded-full" />
+            <Skeleton className="h-10 w-20 rounded-full" />
+          </div>
+        </Card>
+      </div>
+    );
   }
 
   if (estado.tipo === "visitante") {

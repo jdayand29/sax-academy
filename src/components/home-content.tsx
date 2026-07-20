@@ -7,6 +7,7 @@ import { Flame } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
 import { HomeHeroDemo } from "@/components/home-hero-demo";
 import { ProgressBar } from "@/components/progress-bar";
+import { Skeleton } from "@/components/ui/skeleton";
 import { obtenerEstadoInicioAction } from "@/lib/progress/actions";
 import type { AppLocale } from "@/i18n/routing";
 import { EASE_PREMIUM } from "@/lib/motion";
@@ -62,7 +63,12 @@ export function HomeContent() {
   if (estado.tipo === "cargando") {
     return (
       <section className="flex min-h-[70vh] items-center justify-center">
-        <p className="text-sm text-muted">{t("cargando")}</p>
+        <div className="flex w-full max-w-xs flex-col items-center gap-6">
+          <Skeleton className="h-6 w-40 rounded-full" />
+          <Skeleton className="h-8 w-full" />
+          <Skeleton className="h-12 w-40 rounded-full" />
+          <Skeleton className="h-2 w-full rounded-full" />
+        </div>
       </section>
     );
   }
@@ -70,9 +76,12 @@ export function HomeContent() {
   if (estado.tipo === "error") {
     return (
       <section className="flex min-h-[70vh] items-center justify-center">
-        <ButtonLink href="/aprender" size="lg">
-          {t("ctaComenzar")}
-        </ButtonLink>
+        <div className="flex flex-col items-center gap-4 text-center">
+          <p className="max-w-sm text-muted">{t("errorDesc")}</p>
+          <ButtonLink href="/aprender" size="lg">
+            {t("ctaComenzar")}
+          </ButtonLink>
+        </div>
       </section>
     );
   }

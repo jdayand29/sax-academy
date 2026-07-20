@@ -8,6 +8,7 @@ import { obtenerEstadoInicioAction } from "@/lib/progress/actions";
 import { ProgressBar } from "@/components/progress-bar";
 import { ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
 
 interface EstadoListo {
   xp: number;
@@ -60,7 +61,22 @@ export function ProgresoContent() {
   }, [locale]);
 
   if (estado.tipo === "cargando") {
-    return <div className="h-64 animate-pulse rounded-panel bg-surface-muted" />;
+    return (
+      <div>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {Array.from({ length: 4 }).map((_, i) => (
+            <Card key={i}>
+              <Skeleton className="h-10 w-10 rounded-xl" />
+              <Skeleton className="mt-4 h-8 w-16" />
+              <Skeleton className="mt-2 h-4 w-24" />
+            </Card>
+          ))}
+        </div>
+        <Card className="mt-6">
+          <Skeleton className="h-2 w-full max-w-xs rounded-full" />
+        </Card>
+      </div>
+    );
   }
 
   if (estado.tipo === "visitante") {
