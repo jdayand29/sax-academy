@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import type { AppLocale } from "@/i18n/routing";
 import type { ScaleType } from "@/content/scales-data";
@@ -9,6 +9,7 @@ import { VexStaff } from "@/components/vex-staff";
 import { ScalePlayer } from "@/components/scale-player";
 import { LessonStageShell } from "@/components/lesson-stage-shell";
 import { CardLink } from "@/components/ui/card";
+import { track } from "@/lib/analytics";
 
 /**
  * Hermana de NoteLessonStage para lecciones de escala: mismo marco (borde,
@@ -23,6 +24,16 @@ export function ScaleLessonStage({ escala, notas }: { escala: ScaleType; notas: 
   const [sonando, setSonando] = useState(false);
   const nombre = escala.name[locale] ?? escala.name.es;
   const easyScoreNotes = notas.map((n) => `${n.pitchClass}${n.octave}/q`).join(", ");
+
+  useEffect(() => {
+    track("lesson_started", { tipo: "escala", slug: escala.slug });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const onPlayingChange = (playing: boolean) => {
+    setSonando(playing);
+    if (playing) track("lesson_audio_played", { tipo: "escala", slug: escala.slug });
+  };
 
   return (
     <LessonStageShell activo={sonando}>
@@ -42,7 +53,7 @@ export function ScaleLessonStage({ escala, notas }: { escala: ScaleType; notas: 
           </div>
         </div>
 
-        <ScalePlayer notes={notas} onPlayingChange={setSonando} />
+        <ScalePlayer notes={notas} onPlayingChange={onPlayingChange} />
 
         <div>
           <h2 className="text-sm font-semibold text-muted">{t("digitaciones")}</h2>

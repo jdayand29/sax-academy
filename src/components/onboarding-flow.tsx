@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
@@ -8,6 +8,7 @@ import type { AppLocale } from "@/i18n/routing";
 import { crearSesionAnonimaAction, obtenerPlanDelDiaAction } from "@/lib/progress/actions";
 import { actualizarPreferencias } from "@/lib/progress/mutations";
 import { EASE_PREMIUM } from "@/lib/motion";
+import { track } from "@/lib/analytics";
 
 const OPCIONES_MINUTOS = [5, 10, 15];
 
@@ -26,6 +27,10 @@ export function OnboardingFlow() {
   const [enviando, setEnviando] = useState(false);
   const [error, setError] = useState(false);
 
+  useEffect(() => {
+    track("onboarding_started");
+  }, []);
+
   const elegir = async (minutos: number) => {
     if (enviando) return;
     setEnviando(true);
@@ -33,6 +38,7 @@ export function OnboardingFlow() {
     try {
       await crearSesionAnonimaAction();
       await actualizarPreferencias({ metaDiariaMinutos: minutos });
+      track("onboarding_completed", { minutos });
       const plan = await obtenerPlanDelDiaAction(locale);
       const primera = plan[0];
       router.push(primera ? `/aprender/${primera.leccionSlug}` : "/aprender");

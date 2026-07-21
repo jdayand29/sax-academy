@@ -9,6 +9,7 @@ import { frequencyToNote, type PitchResult } from "@/lib/pitch-utils";
 import { cn } from "@/lib/utils";
 import { SPRING_FLUID } from "@/lib/motion";
 import { Card } from "@/components/ui/card";
+import { track } from "@/lib/analytics";
 
 const MIN_FREQ = 60;
 const MAX_FREQ = 1500;
@@ -24,6 +25,10 @@ export function Tuner() {
   const audioCtxRef = useRef<AudioContext | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const rafRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    track("tuner_opened");
+  }, []);
 
   const stop = () => {
     if (rafRef.current) cancelAnimationFrame(rafRef.current);

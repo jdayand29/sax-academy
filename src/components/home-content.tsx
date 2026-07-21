@@ -11,6 +11,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { obtenerEstadoInicioAction } from "@/lib/progress/actions";
 import type { AppLocale } from "@/i18n/routing";
 import { EASE_PREMIUM } from "@/lib/motion";
+import { track } from "@/lib/analytics";
 
 interface EstadoRecurrente {
   xp: number;
@@ -30,6 +31,10 @@ export function HomeContent() {
   const t = useTranslations("home");
   const locale = useLocale() as AppLocale;
   const [estado, setEstado] = useState<Estado>({ tipo: "cargando" });
+
+  useEffect(() => {
+    track("home_opened");
+  }, []);
 
   useEffect(() => {
     let cancelado = false;

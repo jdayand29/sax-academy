@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { getAudioContext } from "@/lib/audio-engine";
 import { MetronomeEngine, type ClickSound } from "@/lib/metronome-engine";
 import { Card } from "@/components/ui/card";
+import { track } from "@/lib/analytics";
 
 const TIME_SIGNATURES = [
   { label: "2/4", beats: 2 },
@@ -27,6 +28,10 @@ export function Metronome() {
   const [accentFirst, setAccentFirst] = useState(true);
   const [sound, setSound] = useState<ClickSound>("click");
   const [activeBeat, setActiveBeat] = useState<number | null>(null);
+
+  useEffect(() => {
+    track("metronome_opened");
+  }, []);
 
   const SOUNDS: { id: ClickSound; label: string }[] = [
     { id: "click", label: t("click") },

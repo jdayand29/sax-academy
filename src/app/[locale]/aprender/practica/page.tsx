@@ -7,6 +7,7 @@ import { RevealSection } from "@/components/reveal-section";
 import { PageHeader } from "@/components/ui/page-header";
 import { ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { PracticeStartButton } from "@/components/practice-start-button";
 
 interface PageProps {
   params: Promise<{ locale: string }>;
@@ -84,9 +85,9 @@ export default async function PracticaPage({ params }: PageProps) {
         </RevealSection>
 
         <div className="mt-10 flex justify-center">
-          <ButtonLink href={`/aprender/${plan[0].leccionSlug}?sesion=1`} size="lg">
+          <PracticeStartButton href={`/aprender/${plan[0].leccionSlug}?sesion=1`} lecciones={plan.length}>
             {t("ctaComenzar")}
-          </ButtonLink>
+          </PracticeStartButton>
         </div>
       </div>
     </div>

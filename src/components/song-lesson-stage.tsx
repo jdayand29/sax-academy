@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import type { Cancion } from "@/content/songs-data";
 import { getNoteBySlug } from "@/content/notes-data";
@@ -8,6 +8,7 @@ import { SongNotationStrip } from "@/components/song-notation-strip";
 import { SongPlayer } from "@/components/song-player";
 import { LessonStageShell } from "@/components/lesson-stage-shell";
 import { CardLink } from "@/components/ui/card";
+import { track } from "@/lib/analytics";
 
 /**
  * Hermana de NoteLessonStage/ScaleLessonStage para lecciones de canción.
@@ -23,6 +24,16 @@ export function SongLessonStage({ cancion, nombre }: { cancion: Cancion; nombre:
     .map((slug) => getNoteBySlug(slug))
     .filter((n) => n !== undefined);
 
+  useEffect(() => {
+    track("lesson_started", { tipo: "cancion", slug: cancion.slug });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const onPlayingChange = (playing: boolean) => {
+    setSonando(playing);
+    if (playing) track("lesson_audio_played", { tipo: "cancion", slug: cancion.slug });
+  };
+
   return (
     <LessonStageShell activo={sonando}>
       <div className="flex flex-col gap-6 p-6 sm:p-10">
@@ -33,7 +44,7 @@ export function SongLessonStage({ cancion, nombre }: { cancion: Cancion; nombre:
           </div>
         </div>
 
-        <SongPlayer secuencia={cancion.secuencia} onPlayingChange={setSonando} />
+        <SongPlayer secuencia={cancion.secuencia} onPlayingChange={onPlayingChange} />
 
         <div>
           <h2 className="text-sm font-semibold text-muted">{t("notasRequisito")}</h2>

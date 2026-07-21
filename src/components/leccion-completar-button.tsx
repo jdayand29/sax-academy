@@ -10,6 +10,7 @@ import type { LeccionTipo } from "@/content/lesson-types";
 import { completarLeccion, registrarSesion } from "@/lib/progress/mutations";
 import { obtenerPlanDelDiaAction } from "@/lib/progress/actions";
 import { Celebration, type CelebrationType } from "@/components/ui/celebration";
+import { track } from "@/lib/analytics";
 
 const SESSION_KEY = "sax-academy-sesion";
 
@@ -46,6 +47,7 @@ export function LeccionCompletarButton({
     const zonaHoraria = Intl.DateTimeFormat().resolvedOptions().timeZone;
     try {
       const resultado = await completarLeccion(leccionSlug, zonaHoraria);
+      track("lesson_completed", { tipo, slug: leccionSlug, esCierreDeUnidad: resultado.esCierreDeUnidad });
       if (enSesion) {
         const raw = sessionStorage.getItem(SESSION_KEY);
         const sesion = raw
@@ -95,6 +97,7 @@ export function LeccionCompletarButton({
         leccionesTocadas: sesion.lecciones,
         zonaHoraria,
       });
+      track("practice_completed", { duracionMinutos, lecciones: sesion.lecciones.length });
       sessionStorage.removeItem(SESSION_KEY);
     }
     router.push("/");

@@ -9,6 +9,7 @@ import { SongPlayer } from "@/components/song-player";
 import { SongNotationStrip } from "@/components/song-notation-strip";
 import { RevealSection } from "@/components/reveal-section";
 import { Card, CardLink } from "@/components/ui/card";
+import { TrackView } from "@/components/track-view";
 
 interface PageProps {
   params: Promise<{ locale: string; slug: string }>;
@@ -43,6 +44,7 @@ export default async function CancionPage({ params }: PageProps) {
 
   return (
     <div className="section-py">
+      <TrackView event="song_opened" properties={{ slug: cancion.slug }} />
       <div className="container-page max-w-3xl">
         <Link href="/canciones" className="text-sm text-muted hover:text-accent">
           {t("volver")}

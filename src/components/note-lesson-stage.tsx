@@ -12,6 +12,7 @@ import { VexStaff } from "@/components/vex-staff";
 import { LessonStageShell } from "@/components/lesson-stage-shell";
 import { cn } from "@/lib/utils";
 import { EASE_PREMIUM, SPRING_SNAPPY } from "@/lib/motion";
+import { track } from "@/lib/analytics";
 
 type Estado = "idle" | "cargando" | "sonando" | "error";
 
@@ -51,6 +52,11 @@ export function NoteLessonStage({ nota, nombre }: { nota: NoteData; nombre: stri
   const sourceRef = useRef<AudioBufferSourceNode | null>(null);
   const sonando = estado === "sonando";
 
+  useEffect(() => {
+    track("lesson_started", { tipo: "nota", slug: nota.slug });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const detener = () => {
     sourceRef.current?.stop();
     sourceRef.current = null;
@@ -79,6 +85,7 @@ export function NoteLessonStage({ nota, nombre }: { nota: NoteData; nombre: stri
       source.start();
       sourceRef.current = source;
       setEstado("sonando");
+      track("lesson_audio_played", { tipo: "nota", slug: nota.slug });
     } catch {
       setEstado("error");
     }
