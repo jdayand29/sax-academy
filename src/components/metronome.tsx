@@ -116,6 +116,8 @@ export function Metronome() {
             max={MAX_BPM}
             value={bpm}
             onChange={(e) => setBpm(Number(e.target.value))}
+            aria-label={t("ajustarTempo")}
+            aria-valuetext={`${bpm} BPM`}
             className="h-1.5 w-56 cursor-pointer appearance-none rounded-full bg-border accent-[var(--brass-500)] sm:w-72"
           />
 

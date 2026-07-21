@@ -13,7 +13,7 @@ import { LessonStageShell } from "@/components/lesson-stage-shell";
 import { cn } from "@/lib/utils";
 import { EASE_PREMIUM, SPRING_SNAPPY } from "@/lib/motion";
 
-type Estado = "idle" | "cargando" | "sonando";
+type Estado = "idle" | "cargando" | "sonando" | "error";
 
 /**
  * Paleta fija del saxofón: el instrumento no cambia de color con el tema
@@ -80,7 +80,7 @@ export function NoteLessonStage({ nota, nombre }: { nota: NoteData; nombre: stri
       sourceRef.current = source;
       setEstado("sonando");
     } catch {
-      setEstado("idle");
+      setEstado("error");
     }
   };
 
@@ -127,6 +127,8 @@ export function NoteLessonStage({ nota, nombre }: { nota: NoteData; nombre: stri
             />
             <Waveform sonando={sonando} />
           </div>
+
+          {estado === "error" && <p className="px-1 text-sm text-danger">{t("errorAudio")}</p>}
 
           <FingerMap pressed={pressed} />
         </div>

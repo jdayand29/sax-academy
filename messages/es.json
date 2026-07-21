@@ -20,6 +20,13 @@
     "cambiarModoClaro": "Cambiar a modo claro",
     "cambiarModoOscuro": "Cambiar a modo oscuro"
   },
+  "notFound": {
+    "eyebrow": "Error 404",
+    "title": "Esta página no existe",
+    "description": "El link puede estar roto o la página se movió. Volvé al inicio o segui aprendiendo.",
+    "ctaInicio": "Ir al inicio",
+    "ctaAprender": "Ir a Aprender"
+  },
   "seo": {
     "siteTitle": "Sax Academy — Aprende Saxofón de forma visual e interactiva",
     "siteDescription": "La plataforma más completa para aprender saxofón desde cero: escalas, digitaciones, afinador en tiempo real, metrónomo profesional y ejercicios guiados.",
@@ -61,6 +68,7 @@
     "ctaExplorarRepertorio": "Explorar canciones",
     "cargando": "Cargando tu progreso…",
     "errorDesc": "No pudimos cargar tu progreso. Podés seguir practicando igual.",
+    "errorAudio": "No pudimos reproducir el audio. Probá de nuevo.",
     "yaPracticasteHoy": "Ya practicaste hoy",
     "practicarAlgoMas": "Practicar algo más"
   },
@@ -118,7 +126,8 @@
     "reproduciendo": "Reproduciendo escala…",
     "notas": "{count} notas",
     "detenerEscala": "Detener escala",
-    "reproducirEscala": "Reproducir escala"
+    "reproducirEscala": "Reproducir escala",
+    "errorAudio": "No pudimos reproducir el audio. Probá de nuevo."
   },
   "chordsPage": {
     "eyebrow": "Acordes",
@@ -179,6 +188,7 @@
   "metronome": {
     "bajarTempo": "Bajar tempo",
     "subirTempo": "Subir tempo",
+    "ajustarTempo": "Ajustar tempo en pulsaciones por minuto",
     "iniciar": "Iniciar metrónomo",
     "pausar": "Pausar metrónomo",
     "tapTempo": "Tap Tempo",
@@ -321,11 +331,13 @@
   "onboarding": {
     "eyebrow": "Antes de empezar",
     "pregunta": "¿Cuánto tiempo querés practicar por sesión?",
-    "minutosPorDia": "{count} min"
+    "minutosPorDia": "{count} min",
+    "error": "No pudimos empezar tu sesión. Probá de nuevo."
   },
   "noteStage": {
     "reproducir": "Reproducir {nombre}",
-    "detener": "Detener {nombre}"
+    "detener": "Detener {nombre}",
+    "errorAudio": "No pudimos reproducir el audio. Probá de nuevo."
   },
   "leccionEscala": {
     "notas": "{count} notas",
@@ -333,6 +345,8 @@
   },
   "leccion": {
     "listoLaToque": "Listo, la toqué",
+    "reintentar": "Reintentar",
+    "errorGuardar": "No pudimos guardar tu progreso. Probá de nuevo.",
     "celebracion": {
       "nota": "Hace unos minutos {nombre} era desconocida. Ahora forma parte de tu música.",
       "escala": "Tocaste la escala completa. Ocho notas que ahora suenan como una sola idea.",

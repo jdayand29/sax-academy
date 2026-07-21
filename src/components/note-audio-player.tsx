@@ -107,6 +107,7 @@ export function NoteAudioPlayer({ src, label }: NoteAudioPlayerProps) {
           step={0.05}
           value={speed}
           onChange={(e) => setSpeed(Number(e.target.value))}
+          aria-label={t("velocidad")}
           className="h-1.5 flex-1 cursor-pointer appearance-none rounded-full bg-border accent-[var(--brass-500)]"
         />
         <span className="w-10 text-right text-xs tabular-nums text-muted">

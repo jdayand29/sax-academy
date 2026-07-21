@@ -21,6 +21,7 @@ export function SongPlayer({
 }) {
   const t = useTranslations("scalePlayer");
   const [playing, setPlaying] = useState(false);
+  const [error, setError] = useState(false);
   const [velocidadIndex, setVelocidadIndex] = useState(1);
   const sourcesRef = useRef<AudioBufferSourceNode[]>([]);
 
@@ -43,12 +44,18 @@ export function SongPlayer({
 
   const play = async () => {
     stop();
+    setError(false);
     setPlayingState(true);
-    const { endsAt, sources } = await playSongSequence(secuencia, VELOCIDADES[velocidadIndex]);
-    sourcesRef.current = sources;
-    const ctx = sources[0]?.context;
-    const remainingMs = ctx ? (endsAt - ctx.currentTime) * 1000 : 0;
-    window.setTimeout(() => setPlayingState(false), Math.max(0, remainingMs));
+    try {
+      const { endsAt, sources } = await playSongSequence(secuencia, VELOCIDADES[velocidadIndex]);
+      sourcesRef.current = sources;
+      const ctx = sources[0]?.context;
+      const remainingMs = ctx ? (endsAt - ctx.currentTime) * 1000 : 0;
+      window.setTimeout(() => setPlayingState(false), Math.max(0, remainingMs));
+    } catch {
+      setPlayingState(false);
+      setError(true);
+    }
   };
 
   return (
@@ -78,6 +85,8 @@ export function SongPlayer({
           </button>
         ))}
       </div>
+
+      {error && <span className="text-sm text-danger">{t("errorAudio")}</span>}
     </Card>
   );
 }

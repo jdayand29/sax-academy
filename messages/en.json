@@ -20,6 +20,13 @@
     "cambiarModoClaro": "Switch to light mode",
     "cambiarModoOscuro": "Switch to dark mode"
   },
+  "notFound": {
+    "eyebrow": "Error 404",
+    "title": "This page doesn't exist",
+    "description": "The link might be broken or the page moved. Head back home or keep learning.",
+    "ctaInicio": "Go home",
+    "ctaAprender": "Go to Learn"
+  },
   "seo": {
     "siteTitle": "Sax Academy — Learn Saxophone Visually and Interactively",
     "siteDescription": "The most complete platform to learn saxophone from scratch: scales, fingerings, real-time tuner, professional metronome and guided exercises.",
@@ -61,6 +68,7 @@
     "ctaExplorarRepertorio": "Explore songs",
     "cargando": "Loading your progress…",
     "errorDesc": "We couldn't load your progress. You can still keep practicing.",
+    "errorAudio": "We couldn't play the audio. Please try again.",
     "yaPracticasteHoy": "You already practiced today",
     "practicarAlgoMas": "Practice something else"
   },
@@ -118,7 +126,8 @@
     "reproduciendo": "Playing scale…",
     "notas": "{count} notes",
     "detenerEscala": "Stop scale",
-    "reproducirEscala": "Play scale"
+    "reproducirEscala": "Play scale",
+    "errorAudio": "We couldn't play the audio. Please try again."
   },
   "chordsPage": {
     "eyebrow": "Chords",
@@ -179,6 +188,7 @@
   "metronome": {
     "bajarTempo": "Decrease tempo",
     "subirTempo": "Increase tempo",
+    "ajustarTempo": "Adjust tempo in beats per minute",
     "iniciar": "Start metronome",
     "pausar": "Pause metronome",
     "tapTempo": "Tap Tempo",
@@ -321,11 +331,13 @@
   "onboarding": {
     "eyebrow": "Before you start",
     "pregunta": "How long do you want to practice per session?",
-    "minutosPorDia": "{count} min"
+    "minutosPorDia": "{count} min",
+    "error": "We couldn't start your session. Please try again."
   },
   "noteStage": {
     "reproducir": "Play {nombre}",
-    "detener": "Stop {nombre}"
+    "detener": "Stop {nombre}",
+    "errorAudio": "We couldn't play the audio. Please try again."
   },
   "leccionEscala": {
     "notas": "{count} notes",
@@ -333,6 +345,8 @@
   },
   "leccion": {
     "listoLaToque": "Done, I played it",
+    "reintentar": "Try again",
+    "errorGuardar": "We couldn't save your progress. Please try again.",
     "celebracion": {
       "nota": "A few minutes ago {nombre} was unknown. Now it's part of your music.",
       "escala": "You played the whole scale. Eight notes that now sound like one idea.",

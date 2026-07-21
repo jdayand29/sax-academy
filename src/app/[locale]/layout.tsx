@@ -4,6 +4,7 @@ import { hasLocale } from "next-intl";
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script";
 import "../globals.css";
 import { routing } from "@/i18n/routing";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -66,6 +67,10 @@ export async function generateMetadata({
       title: "Sax Academy",
       description: t("twitterDescription"),
     },
+    /** Beta privada: nada debería indexarse todavía — ni buscadores ni
+     * vistas previas de links compartidos por error. Sacar esto es el
+     * primer paso del día que el producto pase a lanzamiento público. */
+    robots: { index: false, follow: false },
   };
 }
 
@@ -127,7 +132,8 @@ export default async function LocaleLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
-        <script
+        <Script
+          id="jsonld"
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />

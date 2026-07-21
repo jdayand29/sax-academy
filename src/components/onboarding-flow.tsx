@@ -24,10 +24,12 @@ export function OnboardingFlow() {
   const router = useRouter();
   const locale = useLocale() as AppLocale;
   const [enviando, setEnviando] = useState(false);
+  const [error, setError] = useState(false);
 
   const elegir = async (minutos: number) => {
     if (enviando) return;
     setEnviando(true);
+    setError(false);
     try {
       await crearSesionAnonimaAction();
       await actualizarPreferencias({ metaDiariaMinutos: minutos });
@@ -36,6 +38,7 @@ export function OnboardingFlow() {
       router.push(primera ? `/aprender/${primera.leccionSlug}` : "/aprender");
     } catch {
       setEnviando(false);
+      setError(true);
     }
   };
 
@@ -64,6 +67,8 @@ export function OnboardingFlow() {
             </button>
           ))}
         </div>
+
+        {error && <p className="mt-6 text-sm text-danger">{t("error")}</p>}
       </motion.div>
     </div>
   );

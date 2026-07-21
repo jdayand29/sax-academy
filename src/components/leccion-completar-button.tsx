@@ -13,7 +13,7 @@ import { Celebration, type CelebrationType } from "@/components/ui/celebration";
 
 const SESSION_KEY = "sax-academy-sesion";
 
-type Estado = "idle" | "guardando" | "celebrando-contenido" | "celebrando-unidad";
+type Estado = "idle" | "guardando" | "error" | "celebrando-contenido" | "celebrando-unidad";
 
 /**
  * Encadena lecciones cuando se llega acá desde "Mi práctica de hoy"
@@ -57,7 +57,7 @@ export function LeccionCompletarButton({
       setEsCierreDeUnidad(resultado.esCierreDeUnidad);
       setEstado("celebrando-contenido");
     } catch {
-      setEstado("idle");
+      setEstado("error");
     }
   };
 
@@ -105,15 +105,18 @@ export function LeccionCompletarButton({
 
   return (
     <>
-      <button
-        type="button"
-        onClick={completar}
-        disabled={estado !== "idle"}
-        className="flex h-12 items-center gap-2 rounded-full bg-brass-500 px-6 text-sm font-medium text-[#14120f] transition-colors hover:bg-brass-400 disabled:opacity-70"
-      >
-        <Check size={16} />
-        {t("listoLaToque")}
-      </button>
+      <div className="flex flex-col items-center gap-2">
+        <button
+          type="button"
+          onClick={completar}
+          disabled={estado === "guardando"}
+          className="flex h-12 items-center gap-2 rounded-full bg-brass-500 px-6 text-sm font-medium text-[#14120f] transition-colors hover:bg-brass-400 disabled:opacity-70"
+        >
+          <Check size={16} />
+          {estado === "error" ? t("reintentar") : t("listoLaToque")}
+        </button>
+        {estado === "error" && <p className="text-sm text-danger">{t("errorGuardar")}</p>}
+      </div>
 
       {estado === "celebrando-contenido" && (
         <Celebration

@@ -22,10 +22,12 @@ const NOTA_DEMO = getNoteBySlug("sol")!;
 export function HomeHeroDemo() {
   const t = useTranslations("home");
   const [playing, setPlaying] = useState(false);
+  const [error, setError] = useState(false);
 
   const tocar = async () => {
     if (playing) return;
     setPlaying(true);
+    setError(false);
     try {
       const ctx = getAudioContext();
       const buffer = await loadAudioBuffer(NOTA_DEMO.audio);
@@ -36,6 +38,7 @@ export function HomeHeroDemo() {
       source.start();
     } catch {
       setPlaying(false);
+      setError(true);
     }
   };
 
@@ -74,6 +77,8 @@ export function HomeHeroDemo() {
         <Play size={16} />
         {t("demoTocarSol", { nombre: NOTA_DEMO.sharpEs ?? NOTA_DEMO.nameEs })}
       </button>
+
+      {error && <p className="text-sm text-[#fb7185]">{t("errorAudio")}</p>}
     </div>
   );
 }

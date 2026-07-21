@@ -22,6 +22,7 @@ export function ScalePlayer({
 }) {
   const t = useTranslations("scalePlayer");
   const [playing, setPlaying] = useState(false);
+  const [error, setError] = useState(false);
   const [speedIndex, setSpeedIndex] = useState(1);
   const sourcesRef = useRef<AudioBufferSourceNode[]>([]);
 
@@ -50,12 +51,18 @@ export function ScalePlayer({
 
   const play = async () => {
     stop();
+    setError(false);
     setPlayingState(true);
-    const { endsAt, sources } = await playNoteSequence(notes, speeds[speedIndex].duration);
-    sourcesRef.current = sources;
-    const ctx = sources[0]?.context;
-    const remainingMs = ctx ? (endsAt - ctx.currentTime) * 1000 : 0;
-    window.setTimeout(() => setPlayingState(false), Math.max(0, remainingMs));
+    try {
+      const { endsAt, sources } = await playNoteSequence(notes, speeds[speedIndex].duration);
+      sourcesRef.current = sources;
+      const ctx = sources[0]?.context;
+      const remainingMs = ctx ? (endsAt - ctx.currentTime) * 1000 : 0;
+      window.setTimeout(() => setPlayingState(false), Math.max(0, remainingMs));
+    } catch {
+      setPlayingState(false);
+      setError(true);
+    }
   };
 
   return (
@@ -86,8 +93,8 @@ export function ScalePlayer({
         ))}
       </div>
 
-      <span className="text-sm text-muted">
-        {playing ? t("reproduciendo") : t("notas", { count: notes.length })}
+      <span className={cn("text-sm", error ? "text-danger" : "text-muted")}>
+        {error ? t("errorAudio") : playing ? t("reproduciendo") : t("notas", { count: notes.length })}
       </span>
     </Card>
   );
