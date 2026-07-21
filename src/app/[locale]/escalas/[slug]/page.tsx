@@ -78,7 +78,7 @@ export default async function ScalePage({ params }: ScalePageProps) {
         </RevealSection>
 
         <RevealSection className="mt-12">
-          <Card padding="lg" className="overflow-x-auto">
+          <Card padding="lg" className="overflow-x-auto" tabIndex={0} role="group" aria-label={scaleName}>
             <VexStaff notes={easyScoreNotes} time={time} width={width} height={150} />
           </Card>
         </RevealSection>

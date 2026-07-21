@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Check, Flame, Music4, Sparkles, Trophy } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { EASE_PREMIUM } from "@/lib/motion";
 import { cn } from "@/lib/utils";
+import { useFocusTrap } from "@/lib/use-focus-trap";
 
 export type CelebrationType = "nota" | "escala" | "cancion" | "unidad" | "racha" | "semana";
 
@@ -50,12 +51,23 @@ export function Celebration({ type, message, onDismiss }: CelebrationProps) {
   const autoDismissMs = AUTO_DISMISS_MS[type];
   const Icon = ICONS[type];
   const esGrande = type === "cancion";
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const continuarRef = useRef<HTMLButtonElement>(null);
+  useFocusTrap(dialogRef, esGrande);
 
   useEffect(() => {
     if (autoDismissMs === null) return;
     const timer = setTimeout(onDismiss, autoDismissMs);
     return () => clearTimeout(timer);
   }, [autoDismissMs, onDismiss]);
+
+  /** El único diálogo de la app que espera una acción del usuario (no se
+   * autocierra) — encontrado en auditoría: no llevaba el foco hacia sí
+   * mismo al abrirse, así que un usuario de teclado podía seguir tabulando
+   * por elementos de fondo tapados por el overlay sin darse cuenta. */
+  useEffect(() => {
+    if (esGrande) continuarRef.current?.focus();
+  }, [esGrande]);
 
   if (esGrande) {
     return (
@@ -69,6 +81,7 @@ export function Celebration({ type, message, onDismiss }: CelebrationProps) {
           onClick={onDismiss}
         >
           <motion.div
+            ref={dialogRef}
             initial={{ opacity: 0, y: 12, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
@@ -76,6 +89,7 @@ export function Celebration({ type, message, onDismiss }: CelebrationProps) {
             onClick={(e) => e.stopPropagation()}
             role="dialog"
             aria-modal="true"
+            aria-label={message}
             className="flex max-w-sm flex-col items-center gap-4 rounded-panel border border-border bg-surface p-10 text-center shadow-floating"
           >
             <div className="flex h-16 w-16 items-center justify-center rounded-full bg-brass-500/10 text-accent">
@@ -83,6 +97,7 @@ export function Celebration({ type, message, onDismiss }: CelebrationProps) {
             </div>
             <p className="text-2xl font-semibold tracking-tight">{message}</p>
             <button
+              ref={continuarRef}
               type="button"
               onClick={onDismiss}
               className="mt-2 rounded-full bg-brass-500 px-6 py-3 text-sm font-medium text-[#14120f] transition-colors hover:bg-brass-400"

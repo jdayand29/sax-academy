@@ -38,7 +38,7 @@ export default async function HerramientasPage({ params }: PageProps) {
               <span className="flex h-11 w-11 items-center justify-center rounded-full bg-brass-500/10 text-accent">
                 <Icon size={20} />
               </span>
-              <h3 className="text-lg font-semibold">{tNav(labelKey)}</h3>
+              <h2 className="text-lg font-semibold">{tNav(labelKey)}</h2>
               <p className="text-sm text-muted">{tSearch(subKey)}</p>
             </CardLink>
           ))}

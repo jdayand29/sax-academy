@@ -57,7 +57,7 @@ export default async function CancionPage({ params }: PageProps) {
         </RevealSection>
 
         <RevealSection className="mt-10">
-          <Card padding="lg" className="overflow-x-auto">
+          <Card padding="lg" className="overflow-x-auto" tabIndex={0} role="group" aria-label={titulo}>
             <SongNotationStrip secuencia={cancion.secuencia} />
           </Card>
         </RevealSection>

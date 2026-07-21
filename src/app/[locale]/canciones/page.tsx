@@ -34,7 +34,7 @@ export default async function CancionesPage({ params }: PageProps) {
               <span className="text-xs font-medium uppercase tracking-wide text-accent">
                 {tDiff(cancion.dificultad)}
               </span>
-              <h3 className="mt-3 text-lg font-semibold">{cancion.titulo[l] ?? cancion.titulo.es}</h3>
+              <h2 className="mt-3 text-lg font-semibold">{cancion.titulo[l] ?? cancion.titulo.es}</h2>
               <p className="mt-2 text-sm text-muted">
                 {t("notasRequeridas", { count: cancion.notasRequisito.length })}
               </p>

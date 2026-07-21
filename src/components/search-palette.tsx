@@ -9,6 +9,7 @@ import { Search, X } from "lucide-react";
 import { buildSearchIndex, searchItems, type SearchItem } from "@/lib/search-index";
 import { cn } from "@/lib/utils";
 import { modalPop } from "@/lib/motion";
+import { useFocusTrap } from "@/lib/use-focus-trap";
 
 export function SearchPalette() {
   const t = useTranslations("search");
@@ -19,8 +20,10 @@ export function SearchPalette() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [prevQuery, setPrevQuery] = useState(query);
   const inputRef = useRef<HTMLInputElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const openRef = useRef(open);
   const router = useRouter();
+  useFocusTrap(dialogRef, open);
 
   const index = useMemo(
     () =>
@@ -141,6 +144,7 @@ export function SearchPalette() {
             onClick={() => setOpen(false)}
           >
             <motion.div
+              ref={dialogRef}
               variants={modalPop}
               initial="hidden"
               animate="visible"

@@ -47,7 +47,12 @@ export function ChordCard({ chord }: { chord: ChordType }) {
         ))}
       </div>
 
-      <div className="mt-5 overflow-x-auto">
+      <div
+        className="mt-5 overflow-x-auto"
+        tabIndex={0}
+        role="group"
+        aria-label={chord.name[locale] ?? chord.name.es}
+      >
         <VexStaff notes={easyScoreNotes} time={time} width={220} height={140} />
       </div>
 

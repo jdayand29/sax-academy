@@ -169,9 +169,9 @@ export function Metronome() {
 
       <div className="mt-12 grid gap-8 sm:grid-cols-2">
         <div>
-          <h3 className="text-xs font-semibold uppercase tracking-wide text-muted">
+          <h2 className="text-xs font-semibold uppercase tracking-wide text-muted">
             {t("compas")}
-          </h3>
+          </h2>
           <div className="mt-3 flex flex-wrap gap-2">
             {TIME_SIGNATURES.map((ts) => (
               <button
@@ -191,9 +191,9 @@ export function Metronome() {
         </div>
 
         <div>
-          <h3 className="text-xs font-semibold uppercase tracking-wide text-muted">
+          <h2 className="text-xs font-semibold uppercase tracking-wide text-muted">
             {t("sonidoClick")}
-          </h3>
+          </h2>
           <div className="mt-3 flex flex-wrap gap-2">
             {SOUNDS.map((s) => (
               <button

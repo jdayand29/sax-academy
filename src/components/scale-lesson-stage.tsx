@@ -32,7 +32,7 @@ export function ScaleLessonStage({ escala, notas }: { escala: ScaleType; notas: 
             <span className="text-2xl font-semibold tracking-tight">{nombre}</span>
             <span className="text-xs text-muted">{t("notas", { count: notas.length })}</span>
           </div>
-          <div className="mt-2 overflow-x-auto">
+          <div className="mt-2 overflow-x-auto" tabIndex={0} role="group" aria-label={nombre}>
             <VexStaff
               notes={easyScoreNotes}
               time={`${notas.length}/4`}
@@ -45,7 +45,7 @@ export function ScaleLessonStage({ escala, notas }: { escala: ScaleType; notas: 
         <ScalePlayer notes={notas} onPlayingChange={setSonando} />
 
         <div>
-          <h3 className="text-sm font-semibold text-muted">{t("digitaciones")}</h3>
+          <h2 className="text-sm font-semibold text-muted">{t("digitaciones")}</h2>
           <div className="mt-3 grid grid-cols-3 gap-2.5 sm:grid-cols-4 lg:grid-cols-8">
             {notas.map((nota, i) => (
               <CardLink

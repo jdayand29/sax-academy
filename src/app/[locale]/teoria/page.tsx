@@ -30,9 +30,11 @@ function TheoryCard({
 }) {
   return (
     <Card padding="lg">
-      <h3 className="text-lg font-semibold">{title}</h3>
+      <h2 className="text-lg font-semibold">{title}</h2>
       <p className="mt-2 text-sm leading-relaxed text-muted">{description}</p>
-      <div className="mt-6 overflow-x-auto">{children}</div>
+      <div className="mt-6 overflow-x-auto" tabIndex={0} role="group" aria-label={title}>
+        {children}
+      </div>
     </Card>
   );
 }

@@ -62,5 +62,12 @@ export function VexStaff({
     };
   }, [notes, clef, time, width, height, elementId]);
 
-  return <div ref={containerRef} id={elementId} className={cn("text-foreground", className)} />;
+  return (
+    <div
+      ref={containerRef}
+      id={elementId}
+      style={{ width, height }}
+      className={cn("text-foreground", className)}
+    />
+  );;
 }

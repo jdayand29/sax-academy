@@ -211,9 +211,9 @@ function HomeRecurrente({ estado }: { estado: EstadoRecurrente }) {
           </>
         ) : (
           <>
-            <p className="text-2xl font-semibold tracking-tight md:text-3xl">
+            <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">
               {resumen} · {t("minutos", { count: minutosTotales })}
-            </p>
+            </h1>
             <ButtonLink href="/aprender/practica" size="lg">
               {t("ctaPractica")}
             </ButtonLink>

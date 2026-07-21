@@ -28,7 +28,7 @@ export function SongLessonStage({ cancion, nombre }: { cancion: Cancion; nombre:
       <div className="flex flex-col gap-6 p-6 sm:p-10">
         <div className="rounded-2xl border border-border/70 bg-background/50 px-5 py-5">
           <span className="text-2xl font-semibold tracking-tight">{nombre}</span>
-          <div className="mt-3 overflow-x-auto">
+          <div className="mt-3 overflow-x-auto" tabIndex={0} role="group" aria-label={nombre}>
             <SongNotationStrip secuencia={cancion.secuencia} />
           </div>
         </div>
@@ -36,7 +36,7 @@ export function SongLessonStage({ cancion, nombre }: { cancion: Cancion; nombre:
         <SongPlayer secuencia={cancion.secuencia} onPlayingChange={setSonando} />
 
         <div>
-          <h3 className="text-sm font-semibold text-muted">{t("notasRequisito")}</h3>
+          <h2 className="text-sm font-semibold text-muted">{t("notasRequisito")}</h2>
           <div className="mt-3 grid grid-cols-3 gap-2.5 sm:grid-cols-4">
             {notasRequisito.map((nota) => (
               <CardLink

@@ -180,7 +180,7 @@ function HandCard({
 
   return (
     <div className="rounded-2xl bg-surface-muted p-6">
-      <h3 className="mb-4 text-sm font-semibold text-foreground">{title}</h3>
+      <h2 className="mb-4 text-sm font-semibold text-foreground">{title}</h2>
       <div className="flex flex-col gap-2">
         {fingers.map((finger) => {
           const active = activeSet.has(finger);

@@ -45,7 +45,12 @@ export default async function EscalasPage({ params }: PageProps) {
       <div className="container-page">
         <PageHeader eyebrow={t("eyebrow")} title={t("title")} subtitle={t("subtitle")} />
 
-        <RevealSection className="mt-14 overflow-x-auto rounded-2xl border border-border">
+        <RevealSection
+          className="mt-14 overflow-x-auto rounded-2xl border border-border"
+          tabIndex={0}
+          role="group"
+          aria-label={t("title")}
+        >
           <table className="w-full min-w-[480px] text-left text-sm">
             <thead>
               <tr className="border-b border-border bg-surface-muted/60 text-xs uppercase tracking-wide text-muted">
@@ -73,7 +78,12 @@ export default async function EscalasPage({ params }: PageProps) {
             dangerouslySetInnerHTML={{ __html: t.raw("accidentalsDesc") }}
           />
 
-          <div className="mt-8 overflow-x-auto rounded-2xl border border-border">
+          <div
+            className="mt-8 overflow-x-auto rounded-2xl border border-border"
+            tabIndex={0}
+            role="group"
+            aria-label={t("accidentalsTitle")}
+          >
             <table className="w-full min-w-[560px] text-left text-sm">
               <thead>
                 <tr className="border-b border-border bg-surface-muted/60 text-xs uppercase tracking-wide text-muted">

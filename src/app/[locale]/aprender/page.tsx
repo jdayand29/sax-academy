@@ -87,7 +87,7 @@ export default async function AprenderPage({ params }: PageProps) {
                         <h2 className="text-base font-semibold text-muted">
                           {unidad.nombre[l] ?? unidad.nombre.es}
                         </h2>
-                        <p className="text-sm text-muted/70">
+                        <p className="text-sm text-muted">
                           {t("leccionesConteo", { count: unidad.lecciones.length })}
                         </p>
                       </div>

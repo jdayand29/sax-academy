@@ -32,7 +32,7 @@ export function NoteCard({ note, index = 0 }: { note: NoteData; index?: number }
             <p className="text-sm text-muted">
               {note.sharpEn ?? note.nameEn}
               {note.flatEn && (
-                <span className="text-muted/70"> · {note.flatEs}/{note.flatEn}</span>
+                <span className="text-muted"> · {note.flatEs}/{note.flatEn}</span>
               )}
             </p>
           </div>
